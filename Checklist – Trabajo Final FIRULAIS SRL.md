@@ -65,7 +65,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
   - [x] Pacheras
   - [x] Racks
   - [x] Cable canal
-  - [x] APs, switches, repetidores y routers
+  - [x] APs, switches, repetidores y routers 
   - [x] PCs
   - [x] Servidores
   - [x] Impresoras en red → 25 u (cap. 3 del informe)
