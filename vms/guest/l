@@ -1,0 +1,53 @@
+$ErrorActionPreference = "Stop"
+Import-Module ActiveDirectory
+Import-Module GroupPolicy
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f12.log -Force
+
+$Netlogon = "C:\Windows\SYSVOL\sysvol\firulais.local\scripts"
+
+# ---------- Script de inicio de sesion (.cmd, sin PowerShell) ----------
+$Cmd = @'
+@echo off
+rem FIRULAIS SRL - mapeo de unidades por departamento
+rem Se ejecuta como script de inicio de sesion del usuario (AD ScriptPath).
+setlocal
+set SERVER=\\SRV-DC01
+
+whoami /groups | findstr /i /c:"GG_Gerencia_"      >nul && net use P: %SERVER%\Publicos\Gerencia      /persistent:no >nul 2>&1
+whoami /groups | findstr /i /c:"GG_Ventas_"        >nul && net use P: %SERVER%\Publicos\Ventas        /persistent:no >nul 2>&1
+whoami /groups | findstr /i /c:"GG_Compras_"       >nul && net use P: %SERVER%\Publicos\Compras       /persistent:no >nul 2>&1
+whoami /groups | findstr /i /c:"GG_Administracion_" >nul && net use P: %SERVER%\Publicos\Administracion /persistent:no >nul 2>&1
+whoami /groups | findstr /i /c:"GG_Sistemas_"      >nul && net use P: %SERVER%\Publicos\Sistemas      /persistent:no >nul 2>&1
+whoami /groups | findstr /i /c:"GG_RRHH_"          >nul && net use P: %SERVER%\Publicos\RRHH          /persistent:no >nul 2>&1
+
+if not exist H:\ net use H: %SERVER%\Privados\%USERNAME% /persistent:no >nul 2>&1
+endlocal
+'@
+
+Set-Content -Path "$Netlogon\map-drives.cmd" -Value $Cmd -Encoding ASCII
+Write-Host "=== SCRIPT CREADO ==="
+Get-Item "$Netlogon\map-drives.cmd" | Select-Object FullName,Length | Format-List
+
+# ---------- Asignar como script de inicio de sesion a todos los usuarios ----------
+$Raiz = "OU=FIRULAIS,DC=firulais,DC=local"
+Get-ADUser -Filter * -SearchBase $Raiz -Properties ScriptPath |
+    ForEach-Object {
+        Set-ADUser -Identity $_.sAMAccountName -ScriptPath "map-drives.cmd"
+        Write-Host ("Asignado a {0,-12} (antes: '{1}')" -f $_.sAMAccountName, $_.ScriptPath)
+    }
+
+Write-Host "`n=== VERIFICACION EN AD ==="
+Get-ADUser -Filter * -SearchBase $Raiz -Properties ScriptPath |
+    Select-Object sAMAccountName,ScriptPath | Format-Table -AutoSize
+
+# ---------- Quitar el valor Run de la GPO (ya no se usa) ----------
+try {
+    Remove-GPRegistryValue -Name "Unidades de red FIRULAIS" `
+        -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" `
+        -ValueName "MapDrives" -ErrorAction Stop | Out-Null
+    Write-Host "Valor Run eliminado de la GPO."
+} catch { Write-Host "El valor Run ya no estaba." }
+
+gpupdate /force | Out-Null
+Stop-Transcript

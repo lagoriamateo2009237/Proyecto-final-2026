@@ -1,0 +1,25 @@
+$ErrorActionPreference = "Stop"
+Start-Transcript -Path C:\f2.log -Force
+
+$d  = Get-Volume -DriveLetter D -ErrorAction SilentlyContinue
+$ip = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+      Where-Object { $_.IPAddress -eq "192.168.10.10" }
+if (-not $d)  { throw "No existe D:. Revisar la fase 1." }
+if (-not $ip) { throw "No existe la IP 192.168.10.10. Revisar la fase 1." }
+Write-Host ("D: OK ({0} GB) | IP OK ({1})" -f [math]::Round($d.Size/1GB,1), $ip.IPAddress)
+
+Write-Host "Instalando rol AD DS..."
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+
+Write-Host "Promoviendo bosque firulais.local..."
+$dsrm = ConvertTo-SecureString "Firul@is2026!" -AsPlainText -Force
+Install-ADDSForest `
+  -DomainName "firulais.local" `
+  -DomainNetbiosName "FIRULAIS" `
+  -InstallDns `
+  -ForestMode WinThreshold `
+  -DomainMode WinThreshold `
+  -SafeModeAdministratorPassword $dsrm `
+  -Force
+
+Stop-Transcript

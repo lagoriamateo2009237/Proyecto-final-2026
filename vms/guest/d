@@ -1,0 +1,114 @@
+$ErrorActionPreference = "Stop"
+Import-Module ActiveDirectory
+
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f4.log -Force
+
+function Test-ADObjectExists {
+    param([string]$DN)
+    try { return [ADSI]::Exists("LDAP://$DN") } catch { return $false }
+}
+
+$Dominio = "DC=firulais,DC=local"
+$Raiz    = "OU=FIRULAIS,$Dominio"
+
+# ---------- Firewall / perfil de red ----------
+$lan = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+        Where-Object { $_.IPAddress -eq "192.168.10.10" }).InterfaceAlias
+if ($lan) {
+    Set-NetConnectionProfile -InterfaceAlias $lan -NetworkCategory Private -ErrorAction SilentlyContinue
+    Enable-NetFirewallRule -DisplayGroup "Compartir archivos e impresoras" -ErrorAction SilentlyContinue
+    Enable-NetFirewallRule -DisplayGroup "File and Printer Sharing" -ErrorAction SilentlyContinue
+}
+
+# ---------- OUs ----------
+if (-not (Test-ADObjectExists $Raiz)) {
+    New-ADOrganizationalUnit -Name "FIRULAIS" -Path $Dominio
+}
+
+$Deptos = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+
+foreach ($d in $Deptos) {
+    $ou = "OU=$d,$Raiz"
+    if (-not (Test-ADObjectExists $ou)) {
+        New-ADOrganizationalUnit -Name $d -Path $Raiz
+    }
+    foreach ($sub in "Usuarios","Equipos") {
+        $sou = "OU=$sub,$ou"
+        if (-not (Test-ADObjectExists $sou)) {
+            New-ADOrganizationalUnit -Name $sub -Path $ou
+        }
+    }
+    foreach ($g in "GG_${d}_Lectura","GG_${d}_Escritura") {
+        if (-not (Get-ADGroup -Filter "Name -eq '$g'" -ErrorAction SilentlyContinue)) {
+            New-ADGroup -Name $g -GroupScope Global -GroupCategory Security -Path $ou
+        }
+    }
+}
+
+# ---------- Usuarios ----------
+$Usuarios = @(
+    @{ Nombre="Pedro";  Apellido="Diaz";      Sam="pdiaz";      Depto="Gerencia" },
+    @{ Nombre="Juan";   Apellido="Perez";     Sam="jperez";     Depto="Ventas" },
+    @{ Nombre="Maria";  Apellido="Gomez";     Sam="mgomez";     Depto="Ventas" },
+    @{ Nombre="Carlos"; Apellido="Lopez";     Sam="clopez";     Depto="Compras" },
+    @{ Nombre="Ana";    Apellido="Martinez";  Sam="amartinez";  Depto="Administracion" },
+    @{ Nombre="Luis";   Apellido="Fernandez"; Sam="lfernandez"; Depto="Sistemas" },
+    @{ Nombre="Sofia";  Apellido="Romero";    Sam="sromero";    Depto="RRHH" }
+)
+
+foreach ($u in $Usuarios) {
+    if (-not (Get-ADUser -Filter "SamAccountName -eq '$($u.Sam)'" -ErrorAction SilentlyContinue)) {
+        $ou = "OU=Usuarios,OU=$($u.Depto),$Raiz"
+        New-ADUser -Name "$($u.Nombre) $($u.Apellido)" `
+            -GivenName $u.Nombre -Surname $u.Apellido `
+            -SamAccountName $u.Sam -UserPrincipalName "$($u.Sam)@firulais.local" `
+            -Path $ou `
+            -AccountPassword (ConvertTo-SecureString "Firulais2026!" -AsPlainText -Force) `
+            -Enabled $true -ChangePasswordAtLogon $false -PasswordNeverExpires $true `
+            -HomeDirectory "\\SRV-DC01\Privados\$($u.Sam)" -HomeDrive "H:"
+    }
+    Add-ADGroupMember -Identity "GG_$($u.Depto)_Escritura" -Members $u.Sam -ErrorAction SilentlyContinue
+}
+
+# ---------- Carpetas ----------
+$UsuariosSam = $Usuarios.Sam
+
+New-Item -ItemType Directory -Path "D:\Publicos","D:\Privados" -Force | Out-Null
+foreach ($d in $Deptos)      { New-Item -ItemType Directory -Path "D:\Publicos\$d" -Force | Out-Null }
+foreach ($s in $UsuariosSam) { New-Item -ItemType Directory -Path "D:\Privados\$s" -Force | Out-Null }
+
+if (-not (Get-SmbShare -Name "Publicos" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Publicos" -Path "D:\Publicos" `
+        -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+}
+if (-not (Get-SmbShare -Name "Privados" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Privados" -Path "D:\Privados" `
+        -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+}
+
+# ---------- NTFS ----------
+foreach ($d in $Deptos) {
+    $ruta = "D:\Publicos\$d"
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\GG_${d}_Escritura:(OI)(CI)M" "FIRULAIS\GG_${d}_Lectura:(OI)(CI)RX" | Out-Null
+}
+foreach ($s in $UsuariosSam) {
+    $ruta = "D:\Privados\$s"
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\$($s):(OI)(CI)M" | Out-Null
+}
+
+# ---------- RESUMEN ----------
+Write-Host "`n=== OUs ==="
+Get-ADOrganizationalUnit -Filter * | Select-Object Name,DistinguishedName | Format-Table -AutoSize
+Write-Host "`n=== USUARIOS ==="
+Get-ADUser -Filter * | Select-Object SamAccountName,DistinguishedName | Format-Table -AutoSize
+Write-Host "`n=== SHARES ==="
+Get-SmbShare | Select-Object Name,Path | Format-Table -AutoSize
+Write-Host "`n=== NTFS PUBLICO Ventas ==="
+icacls "D:\Publicos\Ventas"
+Write-Host "`n=== NTFS PRIVADO jperez ==="
+icacls "D:\Privados\jperez"
+
+Stop-Transcript

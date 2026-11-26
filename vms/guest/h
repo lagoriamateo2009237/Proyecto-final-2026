@@ -1,0 +1,47 @@
+$ErrorActionPreference = "Stop"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\join.log -Force
+
+# ---------- Red ----------
+$todas = Get-NetAdapter | Where-Object Status -eq "Up"
+$nat = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+       Where-Object { $_.IPAddress -like "10.0.2.*" } |
+       Select-Object -ExpandProperty InterfaceAlias -Unique
+if (-not $nat) { $nat = $todas[0].Name }
+$lan = ($todas | Where-Object { $_.Name -ne $nat } | Select-Object -First 1).Name
+if (-not $lan) { throw "No se encontro la placa interna." }
+Write-Host "LAN = $lan | NAT = $nat"
+
+Get-NetIPAddress -InterfaceAlias $lan -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+  ForEach-Object {
+    if ($_.IPAddress -ne "192.168.10.100") {
+      Remove-NetIPAddress -InputObject $_ -Confirm:$false -ErrorAction SilentlyContinue
+    }
+  }
+
+New-NetIPAddress -InterfaceAlias $lan -IPAddress 192.168.10.100 -PrefixLength 24 -ErrorAction SilentlyContinue
+Set-DnsClientServerAddress -InterfaceAlias $lan -ServerAddresses 192.168.10.10
+Set-NetConnectionProfile -InterfaceAlias $lan -NetworkCategory Private -ErrorAction SilentlyContinue
+Set-DnsClient -InterfaceAlias $nat -RegisterThisConnectionsAddress $false -ErrorAction SilentlyContinue
+Set-NetIPInterface -InterfaceAlias $nat -InterfaceMetric 9000 -ErrorAction SilentlyContinue
+New-NetFirewallRule -DisplayName "ICMPv4" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow -ErrorAction SilentlyContinue
+
+# ---------- Pruebas ----------
+Write-Host "`n=== RED ==="
+Get-NetIPConfiguration | Format-List InterfaceAlias,IPv4Address,IPv4DefaultGateway,DNSServer
+
+Write-Host "`n=== PING AL DC ==="
+if (-not (Test-Connection 192.168.10.10 -Count 2 -Quiet)) {
+    throw "No hay ping al DC (192.168.10.10). Revisar que SRV-DC01 este encendido."
+}
+
+Write-Host "`n=== DNS DEL DOMINIO ==="
+Resolve-DnsName firulais.local
+Resolve-DnsName srv-dc01.firulais.local
+
+# ---------- Union al dominio ----------
+Write-Host "`n=== UNION AL DOMINIO ==="
+Write-Host "Cuando aparezca el cuadro, usuario: FIRULAIS\Administrator y la contrasena del servidor."
+Add-Computer -DomainName "firulais.local" -Credential (Get-Credential "FIRULAIS\Administrator") -Restart -Force
+
+Stop-Transcript

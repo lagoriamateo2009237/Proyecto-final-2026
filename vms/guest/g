@@ -1,0 +1,69 @@
+$ErrorActionPreference = "Continue"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f7.log -Force
+
+Import-Module ActiveDirectory
+
+Write-Host "=== IDENTIDAD ==="
+whoami
+Get-ADDomain | Format-List DNSRoot,NetBIOSName,DomainSID
+
+# SIDs que no dependen del idioma
+$dominio      = Get-ADDomain
+$sidAdmins    = New-Object System.Security.Principal.SecurityIdentifier($dominio.DomainSID.Value + "-512")
+$sidSystem    = New-Object System.Security.Principal.SecurityIdentifier("S-1-5-18")
+$todos        = (New-Object System.Security.Principal.SecurityIdentifier("S-1-1-0")).Translate([System.Security.Principal.NTAccount]).Value
+$adminsLocal  = (New-Object System.Security.Principal.SecurityIdentifier("S-1-5-32-544")).Translate([System.Security.Principal.NTAccount]).Value
+Write-Host "Todos = $todos | Admins locales = $adminsLocal"
+
+$Deptos      = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+$UsuariosSam = "pdiaz","jperez","mgomez","clopez","amartinez","lfernandez","sromero"
+
+# ---------- NTFS publicas ----------
+foreach ($d in $Deptos) {
+    $ruta    = "D:\Publicos\$d"
+    $sidEsc  = (Get-ADGroup -Identity "GG_${d}_Escritura").SID
+    $sidLec  = (Get-ADGroup -Identity "GG_${d}_Lectura").SID
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant `
+        "*$($sidAdmins.Value):(OI)(CI)F" `
+        "*$($sidSystem.Value):(OI)(CI)F" `
+        "*$($sidEsc.Value):(OI)(CI)M" `
+        "*$($sidLec.Value):(OI)(CI)RX" | Out-Null
+    Write-Host "NTFS OK: $ruta"
+}
+
+# ---------- NTFS privadas ----------
+foreach ($s in $UsuariosSam) {
+    $ruta    = "D:\Privados\$s"
+    $sidUser = (Get-ADUser -Identity $s).SID
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant `
+        "*$($sidAdmins.Value):(OI)(CI)F" `
+        "*$($sidSystem.Value):(OI)(CI)F" `
+        "*$($sidUser.Value):(OI)(CI)M" | Out-Null
+    Write-Host "NTFS OK: $ruta"
+}
+
+# ---------- Shares ----------
+if (-not (Get-SmbShare -Name "Publicos" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Publicos" -Path "D:\Publicos" `
+        -ChangeAccess $todos -FullAccess $adminsLocal
+}
+if (-not (Get-SmbShare -Name "Privados" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Privados" -Path "D:\Privados" `
+        -ChangeAccess $todos -FullAccess $adminsLocal
+}
+
+# ---------- Resumen ----------
+Write-Host "`n=== SHARES ==="
+Get-SmbShare | Where-Object { $_.Name -in "Publicos","Privados" } | Format-Table Name,Path -AutoSize
+Get-SmbShareAccess -Name "Publicos" | Format-Table Name,AccountName,AccessControlType,AccessRight -AutoSize
+Get-SmbShareAccess -Name "Privados" | Format-Table Name,AccountName,AccessControlType,AccessRight -AutoSize
+
+Write-Host "`n=== NTFS PUBLICO Ventas ==="
+icacls "D:\Publicos\Ventas"
+Write-Host "`n=== NTFS PRIVADO jperez ==="
+icacls "D:\Privados\jperez"
+
+Stop-Transcript

@@ -1,0 +1,43 @@
+$ErrorActionPreference = "Stop"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f10.log -Force
+
+$Netlogon = "C:\Windows\SYSVOL\sysvol\firulais.local\scripts"
+
+$Mapa = @'
+# Mapeo de unidades por departamento - FIRULAIS SRL
+$ErrorActionPreference = "SilentlyContinue"
+
+$Grupos = (whoami /groups) -join "`n"
+$Deptos = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+
+$Depto = $null
+foreach ($d in $Deptos) {
+    if ($Grupos -match "GG_${d}_") { $Depto = $d }
+}
+
+if ($Depto) {
+    for ($i = 0; $i -lt 12; $i++) {
+        net use P: "\\SRV-DC01\Publicos\$Depto" /persistent:no 2>$null
+        if (Test-Path "P:\") { break }
+        Start-Sleep -Seconds 5
+    }
+}
+
+if (-not (Get-PSDrive -Name H -ErrorAction SilentlyContinue)) {
+    for ($i = 0; $i -lt 12; $i++) {
+        net use H: "\\SRV-DC01\Privados\$env:USERNAME" /persistent:no 2>$null
+        if (Test-Path "H:\") { break }
+        Start-Sleep -Seconds 5
+    }
+}
+'@
+
+Set-Content -Path "$Netlogon\map-drives.ps1" -Value $Mapa -Encoding UTF8
+
+Write-Host "=== CONTENIDO ==="
+Get-Content "$Netlogon\map-drives.ps1" | Select-Object -First 30
+Write-Host "`n=== SHARE NETLOGON ==="
+Get-SmbShare -Name NETLOGON | Format-List Name,Path
+
+Stop-Transcript

@@ -1,0 +1,21 @@
+Start-Transcript -Path C:\f3.log -Force
+
+$ip = Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -eq "192.168.10.10" }
+if ($ip) {
+    $lan = $ip.InterfaceAlias
+    Set-DnsClientServerAddress -InterfaceAlias $lan -ServerAddresses 127.0.0.1
+}
+Set-DnsServerForwarder -IPAddress 8.8.8.8,1.1.1.1
+
+Write-Host "`n=== DOMINIO ==="
+Get-ADDomain | Format-List DNSRoot,NetBIOSName,DomainMode
+Write-Host "`n=== SERVICIOS ==="
+Get-Service NTDS,DNS,Netlogon | Format-Table Name,Status -AutoSize
+Write-Host "`n=== DNS ==="
+Resolve-DnsName srv-dc01.firulais.local
+Resolve-DnsName www.microsoft.com
+
+Write-Host "`n=== DCDIAG ==="
+dcdiag /test:dns
+
+Stop-Transcript

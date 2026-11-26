@@ -1,0 +1,74 @@
+$ErrorActionPreference = "Stop"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f9.log -Force
+
+Import-Module ActiveDirectory
+
+# ---------- GPMC ----------
+if (-not (Get-Module -ListAvailable GroupPolicy)) {
+    Write-Host "Instalando GPMC..."
+    Install-WindowsFeature GPMC -IncludeManagementTools | Out-Null
+}
+Import-Module GroupPolicy
+
+$NombreGPO = "Unidades de red FIRULAIS"
+$Dominio   = "firulais.local"
+$Raiz      = "OU=FIRULAIS,DC=firulais,DC=local"
+
+# ---------- Script de mapeo ----------
+$Netlogon = "C:\Windows\SYSVOL\sysvol\$Dominio\scripts"
+New-Item -ItemType Directory -Path $Netlogon -Force | Out-Null
+
+$Mapa = @'
+# Mapeo de unidades por departamento (FIRULAIS SRL)
+$ErrorActionPreference = "SilentlyContinue"
+Start-Sleep -Seconds 5
+
+$Grupos = (whoami /groups) -join "`n"
+$Deptos = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+
+foreach ($d in $Deptos) {
+    if ($Grupos -match "GG_${d}_") {
+        net use P: "\\SRV-DC01\Publicos\$d" /persistent:no
+    }
+}
+
+# Unidad personal (por si el perfil no la monto)
+$Usuario = $env:USERNAME
+if (-not (Get-PSDrive -Name H -ErrorAction SilentlyContinue)) {
+    net use H: "\\SRV-DC01\Privados\$Usuario" /persistent:no
+}
+'@
+
+Set-Content -Path "$Netlogon\map-drives.ps1" -Value $Mapa -Encoding UTF8
+Write-Host "Script de mapeo escrito en $Netlogon\map-drives.ps1"
+
+# ---------- GPO ----------
+$gpo = Get-GPO -Name $NombreGPO -ErrorAction SilentlyContinue
+if (-not $gpo) { $gpo = New-GPO -Name $NombreGPO -Comment "Mapea P: al departamento del usuario" }
+Write-Host "GPO: $($gpo.DisplayName) [$($gpo.Id)]"
+
+$Accion = 'powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -File \\SRV-DC01\NETLOGON\map-drives.ps1'
+Set-GPRegistryValue -Name $NombreGPO `
+    -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" `
+    -ValueName "MapDrives" -Type String -Value $Accion | Out-Null
+
+if (-not (Get-GPInheritance -Target $Raiz).GpoLinks | Where-Object { $_.DisplayName -eq $NombreGPO }) {
+    New-GPLink -Name $NombreGPO -Target $Raiz -LinkEnabled Yes | Out-Null
+}
+
+# ---------- Aplicar ----------
+gpupdate /force | Out-Null
+
+Write-Host "`n=== GPO ==="
+Get-GPO -Name $NombreGPO | Select-Object DisplayName,Id,GpoStatus | Format-List
+Write-Host "=== VALOR DE REGISTRO ==="
+Get-GPRegistryValue -Name $NombreGPO -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" |
+    Select-Object KeyPath,ValueName,Value | Format-List
+Write-Host "=== VINCULO ==="
+Get-GPInheritance -Target $Raiz | Select-Object -ExpandProperty GpoLinks |
+    Select-Object DisplayName,Enabled,Order | Format-Table -AutoSize
+Write-Host "=== NETLOGON ==="
+Get-ChildItem $Netlogon | Select-Object Name,Length | Format-Table -AutoSize
+
+Stop-Transcript

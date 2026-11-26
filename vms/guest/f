@@ -1,0 +1,74 @@
+$ErrorActionPreference = "Continue"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f6.log -Force
+
+Write-Host "=== DISCOS ==="
+Get-Disk | Format-Table Number,FriendlyName,Size,PartitionStyle,OperationalStatus -AutoSize
+Get-Partition -DiskNumber 0 | Format-Table PartitionNumber,DriveLetter,Offset,Size,Type -AutoSize
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,DriveType,FileSystem,Size -AutoSize
+
+$disco = Get-Disk -Number 0
+$usado = (Get-Partition -DiskNumber 0 | Measure-Object -Property Size -Sum).Sum
+$libre = $disco.Size - $usado
+Write-Host ("Espacio sin asignar: {0} GB" -f [math]::Round($libre/1GB,1))
+
+# ---------- Crear D: ----------
+if (-not (Get-Volume -DriveLetter D -ErrorAction SilentlyContinue)) {
+    if ($libre -gt 1GB) {
+        Write-Host "Creando y formateando la particion D:..."
+        @"
+select disk 0
+create partition primary
+format fs=ntfs quick label=DATOS
+assign letter=D
+"@ | diskpart
+    } else {
+        Write-Warning "No hay espacio sin asignar. Revisar el resize del disco."
+    }
+} else {
+    Write-Host "D: ya existe."
+}
+
+Start-Sleep -Seconds 2
+
+# ---------- Carpetas ----------
+$Deptos      = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+$UsuariosSam = "pdiaz","jperez","mgomez","clopez","amartinez","lfernandez","sromero"
+
+if (Get-Volume -DriveLetter D -ErrorAction SilentlyContinue) {
+    New-Item -ItemType Directory -Path "D:\Publicos","D:\Privados" -Force | Out-Null
+    foreach ($d in $Deptos)      { New-Item -ItemType Directory -Path "D:\Publicos\$d" -Force | Out-Null }
+    foreach ($s in $UsuariosSam) { New-Item -ItemType Directory -Path "D:\Privados\$s" -Force | Out-Null }
+
+    if (-not (Get-SmbShare -Name "Publicos" -ErrorAction SilentlyContinue)) {
+        New-SmbShare -Name "Publicos" -Path "D:\Publicos" `
+            -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+    }
+    if (-not (Get-SmbShare -Name "Privados" -ErrorAction SilentlyContinue)) {
+        New-SmbShare -Name "Privados" -Path "D:\Privados" `
+            -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+    }
+
+    foreach ($d in $Deptos) {
+        $ruta = "D:\Publicos\$d"
+        icacls "$ruta" /inheritance:r | Out-Null
+        icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\GG_${d}_Escritura:(OI)(CI)M" "FIRULAIS\GG_${d}_Lectura:(OI)(CI)RX" | Out-Null
+    }
+    foreach ($s in $UsuariosSam) {
+        $ruta = "D:\Privados\$s"
+        icacls "$ruta" /inheritance:r | Out-Null
+        icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\$($s):(OI)(CI)M" | Out-Null
+    }
+}
+
+# ---------- Resumen ----------
+Write-Host "`n=== VOLUMENES ==="
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,DriveType,FileSystem,Size -AutoSize
+Write-Host "`n=== SHARES ==="
+Get-SmbShare | Select-Object Name,Path | Format-Table -AutoSize
+Write-Host "`n=== NTFS PUBLICO Ventas ==="
+icacls "D:\Publicos\Ventas"
+Write-Host "`n=== NTFS PRIVADO jperez ==="
+icacls "D:\Privados\jperez"
+
+Stop-Transcript

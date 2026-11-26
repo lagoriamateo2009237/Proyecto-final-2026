@@ -1,0 +1,76 @@
+$ErrorActionPreference = "Continue"
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f5.log -Force
+
+Write-Host "=== ANTES ==="
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,DriveType,FileSystem,Size -AutoSize
+Get-Partition -DiskNumber 0 | Format-Table PartitionNumber,DriveLetter,Size,Type -AutoSize
+
+# ---------- 1. Sacar el DVD de D: ----------
+$dvd = Get-CimInstance Win32_LogicalDisk | Where-Object { $_.DriveType -eq 5 -and $_.DeviceID -eq "D:" }
+if ($dvd) {
+    Write-Host "Moviendo el DVD de D: a Z:..."
+    @"
+select volume D
+assign letter=Z
+"@ | diskpart
+} else {
+    Write-Host "D: no es un DVD."
+}
+
+# ---------- 2. Particion de datos a D: ----------
+$data = Get-Partition -DiskNumber 0 -ErrorAction SilentlyContinue |
+        Where-Object { $_.DriveLetter -ne "C" -and $_.Size -gt 20GB -and $_.Type -eq "Basic" } |
+        Select-Object -First 1
+if (-not $data) {
+    Write-Warning "No se encontro la particion de datos de ~30 GB."
+} elseif ($data.DriveLetter -ne "D") {
+    Write-Host "Asignando D: a la particion $($data.PartitionNumber)..."
+    Set-Partition -DiskNumber 0 -PartitionNumber $data.PartitionNumber -NewDriveLetter D
+} else {
+    Write-Host "La particion de datos ya es D:."
+}
+
+Start-Sleep -Seconds 2
+
+# ---------- 3. Carpetas ----------
+$Deptos      = "Gerencia","Ventas","Compras","Administracion","Sistemas","RRHH"
+$UsuariosSam = "pdiaz","jperez","mgomez","clopez","amartinez","lfernandez","sromero"
+
+New-Item -ItemType Directory -Path "D:\Publicos","D:\Privados" -Force | Out-Null
+foreach ($d in $Deptos)      { New-Item -ItemType Directory -Path "D:\Publicos\$d" -Force | Out-Null }
+foreach ($s in $UsuariosSam) { New-Item -ItemType Directory -Path "D:\Privados\$s" -Force | Out-Null }
+
+# ---------- 4. Shares ----------
+if (-not (Get-SmbShare -Name "Publicos" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Publicos" -Path "D:\Publicos" `
+        -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+}
+if (-not (Get-SmbShare -Name "Privados" -ErrorAction SilentlyContinue)) {
+    New-SmbShare -Name "Privados" -Path "D:\Privados" `
+        -ChangeAccess "FIRULAIS\Domain Users" -FullAccess "FIRULAIS\Domain Admins"
+}
+
+# ---------- 5. NTFS ----------
+foreach ($d in $Deptos) {
+    $ruta = "D:\Publicos\$d"
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\GG_${d}_Escritura:(OI)(CI)M" "FIRULAIS\GG_${d}_Lectura:(OI)(CI)RX" | Out-Null
+}
+foreach ($s in $UsuariosSam) {
+    $ruta = "D:\Privados\$s"
+    icacls "$ruta" /inheritance:r | Out-Null
+    icacls "$ruta" /grant "FIRULAIS\Domain Admins:(OI)(CI)F" "NT AUTHORITY\SYSTEM:(OI)(CI)F" "FIRULAIS\$($s):(OI)(CI)M" | Out-Null
+}
+
+# ---------- 6. Resumen ----------
+Write-Host "`n=== DESPUES ==="
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,DriveType,FileSystem,Size -AutoSize
+Write-Host "`n=== SHARES ==="
+Get-SmbShare | Select-Object Name,Path | Format-Table -AutoSize
+Write-Host "`n=== NTFS PUBLICO Ventas ==="
+icacls "D:\Publicos\Ventas"
+Write-Host "`n=== NTFS PRIVADO jperez ==="
+icacls "D:\Privados\jperez"
+
+Stop-Transcript

@@ -1,0 +1,60 @@
+$ErrorActionPreference = "Continue"
+Start-Transcript -Path C:\f1.log -Force
+
+# ---------- RED ----------
+$todas = Get-NetAdapter | Where-Object Status -eq "Up"
+$nat = Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+       Where-Object { $_.IPAddress -like "10.0.2.*" } |
+       Select-Object -ExpandProperty InterfaceAlias -Unique
+if (-not $nat) { $nat = $todas[0].Name }
+$lan = ($todas | Where-Object { $_.Name -ne $nat } | Select-Object -First 1).Name
+if (-not $lan) { throw "No se encontro la placa interna. Revisar VirtualBox." }
+Write-Host "LAN = $lan | NAT = $nat"
+
+Get-NetIPAddress -InterfaceAlias $lan -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+  ForEach-Object {
+    if ($_.IPAddress -ne "192.168.10.10") {
+      Remove-NetIPAddress -InputObject $_ -Confirm:$false -ErrorAction SilentlyContinue
+    }
+  }
+
+New-NetIPAddress -InterfaceAlias $lan -IPAddress 192.168.10.10 -PrefixLength 24 -ErrorAction SilentlyContinue
+Set-NetConnectionProfile -InterfaceAlias $lan -NetworkCategory Private -ErrorAction SilentlyContinue
+New-NetFirewallRule -DisplayName "ICMPv4" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow -ErrorAction SilentlyContinue
+Set-DnsClient -InterfaceAlias $nat -RegisterThisConnectionsAddress $false -ErrorAction SilentlyContinue
+Set-NetIPInterface -InterfaceAlias $nat -InterfaceMetric 9000 -ErrorAction SilentlyContinue
+
+# ---------- DISCO D: ----------
+Update-HostStorageCache -ErrorAction SilentlyContinue
+Update-Disk -Number 0 -ErrorAction SilentlyContinue
+if (-not (Get-Volume -DriveLetter D -ErrorAction SilentlyContinue)) {
+    $disco = Get-Disk -Number 0
+    $usado = (Get-Partition -DiskNumber 0 | Measure-Object -Property Size -Sum).Sum
+    $libre = $disco.Size - $usado
+    Write-Host ("Sin asignar: {0} GB" -f [math]::Round($libre/1GB,1))
+    if ($libre -gt 1GB) {
+        @"
+select disk 0
+create partition primary
+format fs=ntfs quick label=DATOS
+assign letter=D
+"@ | diskpart
+    } else {
+        Write-Warning "No hay espacio sin asignar. Avisar para revisar el resize."
+    }
+} else {
+    Write-Host "D: ya existe"
+}
+
+# ---------- HORA Y NOMBRE ----------
+Set-TimeZone -Id "America/Argentina/Buenos_Aires" -ErrorAction SilentlyContinue
+if ((hostname) -ne "SRV-DC01") { Rename-Computer -NewName "SRV-DC01" -Force }
+
+Write-Host "`n=== RESULTADO ==="
+Get-NetIPConfiguration | Format-List InterfaceAlias,IPv4Address,IPv4DefaultGateway
+Get-Volume | Format-Table DriveLetter,FileSystemLabel,Size,SizeRemaining -AutoSize
+
+Stop-Transcript
+Write-Host "`nReiniciando en 20 segundos..."
+Start-Sleep -Seconds 20
+Restart-Computer -Force

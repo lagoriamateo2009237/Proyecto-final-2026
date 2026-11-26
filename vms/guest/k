@@ -1,0 +1,22 @@
+$ErrorActionPreference = "Stop"
+Import-Module GroupPolicy
+try { Stop-Transcript | Out-Null } catch {}
+Start-Transcript -Path C:\f11.log -Force
+
+$NombreGPO = "Unidades de red FIRULAIS"
+
+$Valor = 'powershell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -Command "for($i=0;$i -lt 60;$i++){ if(Test-Path \\SRV-DC01\NETLOGON\map-drives.ps1){ iex (gc \\SRV-DC01\NETLOGON\map-drives.ps1 -Raw); break }; Start-Sleep 4 }"'
+
+Set-GPRegistryValue -Name $NombreGPO `
+    -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" `
+    -ValueName "MapDrives" -Type String -Value $Valor | Out-Null
+
+gpupdate /force | Out-Null
+
+Write-Host "=== VALOR APLICADO ==="
+(Get-GPRegistryValue -Name $NombreGPO -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" -ValueName MapDrives).Value
+
+Write-Host "`n=== VERSION GPO ==="
+(Get-GPO -Name $NombreGPO).User.DSVersion
+
+Stop-Transcript
