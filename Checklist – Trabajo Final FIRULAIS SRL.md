@@ -52,8 +52,8 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - [x] Interpretar el **plano AutoCAD** (escalas, distribución, rutas de cableado)
 - [x] Identificar zonas críticas: sala de servidores (racks, UPS, refrigeración), puntos de acceso WiFi y puestos de trabajo
 - [x] Hacer el **mapeo de equipos** por piso y oficina con simbología **ANSI/TIA-606-B** (AutoCAD, Lucidchart o Visio)
-- [x] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red, notas como cableado blindado) → tabla «Requerimientos de red por piso y oficina» en el cap. 2 del informe (73 PCs, 13 impresoras, 86 puntos)
-- [x] Hacer el **inventario técnico**: 300 PCs, 9 servidores, nodos de red, cableado y accesorios
+- [ ] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red, notas como cableado blindado) → tabla «Requerimientos de red por piso y oficina» en el cap. 2 del informe (73 PCs, 13 impresoras, 86 puntos)
+- [ ] Hacer el **inventario técnico**: 300 PCs, 9 servidores, nodos de red, cableado y accesorios
 
 ### Presupuesto
 

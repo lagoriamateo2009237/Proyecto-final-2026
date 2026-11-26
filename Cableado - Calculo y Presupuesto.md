@@ -8,7 +8,7 @@
 1. Se leyó el DWG desde OpenCAD Studio (MCP): se extrajeron las **69 polilíneas de la capa `Cableado`** con sus coordenadas reales.
 2. Se clasificaron por planta según su posición respecto de los rótulos (PLANTA BAJA / 1ra / 2da / 3ra) y se midió cada tramo con hipotenusa entre vértices.
 3. Se contaron los **puntos de red** como los extremos de tendido que caen a los puestos (sin contar las uniones del pasillo).
-4. Se cruzó con la hoja **"PCs por sector"** del presupuesto de equipos (73 PCs en 30 sectores) y se agregaron periféricos en red.
+4. Se cruzó con la hoja **"PCs por sector"** del presupuesto de equipos (73 PCs en 32 sectores) y se agregaron periféricos en red.
 5. Se aplicaron los criterios de canalización de TIA-568-B con reserva del 10%.
 
 ## 2. Lo que hay dibujado en el CAD
