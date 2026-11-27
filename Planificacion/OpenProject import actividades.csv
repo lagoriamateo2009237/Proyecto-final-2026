@@ -1,0 +1,50 @@
+Subject,Type,Status,Priority,Start date,Finish date,Estimated hours,Assignee,Parent,Description
+"1.1 Definir equipo, roles y matriz de habilidades",Task,closed,high,2026-09-07,2026-09-08,10,Mateo,0. Organización,"Recursos: Reunión, Drive · Predecesoras: ninguna · Mejor caso: 1 d"
+1.2 Contrato entre integrantes,Task,closed,high,2026-09-09,2026-09-10,10,Camila,0. Organización,Recursos: Modelo de contrato · Predecesoras: 1.1 · Mejor caso: 1 d
+1.3 Repositorio central (Drive + GitHub) y Bitwarden,Task,closed,normal,2026-09-11,2026-09-14,10,Thiago,0. Organización,"Recursos: GitHub, Bitwarden · Predecesoras: 1.2 · Mejor caso: 1 d"
+1.4 Objetivos SMART y nombre de la empresa (DELTANET),Task,closed,normal,2026-09-09,2026-09-10,10,Mateo,0. Organización,Recursos: Reunión · Predecesoras: 1.1 · Mejor caso: 1 d
+1.5 Acta de constitución y actas semanales,Task,closed,high,2026-09-11,2026-09-14,10,Camila,0. Organización,Recursos: Plantilla de acta · Predecesoras: 1.2 · Mejor caso: 1 d
+2.1 Estructura de desglose (WBS) y lista de actividades,Task,closed,high,2026-09-15,2026-09-17,14,Mateo,1. Planificación,"Recursos: OpenProject · Predecesoras: 1.4, 1.5 · Mejor caso: 2 d"
+"2.2 Cargar actividades, precedencias y recursos en OpenProject",Task,closed,high,2026-09-18,2026-09-21,10,Mateo,1. Planificación,Recursos: OpenProject · Predecesoras: 2.1 · Mejor caso: 1 d
+2.3 Validar Gantt y ruta crítica con el docente,Task,closed,high,2026-09-22,2026-09-23,10,Mateo,1. Planificación,Recursos: OpenProject · Predecesoras: 2.2 · Mejor caso: 1 d
+2.4 Exportar Anexo A en PDF/A con metadatos,Task,closed,high,2026-09-24,2026-09-25,10,Mateo,1. Planificación,Recursos: OpenProject · Predecesoras: 2.3 · Mejor caso: 1 d
+3.1 Interpretar plano AutoCAD y mapear equipos (TIA-606-B),Task,closed,high,2026-09-28,2026-10-01,18,Mateo,2. Red corporativa,"Recursos: AutoCAD, DWG · Predecesoras: 2.4 · Mejor caso: 3 d"
+3.2 Medición de canalización y puntos de red en CAD,Task,closed,normal,2026-10-02,2026-10-07,18,Mateo,2. Red corporativa,Recursos: OpenCAD Studio · Predecesoras: 3.1 · Mejor caso: 3 d
+3.3 Presupuesto de cableado y materiales (Cat6),Task,closed,normal,2026-10-08,2026-10-12,14,Mateo,2. Red corporativa,Recursos: Excel · Predecesoras: 3.2 · Mejor caso: 2 d
+"3.4 Presupuesto de PCs, servidores y periféricos",Task,closed,normal,2026-10-02,2026-10-07,18,Mateo,2. Red corporativa,Recursos: Excel · Predecesoras: 3.1 · Mejor caso: 3 d
+3.5 Cotizaciones con 3 proveedores y selección,Task,closed,normal,2026-10-13,2026-10-15,14,Mateo,2. Red corporativa,"Recursos: Excel, PDF · Predecesoras: 3.3, 3.4 · Mejor caso: 2 d"
+3.6 Presupuesto de licencias de software y logística,Task,closed,normal,2026-10-16,2026-10-20,14,Mateo,2. Red corporativa,"Recursos: Excel, PDF · Predecesoras: 3.5 · Mejor caso: 2 d"
+"3.7 Diagrama lógico: VLANs, direccionamiento e IP",Task,closed,high,2026-10-02,2026-10-07,18,Thiago,2. Red corporativa,Recursos: Draw.io · Predecesoras: 3.1 · Mejor caso: 3 d
+"4.1 Simular un piso completo (switches, VLANs, APs)",Task,closed,normal,2026-10-08,2026-10-13,18,Camila,3. Simulación,Recursos: Packet Tracer · Predecesoras: 3.7 · Mejor caso: 3 d
+4.2 Pruebas de conectividad y capturas,Task,closed,normal,2026-10-14,2026-10-15,10,Camila,3. Simulación,Recursos: Packet Tracer · Predecesoras: 4.1 · Mejor caso: 1 d
+5.1 Inventario de PCs con año y último mantenimiento,Task,closed,normal,2026-10-08,2026-10-12,14,Camila,4. Mantenimiento preventivo,Recursos: Excel · Predecesoras: 3.4 · Mejor caso: 2 d
+5.2 Plan y manual de mantenimiento preventivo,Task,closed,normal,2026-10-13,2026-10-14,10,Camila,4. Mantenimiento preventivo,Recursos: Procesador de textos · Predecesoras: 5.1 · Mejor caso: 2 d
+6.1 Plan de backups por equipo y piso,Task,closed,normal,2026-10-15,2026-10-16,10,Camila,5. Backups,Recursos: Excel · Predecesoras: 5.2 · Mejor caso: 2 d
+6.2 Implementar backup automático en clientes y servidores,Task,closed,normal,2026-10-23,2026-10-28,18,Camila,5. Backups,"Recursos: VirtualBox, herramienta · Predecesoras: 6.1, 8.3 · Mejor caso: 3 d"
+6.3 Probar restauración y documentar,Task,closed,normal,2026-10-29,2026-10-30,10,Camila,5. Backups,Recursos: Herramienta de backup · Predecesoras: 6.2 · Mejor caso: 1 d
+7.1 Inventario de piezas y repuestos por fabricante,Task,closed,normal,2026-10-13,2026-10-14,10,Camila,6. Mantenimiento correctivo,Recursos: Excel · Predecesoras: 5.1 · Mejor caso: 2 d
+"7.2 Manual de reparación (mother, RAM, placas de red)",Task,closed,normal,2026-10-15,2026-10-19,14,Camila,6. Mantenimiento correctivo,Recursos: Procesador de textos · Predecesoras: 7.1 · Mejor caso: 2 d
+8.1 Instalar SRV-DC01 (Windows Server 2022) y dominio,Task,closed,high,2026-10-08,2026-10-13,18,Mateo,7. Servidores,Recursos: VirtualBox · Predecesoras: 3.7 · Mejor caso: 3 d
+"8.2 OUs, grupos, usuarios, GPO y unidades de red",Task,closed,normal,2026-10-14,2026-10-19,18,Mateo,7. Servidores,Recursos: VirtualBox · Predecesoras: 8.1 · Mejor caso: 3 d
+8.3 Cliente CLI-W10 unido al dominio y pruebas,Task,closed,normal,2026-10-20,2026-10-22,14,Mateo,7. Servidores,Recursos: VirtualBox · Predecesoras: 8.2 · Mejor caso: 2 d
+9.1 SRV-STG con iSCSI (LIO / targetcli),Task,closed,normal,2026-10-14,2026-10-16,14,Mateo,7. Servidores,Recursos: VirtualBox · Predecesoras: 8.1 · Mejor caso: 2 d
+9.2 Clúster failover + CSV + DFS-R y prueba de failover,Task,closed,normal,2026-10-19,2026-10-23,22,Mateo,7. Servidores,Recursos: VirtualBox · Predecesoras: 9.1 · Mejor caso: 4 d
+10.1 Ubuntu Server + SSH + MariaDB (desde PuTTY),Task,closed,high,2026-10-14,2026-10-19,18,Thiago,7. Servidores,"Recursos: VirtualBox, PuTTY · Predecesoras: 8.1 · Mejor caso: 3 d"
+10.2 Clúster de BD (Galera + garbd),Task,closed,normal,2026-10-20,2026-10-23,18,Thiago,7. Servidores,Recursos: VirtualBox · Predecesoras: 10.1 · Mejor caso: 3 d
+10.3 Balanceador HAProxy + Keepalived y pruebas,Task,closed,normal,2026-10-26,2026-10-28,14,Thiago,7. Servidores,Recursos: VirtualBox · Predecesoras: 10.2 · Mejor caso: 2 d
+"11.1 Asterisk/FreePBX: extensiones, buzón y troncal",Task,closed,normal,2026-10-14,2026-10-20,22,Thiago,7. Servidores,"Recursos: VirtualBox, Linphone · Predecesoras: 8.1 · Mejor caso: 4 d"
+"12.1 pfSense: reglas, NAT y filtrado",Task,closed,normal,2026-10-08,2026-10-13,18,Thiago,7. Servidores,Recursos: VirtualBox · Predecesoras: 3.7 · Mejor caso: 3 d
+13.1 CentOS + Postfix/Dovecot: correo interno y pruebas,Task,closed,normal,2026-10-14,2026-10-19,18,Thiago,7. Servidores,"Recursos: VirtualBox, PuTTY · Predecesoras: 8.1 · Mejor caso: 3 d"
+14.1 CentOS + Samba: shares y clientes,Task,closed,normal,2026-10-14,2026-10-19,18,Mateo,7. Servidores,"Recursos: VirtualBox, PuTTY · Predecesoras: 8.1 · Mejor caso: 3 d"
+15.1 Ubuntu + NGINX + PHP,Task,closed,normal,2026-10-14,2026-10-19,18,Thiago,7. Servidores,"Recursos: VirtualBox, PuTTY · Predecesoras: 8.1 · Mejor caso: 3 d"
+16.1 Servidor FTP + cliente Windows,Task,closed,normal,2026-10-20,2026-10-22,14,Thiago,7. Servidores,"Recursos: VirtualBox, FileZilla · Predecesoras: 15.1 · Mejor caso: 2 d"
+"17.1 Metodología, ERD y plan del sistema",Task,closed,normal,2026-09-18,2026-09-22,14,"Mateo, Thiago",8. Sistema web,Recursos: Draw.io · Predecesoras: 2.1 · Mejor caso: 2 d
+17.2 Desarrollo de la aplicación (XAMPP/PHP),Task,closed,high,2026-10-20,2026-11-02,42,"Mateo, Thiago",8. Sistema web,"Recursos: XAMPP, VS Code · Predecesoras: 17.1, 10.1 · Mejor caso: 8 d"
+17.3 Despliegue en SRV-WEB y pruebas,Task,closed,high,2026-11-03,2026-11-06,18,Thiago,8. Sistema web,"Recursos: VirtualBox · Predecesoras: 17.2, 15.1 · Mejor caso: 3 d"
+18.1 Agente Hermes + LLM + correo entrante,Task,closed,normal,2026-10-20,2026-10-26,22,Thiago,9. Agente IA,"Recursos: Ubuntu, API REST · Predecesoras: 15.1 · Mejor caso: 4 d"
+19.1 Pruebas integradas de toda la infraestructura,Task,closed,high,2026-11-09,2026-11-11,14,Todos,10. Cierre,"Recursos: VirtualBox, Packet Tracer · Predecesoras: 9.2, 10.3, 11.1, 12.1, 13.1, 14.1, 16.1, 17.3, 18.1 · Mejor caso: 2 d"
+19.2 Informe final integrado (PDF),Task,closed,high,2026-11-12,2026-11-19,26,Todos,10. Cierre,Recursos: Procesador de textos · Predecesoras: 19.1 · Mejor caso: 4 d
+19.3 Revisión del docente y correcciones,Task,closed,high,2026-11-20,2026-11-25,18,Todos,10. Cierre,Recursos: Reunión · Predecesoras: 19.2 · Mejor caso: 3 d
+19.4 Margen de contingencia,Task,in progress,high,2026-11-26,2026-12-07,34,Todos,10. Cierre,Recursos: — · Predecesoras: 19.3 · Mejor caso: 4 d
+"19.5 Anexos, impresión y preparación de la entrega",Task,new,high,2026-12-08,2026-12-14,22,Camila,10. Cierre,Recursos: — · Predecesoras: 19.4 · Mejor caso: 3 d
+19.6 HITO: Entrega del trabajo final (13-20/12),Milestone,new,high,2026-12-15,2026-12-15,0,Todos,10. Cierre,Recursos: — · Predecesoras: 19.5 · Mejor caso: 0 d

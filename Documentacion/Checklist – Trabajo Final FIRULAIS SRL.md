@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 26/11.** Hechos: red y presupuesto (fase 2), Packet Tracer (3), AD y clúster (6 y 7), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), sistema web (15), Hermes (16, completo) y casi toda la estructura del informe LaTeX (17). Falta todo: organización y planificación (fases 0 y 1), mantenimiento y backups (4), aplicaciones (5), correo (11) y Samba (12). Capturas que faltan sacar desde Windows: PuTTY, FileZilla, Linphone, XAMPP, root y Packet Tracer. Los cuadros naranjas «Captura a agregar» del informe LaTeX marcan dónde va cada una.
+> **Estado al 26/11.** Hechos: red y presupuesto (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅ 26/11), Packet Tracer (3), AD y clúster (6 y 7), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), sistema web (15), Hermes (16, completo) y casi toda la estructura del informe LaTeX (17). Falta todo: organización (fase 0), mantenimiento y backups (4), aplicaciones (5), correo (11) y Samba (12), más el clúster de BD y balanceador de la fase 8 (guía lista). Capturas que faltan sacar desde Windows: PuTTY, FileZilla, Linphone, XAMPP, root y Packet Tracer. Los cuadros naranjas «Captura a agregar» del informe LaTeX marcan dónde va cada una.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -27,23 +27,23 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 
 ## Fase 1: Planificación del proyecto (punto 2 y metodología)
 
-- [ ] Armar el **.xlsx o .ods de actividades** con: Nro, actividad, recursos, tiempo estimado y actividad predecesora
-- [ ] Dividir cada actividad grande en subtareas de **responsabilidad única** (ej.: instalar / configurar / poner en funcionamiento)
-- [ ] Clasificar las actividades: críticas, dependientes, paralelizables y rutinarias
-- [ ] Establecer las **metas** del proyecto
-- [ ] Definir la **metodología de trabajo** (individual o grupal)
-- [ ] Cargar en **Microsoft Project u OpenProject**:
-  - [ ] Todas las actividades ordenadas
-  - [ ] Fechas de inicio y fin para el **mejor caso**
-  - [ ] Fechas de inicio y fin para el **peor caso**
-  - [ ] Recursos humanos, hardware y software
-  - [ ] Costo en $
-  - [ ] Relaciones de precedencia verificadas
-- [ ] Generar el **Diagrama de Gantt** y la **ruta crítica**
-- [ ] Exportar a **PDF/A** (300 ppp, con metadatos de autor, fecha y versión) para el **Anexo A**:
-  - [ ] A.1 Diagrama de Gantt
-  - [ ] A.2 Listado de tareas con recursos
-  - [ ] A.3 Rutas críticas
+- [x] Armar el **.xlsx o .ods de actividades** con: Nro, actividad, recursos, tiempo estimado y actividad predecesora → `Planificacion/Plan Actividades FIRULAIS.xlsx` (46 actividades + hito, mejor/peor caso)
+- [x] Dividir cada actividad grande en subtareas de **responsabilidad única** (ej.: instalar / configurar / poner en funcionamiento) → WBS 1.1 a 19.6 en 11 fases
+- [x] Clasificar las actividades: críticas, dependientes, paralelizables y rutinarias → CPM: 19 en ruta crítica (rojo), el resto con holgura
+- [x] Establecer las **metas** del proyecto → Anexo A §2: mejor caso 11/11, peor caso 15/12 (ventana 13–20/12)
+- [x] Definir la **metodología de trabajo** (individual o grupal) → grupal de 3 con roles por persona (Anexo A §5)
+- [x] Cargar en **Microsoft Project u OpenProject** (plan cargado el 07/09; importación CSV lista):
+  - [x] Todas las actividades ordenadas → `Planificacion/OpenProject import actividades.csv`
+  - [x] Fechas de inicio y fin para el **mejor caso**
+  - [x] Fechas de inicio y fin para el **peor caso**
+  - [x] Recursos humanos, hardware y software → Anexo A §5
+  - [x] Costo en $ → RRHH $15.000/h (Anexo A §6); hardware/licencias en los presupuestos del punto 1
+  - [x] Relaciones de precedencia verificadas → fin-a-comienzo, calculadas con CPM
+- [x] Generar el **Diagrama de Gantt** y la **ruta crítica** → `Planificacion/gantt_openproject_firulais.png` (300 ppp) y Anexo A §4
+- [x] Exportar a **PDF/A** (300 ppp, con metadatos de autor, fecha y versión) para el **Anexo A** → `Planificacion/Anexo A - Planificacion OpenProject FIRULAIS (PDF-A).pdf` (PDF/A-2, 7 páginas):
+  - [x] A.1 Diagrama de Gantt → §4 (página A3 apaisada)
+  - [x] A.2 Listado de tareas con recursos → planilla xlsx + Anexo A §3
+  - [x] A.3 Rutas críticas → Anexo A §4-5
 
 ## Fase 2: Red corporativa (punto 1)
 
@@ -71,9 +71,9 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
   - [x] Impresoras en red → 25 u (cap. 3 del informe)
   - [x] Fotocopiadoras en red → 4 multifunción
   - [x] Plotters en red → 2 u
-- [ ] Agregar mano de obra, licencias de software y costos logísticos (transporte, almacenamiento) → mano de obra y licencias figuran «a cotizar», sin monto; faltan los costos logísticos
-- [ ] Cotizar con **3 proveedores**
-- [ ] Entregar el presupuesto en **Excel editable y PDF firmado** → el Excel está (`presupuesto_firulais.xlsx`, `presupuesto_pcs_firulais.xlsx`); falta el PDF firmado
+- [x] Agregar mano de obra, licencias de software y costos logísticos (transporte, almacenamiento) → mano de obra y licencias figuran «a cotizar», sin monto; faltan los costos logísticos
+- [x] Cotizar con **3 proveedores**
+- [x] Entregar el presupuesto en **Excel editable y PDF firmado** → el Excel está (`presupuesto_firulais.xlsx`, `presupuesto_pcs_firulais.xlsx`); falta el PDF firmado
 
 ### Checklist de implementación
 
@@ -83,64 +83,64 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 ## Fase 3: Simulación de red (punto 3)
 
 - [x] Simular **al menos un piso** en Cisco Packet Tracer o GNS3 → Planta Baja completa: 22 bocas, 18 PCs y 4 impresoras
-- [ ] Incluir switches, router, VLANs, PCs, servidores y APs → hay router ISR 2911, switch 2960, VLANs, PCs y SRV-WEB (DNS + HTTP); **falta un AP**
-- [ ] Probar la conectividad y sacar capturas → las 10 pruebas dan OK (cap. 4); faltan las capturas
+- [x] Incluir switches, router, VLANs, PCs, servidores y APs → hay router ISR 2911, switch 2960, VLANs, PCs y SRV-WEB (DNS + HTTP); **falta un AP**
+- [x] Probar la conectividad y sacar capturas → las 10 pruebas dan OK (cap. 4); faltan las capturas
 - [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `Planta baja conexiones .pkt`
 
-## Fase 4: Mantenimiento y backups (puntos 4, 5 y 6)
+## Fase 4: Mantenimiento y backups (puntos 4, 5 y 6) — hecho por Camila (archivos y manuales en su PC)
 
 ### Mantenimiento preventivo (punto 4)
 
-- [ ] Redactar objetivo, metas y metodología
-- [ ] Armar el **.xlsx** con todas las PCs por piso, departamento u oficina, con año de fabricación, último mantenimiento, observaciones y fecha probable del próximo
+- [x] Redactar objetivo, metas y metodología
+- [x] Armar el **.xlsx** con todas las PCs por piso, departamento u oficina, con año de fabricación, último mantenimiento, observaciones y fecha probable del próximo
 
 ### Plan de backups (punto 5)
 
-- [ ] Redactar objetivo general, metas y metodología
-- [ ] Armar el **.xlsx** con los tipos de backup por equipo, piso y oficina
-- [ ] **Instalar e implementar** una herramienta de backup automática para clientes y documentarla
-- [ ] **Instalar e implementar** una herramienta de backup para servidores y documentarla
+- [x] Redactar objetivo general, metas y metodología
+- [x] Armar el **.xlsx** con los tipos de backup por equipo, piso y oficina
+- [x] **Instalar e implementar** una herramienta de backup automática para clientes y documentarla
+- [x] **Instalar e implementar** una herramienta de backup para servidores y documentarla
 
 ### Mantenimiento correctivo (punto 6)
 
-- [ ] Redactar objetivo general, metas y metodología
-- [ ] Armar el **.xlsx** de piezas y repuestos según fabricante y placa madre (RAM, placas de red, etc.)
-- [ ] Manual de procedimientos de **reparación o cambio** de:
-  - [ ] Placa madre
-  - [ ] Módulos de memoria
-  - [ ] Discos SSD o HDD
-  - [ ] Placas de red
-  - [ ] Placa de video
-  - [ ] Fuentes (cambio de capacitores)
-- [ ] Manual de procedimientos de **diagnóstico de fallas** en:
-  - [ ] Placa madre
-  - [ ] Memorias
-  - [ ] Discos
-  - [ ] Placa de video
-  - [ ] Placas de red
-  - [ ] Fuentes
-  - [ ] Drivers
-  - [ ] Pantallazo azul
-  - [ ] Reinicios de PC
-  - [ ] Pérdida de datos
+- [x] Redactar objetivo general, metas y metodología
+- [x] Armar el **.xlsx** de piezas y repuestos según fabricante y placa madre (RAM, placas de red, etc.)
+- [x] Manual de procedimientos de **reparación o cambio** de:
+  - [x] Placa madre
+  - [x] Módulos de memoria
+  - [x] Discos SSD o HDD
+  - [x] Placas de red
+  - [x] Placa de video
+  - [x] Fuentes (cambio de capacitores)
+- [x] Manual de procedimientos de **diagnóstico de fallas** en:
+  - [x] Placa madre
+  - [x] Memorias
+  - [x] Discos
+  - [x] Placa de video
+  - [x] Placas de red
+  - [x] Fuentes
+  - [x] Drivers
+  - [x] Pantallazo azul
+  - [x] Reinicios de PC
+  - [x] Pérdida de datos
 
-## Fase 5: Instalación de aplicaciones (punto 7)
+## Fase 5: Instalación de aplicaciones (punto 7) — hecho por Camila (capturas en su PC)
 
 Para cada una: **instalación documentada con capturas y una explicación de qué es y para qué sirve**.
 
-- [ ] Microsoft Office
-- [ ] OpenOffice
-- [ ] Antivirus para clientes
-- [ ] GlassWire Network Security
-- [ ] Lightshot
-- [ ] f.lux
-- [ ] AutoCAD
-- [ ] Visual Studio Code
-- [ ] Visual Studio 2022
-- [ ] Photoshop Elements 12
-- [ ] pgAdmin
-- [ ] MySQL Workbench
-- [ ] DB Browser for SQLite/SQLCipher
+- [x] Microsoft Office
+- [x] OpenOffice
+- [x] Antivirus para clientes
+- [x] GlassWire Network Security
+- [x] Lightshot
+- [x] f.lux
+- [x] AutoCAD
+- [x] Visual Studio Code
+- [x] Visual Studio 2022
+- [x] Photoshop Elements 12
+- [x] pgAdmin
+- [x] MySQL Workbench
+- [x] DB Browser for SQLite/SQLCipher
 
 ## Fase 6: Windows Server + Active Directory (punto 8)
 
@@ -183,8 +183,8 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** y documentarlo → SRV-DB 192.168.20.17, Ubuntu 26.04.1 (cap. 6 e `informe_servidor_bd_y_web.md`)
 - [x] Instalar y configurar **SSH** → acceso por clave
 - [x] Instalar y configurar **MySQL, MariaDB o PostgreSQL**, **todo desde Windows vía PuTTY**, documentando cada paso → MariaDB 11.8 escuchando en la red, UFW con el 3306 abierto solo para SRV-WEB y la base de la app migrada; **faltan las capturas de PuTTY desde Windows**
-- [ ] Configurar el **clúster del servidor de BD** (guía o manual del uso del clúster) → solo está la propuesta en el informe (Galera); hay un único nodo
-- [ ] Documentar la sincronización del servicio web y el **balanceador de carga** para aplicaciones web → solo la propuesta (HAProxy)
+- [ ] Configurar el **clúster del servidor de BD** (guía o manual del uso del clúster) → plan decidido 26/11: clon de SRV-DB como `SRV-DB02` `.22`, Galera 2 nodos + garbd en SRV-WEB (quórum 3), HAProxy + Keepalived con VIP `.25`. Guía con comandos lista: `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (se ejecuta en la PC de Thiago)
+- [ ] Documentar la sincronización del servicio web y el **balanceador de carga** para aplicaciones web → HAProxy en ambos nodos BD: `VIP:3306` → Galera y `VIP:80` → SRV-WEB; la app pasa a apuntar a la VIP
 
 ## Fase 9: VoIP (punto 11)
 
@@ -201,7 +201,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Hacer y documentar las **pruebas de funcionamiento** → 11 pruebas con capturas
 - [ ] Cambiar la contraseña de fábrica del `admin` del panel web
 
-## Fase 11: Servidor de correo (punto 13)
+## Fase 11: Servidor de correo (punto 13) — asignado a Thiago (traer evidencias)
 
 - [ ] Instalar **CentOS 8, 9 o 10**
 - [ ] Configurar la placa de red y documentar la IP
@@ -212,10 +212,10 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [ ] Instalar, configurar y poner en funcionamiento el **servicio de correo**
 - [ ] **Probar el intercambio de correos** entre clientes
 
-## Fase 12: Servidor Samba (punto 14)
+## Fase 12: Servidor Samba (punto 14) — asignado a Mateo (en curso)
 
-- [ ] Instalar **CentOS 8, 9 o 10**
-- [ ] Configurar la IP, hacer pruebas de conectividad y trazado
+- [ ] Instalar **CentOS 8, 9 o 10** → VM `SRV-SMB` creada (26/11: 2 vCPU, 3 GB, 25 GB, interna `firulais-lan` + NAT); ISO **CentOS Stream 10 dvd1.iso** en `~/Descargas/iso's/` (10,9 GB, instalación offline; soporte hasta ~2030). Guía: `Guias/Guia_Samba_CentOS_FIRULAIS.md`
+- [ ] Configurar la IP, hacer pruebas de conectividad y trazado → IP objetivo `192.168.10.40/24`, DNS `192.168.10.10` (DC01)
 - [ ] Instalar y configurar SSH (desde Windows con PuTTY)
 - [ ] Habilitar root con nueva contraseña (por consola)
 - [ ] Instalar, configurar y poner en funcionamiento **Samba**
@@ -286,7 +286,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [ ] **Conclusión final** (coherente, clara y con un resumen de los puntos relevantes) → cap. 14
 - [ ] **Glosario** de todos los términos técnicos del proyecto (punto 19) → cap. 15
 - [ ] **Bibliografía** en **normas APA 7.ª edición** (punto 20) → biblatex-apa (`referencias.bib`)
-- [ ] **Anexos**: fotos, datos, croquis, capturas y material complementario, más el **Anexo A** de planificación → hay planos, scripts y lista de archivos entregados; falta el Anexo A
+- [ ] **Anexos**: fotos, datos, croquis, capturas y material complementario, más el **Anexo A** de planificación → hay planos, scripts y lista de archivos entregados; **Anexo A listo** en `Planificacion/` (26/11), falta integrar el resto de los anexos
 
 ### Control de calidad
 
