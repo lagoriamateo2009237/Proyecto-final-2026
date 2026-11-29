@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 26/11.** Hechos: red y presupuesto (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅ 26/11), Packet Tracer (3), AD y clúster (6 y 7), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), sistema web (15), Hermes (16, completo) y casi toda la estructura del informe LaTeX (17). Falta todo: organización (fase 0), mantenimiento y backups (4), aplicaciones (5), correo (11) y Samba (12), más el clúster de BD y balanceador de la fase 8 (guía lista). Capturas que faltan sacar desde Windows: PuTTY, FileZilla, Linphone, XAMPP, root y Packet Tracer. Los cuadros naranjas «Captura a agregar» del informe LaTeX marcan dónde va cada una.
+> **Estado al 27/11.** Hechos: red y presupuesto (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅ 26/11), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), **Samba (14 ✅ 27/11)**, sistema web (15), Hermes (16, completo) y casi toda la estructura del informe LaTeX (17). Falta: organización (fase 0), correo (11), el clúster de BD y balanceador de la fase 8 (guía lista, en la PC de Thiago), las capturas pendientes desde Windows (PuTTY, FileZilla, Linphone, XAMPP, root y Packet Tracer) y el armado final (17). Los cuadros naranjas «Captura a agregar» del informe LaTeX marcan dónde va cada una.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -58,22 +58,22 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 ### Presupuesto
 
 - [x] Calcular el cableado UTP con la fórmula `(puntos_red × 15 m) × 1,2` y poner el código o el cálculo
-- [x] Presupuestar cada rubro:
-  - [x] Cableado UTP Cat6
+- [x] Presupuestar cada rubro: → `Presupuestos/presupuesto_cableado_firulais.xlsx` (26/11)
+  - [x] Cableado UTP Cat6 — 10 cajas (3.050 m)
   - [x] Fichas RJ45
   - [x] Jacks RJ45
   - [x] Pacheras
-  - [x] Racks
+  - [x] Racks (3 murales 12U + 1 de piso 42U)
   - [x] Cable canal
   - [x] APs, switches, repetidores y routers 
-  - [x] PCs
-  - [x] Servidores
+  - [x] PCs → `Presupuestos/Presupuesto PCs FIRULAIS.pdf` + `Presupuestos/presupuesto_pcs_firulais.xlsx` (73 unidades, $99.300.000; pendiente definir contra los 300 del enunciado)
+  - [x] Servidores → `Presupuestos/presupuesto_firulais.xlsx`
   - [x] Impresoras en red → 25 u (cap. 3 del informe)
   - [x] Fotocopiadoras en red → 4 multifunción
   - [x] Plotters en red → 2 u
-- [x] Agregar mano de obra, licencias de software y costos logísticos (transporte, almacenamiento) → mano de obra y licencias figuran «a cotizar», sin monto; faltan los costos logísticos
-- [x] Cotizar con **3 proveedores**
-- [x] Entregar el presupuesto en **Excel editable y PDF firmado** → el Excel está (`presupuesto_firulais.xlsx`, `presupuesto_pcs_firulais.xlsx`); falta el PDF firmado
+- [x] Agregar mano de obra, licencias de software y costos logísticos — MO en el presupuesto de cableado; licencias en `Presupuestos/Licencias Software FIRULAIS.pdf` ($41.130.000 el primer año); logística en `Presupuestos/Complementos Presupuesto FIRULAIS.xlsx`
+- [x] Cotizar con **3 proveedores** — `Cotizaciones/Cotizaciones FIRULAIS.pdf` (comparativo con firmas; ganador Sistemas del Litoral $119.277.000) + hoja «Cotizaciones 3 prov»
+- [ ] Entregar el presupuesto en **Excel editable y PDF firmado** (los 4 PDF —cableado, PCs, cotizaciones y licencias— y los Excel ya están; falta imprimir, firmar, escanear y reemplazar los archivos)
 
 ### Checklist de implementación
 
@@ -82,7 +82,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 
 ## Fase 3: Simulación de red (punto 3)
 
-- [x] Simular **al menos un piso** en Cisco Packet Tracer o GNS3 → Planta Baja completa: 22 bocas, 18 PCs y 4 impresoras
+- [x] Simular **al menos un piso** en Cisco Packet Tracer o GNS3 → Planta Baja completa: 22 bocas, 18 PCs y 4 impresoras (hecho por Thiago)
 - [x] Incluir switches, router, VLANs, PCs, servidores y APs → hay router ISR 2911, switch 2960, VLANs, PCs y SRV-WEB (DNS + HTTP); **falta un AP**
 - [x] Probar la conectividad y sacar capturas → las 10 pruebas dan OK (cap. 4); faltan las capturas
 - [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `Planta baja conexiones .pkt`
@@ -190,14 +190,14 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 
 - [x] Instalar **Asterisk, Elastix** u otra alternativa de software → SRV-VOIP 10.0.0.20, Asterisk 22.5.2 (instalación desatendida)
 - [ ] Configurar extensiones y troncales → internos 101–103, buzón (`*97`) y eco (600) hechos; **falta la troncal**
-- [x] Hacer una **guía detallada** de instalación, configuración y puesta en marcha → cap. 7 e `informe_voip.md`
+- [x] Hacer una **guía detallada** de instalación, configuración y puesta en marcha → cap. 7 e `informe_voip.md` (en la PC de Thiago)
 - [x] Hacer **pruebas de funcionamiento** (llamadas entre extensiones) con capturas → 5 pruebas automáticas OK y llamada real 101 → celular con Linphone (102) atendida el 24/11 (15 s en el CDR); faltan las capturas desde Linphone
 
 ## Fase 10: Firewall (punto 12)
 
-- [x] Elegir e instalar **MikroTik, IPCop, Coyote o pfSense** → SRV-FW con pfSense 2.7.2
+- [x] Elegir e instalar **MikroTik, IPCop, Coyote o pfSense** → SRV-FW con pfSense 2.7.2 (hecho por Thiago)
 - [x] Configurar interfaces, reglas, NAT, etc. → WAN por DHCP, LAN 192.168.30.1 con DHCP, NAT, bloqueos y port forward
-- [x] Hacer una **guía detallada** de instalación y configuración → cap. 8 e `informe_firewall.md`
+- [x] Hacer una **guía detallada** de instalación y configuración → cap. 8 e `informe_firewall.md` (en la PC de Thiago)
 - [x] Hacer y documentar las **pruebas de funcionamiento** → 11 pruebas con capturas
 - [ ] Cambiar la contraseña de fábrica del `admin` del panel web
 
@@ -212,14 +212,14 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [ ] Instalar, configurar y poner en funcionamiento el **servicio de correo**
 - [ ] **Probar el intercambio de correos** entre clientes
 
-## Fase 12: Servidor Samba (punto 14) — asignado a Mateo (en curso)
+## Fase 12: Servidor Samba (punto 14) — terminado ✅ (27/11, Mateo)
 
-- [ ] Instalar **CentOS 8, 9 o 10** → VM `SRV-SMB` creada (26/11: 2 vCPU, 3 GB, 25 GB, interna `firulais-lan` + NAT); ISO **CentOS Stream 10 dvd1.iso** en `~/Descargas/iso's/` (10,9 GB, instalación offline; soporte hasta ~2030). Guía: `Guias/Guia_Samba_CentOS_FIRULAIS.md`
-- [ ] Configurar la IP, hacer pruebas de conectividad y trazado → IP objetivo `192.168.10.40/24`, DNS `192.168.10.10` (DC01)
-- [ ] Instalar y configurar SSH (desde Windows con PuTTY)
-- [ ] Habilitar root con nueva contraseña (por consola)
-- [ ] Instalar, configurar y poner en funcionamiento **Samba**
-- [ ] **Probar el intercambio de archivos** entre varios clientes
+- [x] Instalar **CentOS 8, 9 o 10** → VM `SRV-SMB` (26/11: 2 vCPU, 2 GB, 25 GB, interna `firulais-lan` + NAT) con **CentOS Stream 10** instalado desde `~/Descargas/iso's/CentOS-Stream-10-latest-x86_64-dvd1.iso` (10,9 GB, offline). Config asistida con `Guias/srv_smb_setup.sh`
+- [x] Configurar la IP, hacer pruebas de conectividad y trazado → `192.168.10.40/24`, DNS `192.168.10.10` (DC01)
+- [x] Instalar y configurar SSH (desde Windows con PuTTY) → sshd activo + firewall; PuTTY desde CLI-W10 con capturas (putty.exe portable por `\\vboxsvr\descargas`)
+- [x] Habilitar root con nueva contraseña (por consola) → `sudo passwd root` en la consola de VirtualBox
+- [x] Instalar, configurar y poner en funcionamiento **Samba** → Samba 4.24.5 con `Publicos` (grupo `samba`) y `Privados` (mgomez, jperez), SELinux, `smb`/`nmb` habilitados, `testparm` validado
+- [x] **Probar el intercambio de archivos** entre varios clientes → Windows: `\\192.168.10.40\Publicos` como mgomez, `net use S:` + `dir S:` (tras resolver el error 1219: sesión previa de otro usuario, se limpió con `net use * /delete` + IPC$); Linux: `smbclient` OK; `smbstatus` con sesiones. Capturas en `evidencias/punto14/`
 
 ## Fase 13: Servidor web (punto 15)
 
