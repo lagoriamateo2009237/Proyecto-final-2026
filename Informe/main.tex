@@ -1,0 +1,55 @@
+% ============================================================
+%  TRABAJO FINAL 2026 — FIRULAIS SRL
+%  5º año · Técnico en Informática Profesional y Personal
+%  Docente: Lic. Hugo Omar Arias
+%
+%  Overleaf: Menu > Compiler = pdfLaTeX · Main document = main.tex
+%  La bibliografía usa biblatex-apa con Biber (Overleaf lo detecta solo).
+%  Datos a completar (integrantes, nombre de la empresa, fecha): ver el final de preambulo.tex
+% ============================================================
+\documentclass[11pt,a4paper,oneside,openany]{report}
+\input{preambulo}
+
+\begin{document}
+
+\pagenumbering{roman}
+\input{secciones/00-portada}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+
+\input{secciones/01-introduccion}
+\input{secciones/01b-planificacion}
+\input{secciones/02-cableado}
+\input{secciones/03-presupuesto}
+\input{secciones/04-packet-tracer}
+\input{secciones/04b-preventivo}
+\input{secciones/04c-backups}
+\input{secciones/04d-correctivo}
+\input{secciones/04e-aplicaciones}
+\input{secciones/05-servidores}
+\input{secciones/05a-ad}
+\input{secciones/05b-cluster}
+\input{secciones/06-srv-db}
+\input{secciones/07-voip}
+\input{secciones/08-firewall}
+\input{secciones/08b-correo}
+\input{secciones/08c-samba}
+\input{secciones/09-srv-web}
+\input{secciones/10-srv-ftp}
+\input{secciones/11-sistema-web}
+\input{secciones/12-hermes}
+\input{secciones/13-problemas}
+\input{secciones/14-conclusion}
+\input{secciones/15-glosario}
+
+\printbibliography[heading=bibintoc,title={Bibliografía}]
+
+\appendix
+\input{secciones/16-anexos}
+
+\end{document}

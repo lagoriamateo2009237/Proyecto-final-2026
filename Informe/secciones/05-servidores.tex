@@ -1,0 +1,151 @@
+% ============================================================
+\chapter{Infraestructura de servidores}\label{cap:servidores}
+% Marco común de los puntos 10, 11, 12, 13, 15, 16 y 18
+% ============================================================
+
+\section{Servidores implementados}
+
+De los 9 servidores presupuestados, implementamos y pusimos en funcionamiento los siguientes. Todos son
+\textbf{máquinas virtuales} de Oracle VirtualBox 7.2 sobre una misma PC, que cumple el papel del
+\emph{servidor de virtualización} del presupuesto \parencite{virtualbox-manual}.
+
+\begin{longtable}{@{}L{2.2cm}C{1.2cm}L{2.4cm}L{3.6cm}L{4.6cm}@{}}
+\caption{Servidores implementados}\label{tab:servidores}\\
+\toprule
+\textbf{Servidor} & \textbf{Punto} & \textbf{IP} & \textbf{Sistema operativo} & \textbf{Servicios} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Servidor} & \textbf{Punto} & \textbf{IP} & \textbf{Sistema operativo} & \textbf{Servicios} \\ \midrule
+\endhead
+SRV-DB   & 10 & 192.168.20.17 & Ubuntu Server 26.04.1 LTS & MariaDB 11.8, SSH, UFW \\
+SRV-VOIP & 11 & 10.0.0.20     & Ubuntu Server 26.04.1 LTS & Asterisk (PJSIP), SSH, UFW, fail2ban \\
+SRV-FW   & 12 & WAN por DHCP / 192.168.30.1 (LAN) & pfSense CE 2.7.2 & Firewall, NAT, DHCP, DNS \\
+SRV-MAIL & 13 y 18 & 10.0.0.21 & CentOS Stream 10 & Postfix 3.8 (SMTP), Dovecot 2.3 (IMAP), agente Hermes, SSH, firewalld, fail2ban \\
+SRV-WEB  & 15 & 192.168.20.18 & Ubuntu Server 26.04.1 LTS & NGINX 1.28, PHP 8.5-FPM, SSH, UFW \\
+SRV-FTP  & 16 & 10.0.0.19     & Ubuntu Server 26.04.1 LTS & vsftpd 3.0.5 (FTPS), SSH, UFW, fail2ban \\
+\bottomrule
+\end{longtable}
+
+\section{Arquitectura general}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  srv/.style={draw=azulf,fill=azulc,rounded corners=2pt,font=\footnotesize,align=center,text width=2.5cm,minimum height=1.25cm},
+  cli/.style={draw=gray,fill=grisf,rounded corners=2pt,font=\footnotesize,align=center,text width=2.3cm,minimum height=1cm},
+  enl/.style={thick,azulf,-{Stealth[length=2mm]}}]
+  \node[cli] (inet) {Internet};
+  \node[srv,below=0.8cm of inet] (fw) {\textbf{SRV-FW}\\pfSense\\firewall + NAT};
+  \node[draw=azulf!50,dashed,rounded corners,minimum width=14.6cm,minimum height=4.1cm,below=0.9cm of fw] (lan) {};
+  \node[font=\scriptsize\itshape,color=azulf,anchor=north west] at (lan.north west) {Red interna de FIRULAIS};
+  \node[srv] (web) at ($(lan.center)+(-5.4,0.45)$) {\textbf{SRV-WEB}\\NGINX + PHP\\sistema web};
+  \node[srv,right=0.25cm of web] (db) {\textbf{SRV-DB}\\MariaDB};
+  \node[srv,right=0.25cm of db] (ftp) {\textbf{SRV-FTP}\\vsftpd (FTPS)};
+  \node[srv,right=0.25cm of ftp] (voip) {\textbf{SRV-VOIP}\\Asterisk};
+  \node[srv,below=0.25cm of voip,text width=2.5cm,minimum height=0.9cm] (mail) {\textbf{SRV-MAIL}\\correo + Hermes};
+  \node[cli,below=0.9cm of lan.south west,anchor=north west,xshift=0.4cm] (pc) {PC de los usuarios\\(navegador, FileZilla)};
+  \node[cli,right=0.5cm of pc] (tel) {Teléfonos IP\\y softphones};
+  \node[cli,right=0.5cm of tel] (adm) {PC de administración\\(PuTTY / SSH)};
+  \draw[enl,<->] (inet) -- (fw);
+  \draw[enl,<->] (fw) -- (lan.north);
+  \draw[enl,<->] (web) -- node[above,font=\scriptsize]{3306} (db);
+  \draw[enl,<->] (pc.north) -- (pc.north |- lan.south);
+  \draw[enl,<->] (tel.north) -- (tel.north |- lan.south);
+  \draw[enl,<->] (adm.north) -- (adm.north |- lan.south);
+\end{tikzpicture}
+\caption{Arquitectura de los servidores implementados}\label{fig:arquitectura}
+\end{figure}
+
+\section{Criterios comunes a todos los servidores Linux}
+
+Para que todos los servidores se instalen y administren igual, aplicamos en cada uno el mismo procedimiento:
+
+\begin{enumerate}
+  \item \textbf{Máquina virtual} con 1~GB de RAM, 2 procesadores y disco dinámico, sin entorno gráfico.
+  \item \textbf{Adaptador de red en modo puente} (\emph{bridge}) sobre la placa de red de la PC: la VM recibe una
+        IP propia de la red, como un equipo físico más. (En modo NAT, la opción por defecto, los demás equipos no
+        pueden llegar al servidor.)
+  \item \textbf{Ubuntu Server 26.04.1 LTS} con el servidor OpenSSH marcado en el instalador.
+  \item \textbf{IP fija con netplan} en el archivo \archivo{/etc/netplan/60-firulais.yaml}.
+  \item \textbf{SSH reforzado}: root no puede entrar por SSH, solo el usuario administrador, máximo 3 intentos.
+  \item \textbf{Firewall UFW} con política \emph{deny incoming}: solo se abren los puertos del servicio.
+  \item \textbf{fail2ban} en los servidores con contraseñas expuestas a la red (FTP y VoIP).
+  \item \textbf{Instalación por script}: cada servidor se configura con un script (\texttt{setup-*.sh}) que deja
+        un registro de todo lo que hizo. Así la instalación se puede repetir de forma idéntica.
+  \item \textbf{Administración remota} por SSH desde la PC de administración (PuTTY en Windows).
+\end{enumerate}
+
+\subsection{Habilitar el usuario root}\label{sec:root}
+
+Ubuntu trae el usuario root bloqueado y se administra con \cmd{sudo}. La consigna pide habilitarlo y ponerle una
+contraseña nueva desde la consola. El procedimiento, igual en todos los servidores Ubuntu, es:
+
+\begin{lstlisting}[style=consola]
+sudo passwd root      # pide la contraseña nueva dos veces
+su -                  # prueba: entrar como root
+whoami                # muestra: root
+exit
+\end{lstlisting}
+
+Por seguridad, root solo puede iniciar sesión \textbf{en la consola}: por SSH está prohibido con
+\texttt{PermitRootLogin no}.
+
+\subsection{Conexión desde Windows con PuTTY}\label{sec:putty}
+
+\begin{enumerate}
+  \item Descargar PuTTY desde \url{https://www.putty.org} e instalarlo \parencite{putty}.
+  \item En \textbf{Session}: \emph{Host Name} = IP del servidor, \emph{Port} = 22, \emph{Connection type} = SSH.
+        Escribir un nombre en \emph{Saved Sessions} (por ejemplo \texttt{SRV-FTP}) y \textbf{Save}.
+  \item \textbf{Open}. La primera vez PuTTY muestra la huella (\emph{fingerprint}) del servidor:
+        \textbf{Accept}.
+  \item \texttt{login as:} \texttt{firulais} y la contraseña del usuario.
+  \item Verificar con \cmd{hostname}, \cmd{ip -br a} y \cmd{systemctl status} del servicio.
+\end{enumerate}
+
+\pendiente{desde la PC con Windows: configuración de la sesión en PuTTY, aviso de la huella y sesión iniciada en
+cada servidor (SRV-DB, SRV-WEB, SRV-FTP, SRV-VOIP y SRV-MAIL).}
+
+\section{Plan de direccionamiento}\label{sec:direccionamiento}
+
+Los servidores se armaron en varias etapas y en dos redes distintas, porque la PC de trabajo cambió de red Wi-Fi
+entre una etapa y otra (y volvió a la primera red para las pruebas del firewall):
+
+\begin{table}[H]
+\centering
+\caption{Direcciones IP usadas en la implementación}\label{tab:direcciones}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Red} & \textbf{Equipo} & \textbf{IP} & \textbf{Uso} \\ \midrule
+192.168.20.0/24 & Puerta de enlace & 192.168.20.1 & Router de la red de la primera etapa \\
+                & SRV-DB  & 192.168.20.17 & Base de datos \\
+                & SRV-WEB & 192.168.20.18 & Servidor web \\ \midrule
+10.0.0.0/24     & Puerta de enlace & 10.0.0.1 & Router de la red de la segunda etapa \\
+                & SRV-FTP  & 10.0.0.19 & Servidor FTP \\
+                & SRV-VOIP & 10.0.0.20 & Central telefónica IP \\
+                & SRV-MAIL & 10.0.0.21 & Correo y agente Hermes \\
+                & PC de administración & 10.0.0.79 & PuTTY, pruebas \\ \midrule
+192.168.20.0/24 & SRV-FW (WAN) & 192.168.20.238 (DHCP) & Lado externo del firewall \\
+(tercera etapa) & PC de administración & 192.168.20.228 (DHCP) & Pruebas del firewall \\ \midrule
+192.168.30.0/24 & SRV-FW (LAN) & 192.168.30.1 & Red interna protegida por el firewall \\
+                & Clientes LAN & 192.168.30.100--199 & Por DHCP del firewall \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para llevar los servidores a la red definitiva de FIRULAIS (la sala de servidores, 192.168.10.0/24 en la
+simulación) solo hay que cambiar la dirección, la puerta de enlace y el DNS en el archivo de netplan de cada servidor
+y aplicar el cambio con \cmd{sudo netplan apply}. Por ejemplo:
+
+\begin{lstlisting}[style=conf]
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      addresses: [192.168.10.19/24]   # nueva IP
+      routes:
+        - to: default
+          via: 192.168.10.1           # nueva puerta de enlace
+      nameservers:
+        addresses: [192.168.10.10]    # DNS de la empresa
+\end{lstlisting}

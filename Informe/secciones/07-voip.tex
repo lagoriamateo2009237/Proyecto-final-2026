@@ -1,0 +1,296 @@
+% ============================================================
+\chapter{Telefonía IP: SRV-VOIP con Asterisk}\label{cap:voip}
+% Punto 11 de la consigna
+% ============================================================
+
+\section{Objetivo}
+
+FIRULAIS necesita telefonía interna entre sus oficinas. En lugar de una central telefónica tradicional con cableado
+telefónico aparte, implementamos \textbf{VoIP} (voz sobre IP): las llamadas viajan por la misma red de datos que ya
+diseñamos (\cref{cap:cableado}). La central es un servidor \textbf{Asterisk}, el software libre de central
+telefónica (PBX) más usado \parencite{asterisk-docs}, instalado sobre Ubuntu Server.
+
+\subsection{Cómo funciona una llamada IP}
+
+\begin{description}
+  \item[SIP (señalización).] Protocolo que registra cada teléfono en la central y establece, modifica y corta las
+        llamadas: es el que «marca» y «hace sonar» el otro teléfono. Usa el puerto UDP 5060
+        \parencite{rfc3261}.
+  \item[RTP (audio).] Una vez atendida la llamada, la voz viaja en paquetes RTP por puertos UDP de un rango
+        (en nuestro caso 10000--20000) \parencite{rfc3550}.
+  \item[Códec.] Algoritmo que convierte la voz en datos. Usamos G.711 (\emph{ulaw}/\emph{alaw}), sin pérdida de
+        calidad y soportado por todos los teléfonos, y GSM como alternativa liviana.
+  \item[Softphone.] Programa que funciona como teléfono IP en una PC o en un celular. Para las pruebas usamos
+        \textbf{Linphone}, libre y disponible para Windows, Linux, Android e iOS \parencite{linphone}.
+\end{description}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.2cm},
+  tel/.style={caja,fill=grisf,draw=gray,text width=2.6cm},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[caja,text width=3.4cm] (pbx) {\textbf{SRV-VOIP}\\10.0.0.20\\Asterisk (PJSIP)};
+  \node[tel,left=2.6cm of pbx] (a) {Interno 101\\Gerencia\\(softphone en PC)};
+  \node[tel,right=2.6cm of pbx] (b) {Interno 102\\Administración\\(softphone en celular)};
+  \draw[flecha,<->] (a) -- node[above,font=\scriptsize]{SIP 5060/UDP} (pbx);
+  \draw[flecha,<->] (pbx) -- node[above,font=\scriptsize]{SIP 5060/UDP} (b);
+  \draw[flecha,<->,naranjaf,dashed] (a.south) to[bend right=20] node[below,font=\scriptsize,text=naranjaf]{voz: RTP 10000--20000/UDP (a través de la central)} (b.south);
+\end{tikzpicture}
+\caption{Señalización SIP y audio RTP entre dos internos}\label{fig:voip-flujo}
+\end{figure}
+
+\section{Instalación del servidor}
+
+\begin{table}[H]
+\centering
+\caption{Datos de SRV-VOIP}\label{tab:vm-voip}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM / del equipo & SRV-VOIP / \texttt{srv-voip} \\
+Sistema operativo & Ubuntu Server 26.04.1 LTS \\
+Memoria RAM / procesadores & 1 GB (2 GB durante la instalación) / 2 \\
+Disco & 15 GB (VDI dinámico) \\
+Red & Modo puente · 10.0.0.20/24 · puerta de enlace 10.0.0.1 · DNS 10.0.0.1 y 8.8.8.8 \\
+Usuario administrador & \texttt{firulais} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Instalación desatendida}
+
+Para no repetir a mano los pasos del instalador, este servidor lo instalamos de forma \textbf{desatendida}
+(\emph{autoinstall}): VirtualBox arma un disco auxiliar con un archivo de respuestas y el instalador de Ubuntu lo
+usa sin hacer preguntas. En ese archivo definimos el idioma, el teclado, el usuario, la IP fija y el servidor SSH
+con la clave pública del administrador:
+
+\begin{lstlisting}[style=conf]
+#cloud-config
+autoinstall:
+  version: 1
+  locale: es_AR.UTF-8
+  keyboard: {layout: es}
+  timezone: America/Argentina/Buenos_Aires
+  identity: {hostname: srv-voip, username: firulais, password: '<hash SHA-512>'}
+  ssh: {install-server: true, allow-pw: true, authorized-keys: ['ssh-ed25519 ...']}
+  network:
+    version: 2
+    ethernets:
+      lan:
+        match: {name: "en*"}
+        addresses: [10.0.0.20/24]
+        routes: [{to: default, via: 10.0.0.1}]
+        nameservers: {addresses: [10.0.0.1, 8.8.8.8]}
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+VBoxManage unattended install SRV-VOIP --iso=ubuntu-26.04.1-live-server-amd64.iso \
+  --user=firulais --password-file=clave.txt --hostname=srv-voip.firulais.local \
+  --locale=es_AR --country=AR --time-zone=America/Argentina/Buenos_Aires \
+  --script-template=user-data.tpl
+VBoxManage startvm SRV-VOIP --type headless
+\end{lstlisting}
+
+\nota{Al terminar la instalación hay que \textbf{quitar el disco auxiliar} y poner el disco rígido primero en el
+orden de arranque. Si no, la VM vuelve a arrancar desde el instalador y \textbf{reinstala todo} (nos pasó una vez).}
+
+\section{Configuración de Asterisk}
+
+Toda la configuración la aplica el script \archivo{setup-voip.sh} (\cref{anx:scripts}). Las claves de los internos
+se generan al azar en la PC de administración, se pasan en un archivo temporal y el script lo borra al terminar.
+
+\subsection{Internos}
+
+\begin{table}[H]
+\centering
+\caption{Internos configurados}\label{tab:internos}
+\begin{tabular}{@{}cllL{5.4cm}@{}}
+\toprule
+\textbf{Interno} & \textbf{Nombre} & \textbf{Buzón} & \textbf{Uso en la prueba} \\ \midrule
+101 & Gerencia & 101@firulais & Softphone en la PC de administración \\
+102 & Administración & 102@firulais & Softphone en el celular \\
+103 & Sistemas & 103@firulais & Reserva / segunda PC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En \archivo{/etc/asterisk/pjsip.conf} cada interno se arma con tres plantillas (\emph{endpoint}, \emph{aor} y
+\emph{auth}), así agregar un interno nuevo son pocas líneas:
+
+\begin{lstlisting}[style=conf]
+[transport-udp]
+type=transport
+protocol=udp
+bind=0.0.0.0:5060
+
+[interno-endpoint](!)          ; plantilla comun a todos los internos
+type=endpoint
+context=internos               ; plan de marcado que pueden usar
+disallow=all
+allow=ulaw,alaw,gsm            ; codecs permitidos
+direct_media=no                ; el audio pasa por la central
+rtp_symmetric=yes
+force_rport=yes
+rewrite_contact=yes            ; necesario para telefonos en Wi-Fi o detras de NAT
+
+[101](interno-endpoint)
+auth=101
+aors=101
+callerid="Gerencia" <101>
+mailboxes=101@firulais
+
+[101](interno-auth)
+username=101
+password=****************      ; clave aleatoria de 16 caracteres
+
+[101](interno-aor)
+\end{lstlisting}
+
+\subsection{Plan de marcado}
+
+El plan de marcado (\archivo{/etc/asterisk/extensions.conf}) define qué pasa al marcar cada número:
+
+\begin{lstlisting}[style=conf]
+[internos]
+; 101-199: suena 20 segundos; si no atiende o esta ocupado, va al buzon de voz
+exten => _1XX,1,Dial(PJSIP/${EXTEN},20)
+ same => n,GotoIf($["${DIALSTATUS}" = "BUSY"]?ocupado)
+ same => n,VoiceMail(${EXTEN}@firulais,u)
+ same => n,Hangup()
+ same => n(ocupado),VoiceMail(${EXTEN}@firulais,b)
+
+; 600: prueba de eco (se escucha la propia voz: verifica audio y demora)
+exten => 600,1,Answer()
+ same => n,Playback(demo-echotest)
+ same => n,Echo()
+
+; 700: mensaje grabado de prueba
+exten => 700,1,Answer()
+ same => n,Playback(hello-world)
+
+; *97: escuchar el propio buzon de voz
+exten => *97,1,VoiceMailMain(${CALLERID(num)}@firulais)
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Números disponibles}\label{tab:marcado}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Marcar} & \textbf{Resultado} \\ \midrule
+101 a 103 & Llama al interno; si no atiende en 20 s, buzón de voz \\
+600 & Prueba de eco \\
+700 & Mensaje grabado de prueba \\
+*97 & Escuchar los mensajes del propio buzón \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seguridad}
+
+\begin{itemize}
+  \item \textbf{Firewall UFW}: SIP (5060/UDP) y audio (10000--20000/UDP) abiertos \textbf{solo para la red
+        interna} (10.0.0.0/24); desde afuera nadie puede registrarse en la central.
+  \item \textbf{Claves de 16 caracteres aleatorios} para cada interno: los ataques a centrales VoIP prueban claves
+        débiles para hacer llamadas a costa de la empresa.
+  \item \textbf{fail2ban} con la cárcel \texttt{asterisk}: bloquea las IP que fallan el registro.
+  \item \textbf{SSH reforzado} como en los demás servidores (\cref{cap:servidores}).
+\end{itemize}
+
+\section{Funcionamiento del servidor}
+
+\figura[0.85]{voip-01-red-y-ping}{SRV-VOIP: nombre del equipo, IP fija 10.0.0.20, ruta por defecto y \texttt{ping}
+exitoso a la PC de administración}
+\figura[0.95]{voip-02-asterisk}{Servicio \texttt{asterisk} activo, versión 22.5.2, los tres internos definidos (sin
+teléfonos conectados en ese momento: \emph{Unavailable}) y el puerto 5060/UDP en escucha}
+\figura[0.95]{voip-03-plan-marcado}{Plan de marcado cargado en Asterisk (\texttt{dialplan show internos})}
+\figura[0.85]{voip-04-ufw-fail2ban}{Firewall: SIP y RTP solo desde la red interna; cárcel \texttt{asterisk} de
+fail2ban activa}
+
+\section{Pruebas de funcionamiento (punto 11.b)}
+
+\subsection{Pruebas automáticas desde la PC de administración}
+
+Para probar la central sin depender de teléfonos físicos escribimos un pequeño programa en Python
+(\archivo{prueba_sip.py}, \cref{anx:scripts}) que hace de \textbf{dos softphones}: se registra como los internos 101 y
+102 con sus claves (autenticación \emph{digest} MD5, igual que un teléfono real), hace llamadas SIP y envía y recibe
+audio RTP en formato G.711 (PCMU). Cada teléfono manda paquetes de audio con una «marca» propia, así se puede
+comprobar que lo que escucha uno es exactamente lo que mandó el otro.
+
+\begin{lstlisting}[style=salida]
+== Prueba 1: registro de los internos
+[101] REGISTER -> SIP/2.0 200 OK
+[102] REGISTER -> SIP/2.0 200 OK
+== Prueba 2: 101 llama al 600 (eco)
+[101] INVITE a 600 -> 200 OK (atendio) y ACK
+    eco: 1447 paquetes de audio recibidos, 197 con la marca esperada
+[101] BYE -> SIP/2.0 200 OK
+    RESULTADO ECO: OK, la central devolvio nuestra propia voz
+== Prueba 3: 101 llama al 102 (audio en los dos sentidos)
+[102] llamada entrante de "Gerencia" <sip:101@10.0.0.20> -> atendida (200 OK)
+[101] INVITE a 102 -> 200 OK (atendio) y ACK
+    101 escucha a 102: 119 paquetes de audio recibidos, 119 con la marca esperada
+    102 escucha a 101: 119 paquetes de audio recibidos, 119 con la marca esperada
+[102] la otra parte corto (BYE) -> 200 OK
+    RESULTADO LLAMADA 101-102: OK, audio en los dos sentidos
+== Prueba 4: 101 llama al 103 (no registrado) -> buzon de voz
+[101] INVITE a 103 -> 200 OK (atendio) y ACK
+[101] BYE -> SIP/2.0 200 OK
+== Prueba 5: registro con clave incorrecta (debe rechazar)
+[103] REGISTER -> SIP/2.0 401 Unauthorized
+    RESULTADO CLAVE INCORRECTA: rechazado (correcto)
+\end{lstlisting}
+
+\begin{longtable}{@{}C{0.6cm}L{4.6cm}L{9cm}@{}}
+\caption{Resultados de las pruebas de la central}\label{tab:voip-pruebas}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & Registro de los internos 101 y 102 & \ok{} \texttt{200 OK}: la central los acepta con su clave \\
+2 & Llamada al 600 (eco) & \ok{} Atiende, reproduce el mensaje en español y después devuelve nuestro propio audio \\
+3 & Llamada entre internos 101 $\rightarrow$ 102 & \ok{} El 102 suena, atiende, y el audio llega completo en los dos sentidos (119 de 119 paquetes) \\
+4 & Llamada a un interno sin teléfono (103) & \ok{} Va al buzón de voz y queda grabado el mensaje \\
+5 & Registro con clave incorrecta & \ok{} Rechazado con \texttt{401 Unauthorized} y contado por fail2ban \\
+\bottomrule
+\end{longtable}
+
+En el servidor, durante una de las pruebas se ven los dos internos registrados y la llamada en curso:
+
+\figura[0.95]{voip-05-llamada-en-curso}{Internos 101 y 102 registrados (\emph{Avail}) y una llamada activa del 101 a la
+prueba de eco}
+\figura[0.85]{voip-06-cdr-y-buzon}{Registro de llamadas (CDR) con las llamadas atendidas y el mensaje grabado en el
+buzón del interno 103}
+
+\subsection{Prueba con softphones reales}
+
+\begin{enumerate}
+  \item Instalar \textbf{Linphone} en la PC (Windows) y en un celular conectado a la misma red Wi-Fi.
+  \item En Linphone: \emph{Usar una cuenta SIP} $\rightarrow$ Usuario \texttt{101} (o \texttt{102}), Contraseña: la del
+        interno, Dominio \texttt{10.0.0.20}, Transporte \textbf{UDP}.
+  \item Verificar que la cuenta quede «Conectada» (en el servidor: \cmd{sudo asterisk -rx "pjsip show contacts"}).
+  \item Desde el 101 marcar \texttt{600} y hablar: se escucha la propia voz (eco).
+  \item Desde el 101 marcar \texttt{102}: suena el celular; atender y conversar.
+  \item Llamar al 102 y no atender: a los 20 segundos se deja un mensaje en el buzón; desde el 102 marcar
+        \texttt{*97} para escucharlo.
+\end{enumerate}
+
+\pendiente{desde los softphones: cuenta registrada en Linphone, llamada en curso entre el 101 y el 102 y el buzón de
+voz.}
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[style=consola]
+sudo asterisk -rvvv                              # consola de Asterisk en vivo
+sudo asterisk -rx "pjsip show endpoints"         # internos y su estado
+sudo asterisk -rx "pjsip show contacts"          # telefonos registrados
+sudo asterisk -rx "core show channels"           # llamadas en curso
+sudo asterisk -rx "dialplan reload"              # aplicar cambios de extensions.conf
+sudo asterisk -rx "module reload res_pjsip.so"   # aplicar cambios de pjsip.conf
+sudo tail -f /var/log/asterisk/cdr-csv/Master.csv   # registro de llamadas
+sudo fail2ban-client status asterisk             # IP bloqueadas
+\end{lstlisting}
+

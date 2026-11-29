@@ -1,0 +1,318 @@
+% ============================================================
+\chapter{Sistema informático web: FIRULAIS · Gestión IT}\label{cap:sistema}
+% Punto 17 de la consigna
+% ============================================================
+
+\section{Definiciones (punto 17.a)}
+
+\begin{description}
+  \item[Sistema en despliegue.] Es el sistema instalado y funcionando en un servidor real, al que acceden los
+        usuarios finales (en nuestro caso, publicado en SRV-WEB). Se diferencia del \emph{entorno de desarrollo}, la
+        PC donde se programa y se prueba. El \emph{despliegue} es el proceso de pasar el sistema de un entorno al
+        otro: compilar, copiar los archivos, configurar el servidor y la base de datos, y verificar que funcione.
+  \item[Sistema MVC.] \emph{Modelo--Vista--Controlador} es un patrón de arquitectura que separa el programa en
+        tres partes con responsabilidades distintas \parencite{fowler-peaa}:
+        \begin{itemize}
+          \item \textbf{Modelo}: los datos y las reglas de negocio (las consultas a la base).
+          \item \textbf{Vista}: lo que ve el usuario (las pantallas).
+          \item \textbf{Controlador}: recibe cada pedido, valida los datos, controla los permisos y llama al modelo.
+        \end{itemize}
+        Así, si cambia el diseño de una pantalla no se tocan las consultas, y si cambia la base no se tocan las
+        pantallas.
+  \item[HTML.] \emph{HyperText Markup Language}: lenguaje de marcado que define la \textbf{estructura y el
+        contenido} de una página web (títulos, párrafos, formularios, tablas, enlaces) \parencite{mdn-html}.
+  \item[CSS.] \emph{Cascading Style Sheets}: lenguaje que define el \textbf{aspecto} de la página (colores,
+        tipografías, tamaños, distribución, adaptación a distintas pantallas) \parencite{mdn-css}.
+  \item[JavaScript.] Lenguaje de programación que se ejecuta en el navegador y hace la página
+        \textbf{interactiva}: responde a lo que hace el usuario, pide datos al servidor sin recargar la página y
+        actualiza lo que se muestra \parencite{mdn-js}. Usamos \textbf{React}, una biblioteca de JavaScript para
+        armar la interfaz con componentes reutilizables \parencite{react}.
+  \item[PHP.] Lenguaje de programación que se ejecuta \textbf{en el servidor}: recibe los pedidos, aplica las
+        reglas, consulta la base de datos y devuelve la respuesta \parencite{php-manual}.
+\end{description}
+
+\section{Definición del producto (punto 17.b)}
+
+\begin{center}
+\fcolorbox{azulf}{azulc}{\parbox{0.9\linewidth}{\centering\itshape
+\textbf{FIRULAIS · Gestión IT} es un sistema web para el área de Sistemas de FIRULAIS SRL que lleva el inventario
+de los equipos del edificio por planta y oficina, registra las fallas que reportan los empleados y su reparación,
+organiza el mantenimiento preventivo, controla los préstamos de equipos y el stock de repuestos.}}
+\end{center}
+
+\textbf{Problema que resuelve.} Con 73 computadoras, 13 impresoras, 9 servidores y el equipamiento de red repartidos
+en cuatro plantas, el área de Sistemas necesita saber qué equipo hay en cada oficina, en qué estado está, cuándo le
+toca el próximo mantenimiento y qué fallas tuvo. Sin un sistema, los reclamos llegan por teléfono o en papel, se
+pierden, no queda historial y no se sabe qué repuestos quedan.
+
+Los datos de ejemplo salen de nuestro propio proyecto: los \textbf{33 sectores} y las \textbf{86 bocas} del plano
+(73 PCs y 13 impresoras en 4 plantas) y los \textbf{9 servidores} del presupuesto. Así el sistema web queda
+conectado con el resto del trabajo, y además da soporte a los planes de mantenimiento preventivo (punto 4) y
+correctivo (punto 6) de la consigna.
+
+\section{Metodología de desarrollo (puntos 17.c y 17.g)}
+
+\subsection{Metodologías investigadas}
+
+\begin{longtable}{@{}L{2.3cm}L{6.4cm}L{5.6cm}@{}}
+\caption{Comparación de metodologías de desarrollo}\label{tab:metodologias}\\
+\toprule
+\textbf{Metodología} & \textbf{Cómo trabaja} & \textbf{Cuándo conviene} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Metodología} & \textbf{Cómo trabaja} & \textbf{Cuándo conviene} \\ \midrule
+\endhead
+Cascada & Etapas en secuencia (requisitos, diseño, código, pruebas, mantenimiento); no se vuelve atrás & Requisitos fijos y muy claros desde el inicio \\
+Prototipado & Se construye rápido un modelo de la interfaz, el cliente lo prueba y se ajusta antes de programar el sistema real & Cuando el cliente no tiene claro cómo quiere las pantallas \\
+Espiral & Ciclos de planificación, análisis de riesgos, desarrollo y evaluación & Proyectos grandes y de alto riesgo \\
+Incremental & El sistema se entrega en partes funcionales; cada incremento agrega módulos sobre lo anterior & Cuando conviene tener algo funcionando pronto e ir sumando \\
+Scrum & Marco ágil con iteraciones cortas (\emph{sprints}), roles (Product Owner, Scrum Master, equipo) y reuniones diarias & Equipos estables que trabajan con el cliente de forma continua \\
+\bottomrule
+\end{longtable}
+
+\subsection{Metodología elegida: prototipado + desarrollo incremental}
+
+Elegimos combinar \textbf{prototipado} e \textbf{incremental} \parencite{pressman,sommerville}:
+
+\begin{enumerate}
+  \item \textbf{Prototipo}: primero diseñamos las pantallas en \textbf{Figma} (prototipo APP-DAI, con la paleta
+        azul marino y cian) y lo revisamos antes de programar. El prototipo definió la navegación, los roles y la
+        información de cada pantalla.
+  \item \textbf{Incrementos}: después construimos el sistema real por partes, cada una funcionando y probada antes
+        de pasar a la siguiente.
+\end{enumerate}
+
+\begin{longtable}{@{}C{0.9cm}L{6.4cm}L{4.2cm}L{2.6cm}@{}}
+\caption{Planificación del desarrollo por incrementos}\label{tab:incrementos}\\
+\toprule
+\textbf{Inc.} & \textbf{Contenido} & \textbf{Recursos} & \textbf{Tiempo estimado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Inc.} & \textbf{Contenido} & \textbf{Recursos} & \textbf{Tiempo estimado} \\ \midrule
+\endhead
+0 & Prototipo en Figma: pantallas, navegación y roles & Figma, equipo de diseño & 1 semana \\
+1 & Base de datos (DER, \texttt{schema.sql}), núcleo MVC (Router, Database, Auth) e inicio de sesión con roles & PC con XAMPP/MariaDB, VS Code & 1 semana \\
+2 & Inventario de equipos y sectores, carga de los datos del plano & Planillas del cableado, Python & 3 días \\
+3 & Incidencias con historial, repuestos y stock & VS Code, navegador & 1 semana \\
+4 & Mantenimiento preventivo, préstamos, usuarios y exportación a Excel & VS Code, navegador & 1 semana \\
+5 & Pruebas automáticas (API, navegador, accesibilidad) y correcciones & Node.js, Playwright & 3 días \\
+6 & Despliegue en SRV-WEB (3/11/2026) y migración de la base a SRV-DB (4/11/2026) & VirtualBox, Ubuntu Server & 2 días \\
+\bottomrule
+\end{longtable}
+
+\section{Actores y base de datos (punto 17.e)}
+
+\subsection{Actores}
+
+\begin{table}[H]
+\centering
+\caption{Actores (roles) del sistema y sus permisos}\label{tab:roles}
+\begin{tabular}{@{}L{2.6cm}L{11.6cm}@{}}
+\toprule
+\textbf{Actor} & \textbf{Puede} \\ \midrule
+Empleado & Ver sus equipos, reportar fallas y seguir su estado, comentar, pedir y cancelar préstamos \\
+Técnico & Lo anterior + inventario completo, tomar, asignar y resolver incidencias, usar repuestos, registrar
+mantenimientos, entregar y recibir préstamos, ajustar stock, exportar planillas Excel \\
+Administrador & Lo anterior + alta, edición y bloqueo de usuarios \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los permisos se controlan \textbf{en el servidor}, no solo en la pantalla: cada ruta de la API declara qué roles la
+pueden usar, y aunque alguien llamara a la API a mano, el servidor rechaza el pedido.
+
+\subsection{Motor de base de datos}
+
+Elegimos \textbf{MariaDB} (compatible con MySQL): es libre, viene en XAMPP para el desarrollo y en los repositorios
+de Ubuntu para el servidor, por eso el mismo motor sirve en las dos etapas. Ese es el servidor de base de datos que
+implementamos en el \cref{cap:srvdb}. La base usa el motor de tablas InnoDB (transacciones y claves foráneas) y la
+codificación \texttt{utf8mb4}.
+
+\subsection{Diagrama entidad-relación}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  ent/.style={draw=azulf,fill=azulc,rounded corners=2pt,font=\scriptsize,align=left,inner sep=3pt,anchor=north},
+  rel/.style={thick,azulf},
+  card/.style={font=\scriptsize\bfseries,text=rojof}]
+  \node[ent] (sec) at (0,0) {\textbf{sectores}\\{\underline{id}}\\piso, nombre\\bocas\_red};
+  \node[ent] (usr) at (4.6,0) {\textbf{usuarios}\\{\underline{id}}\\nombre, email\\password\_hash, rol\\\textit{sector\_id}, activo};
+  \node[ent] (act) at (9.6,0) {\textbf{actividad}\\{\underline{id}}\\\textit{usuario\_id}\\acción, fecha};
+  \node[ent] (eq) at (0,-3.6) {\textbf{equipos}\\{\underline{id}}\\código, tipo, marca\\modelo, ip, estado\\\textit{sector\_id}, \textit{asignado\_a}\\último/próximo mant.};
+  \node[ent] (inc) at (4.6,-3.6) {\textbf{incidencias}\\{\underline{id}}\\\textit{equipo\_id}, \textit{reportado\_por}\\\textit{asignado\_a}, componente\\prioridad, estado\\descripción, solución};
+  \node[ent] (ev) at (9.6,-3.6) {\textbf{incidencia\_eventos}\\{\underline{id}}\\\textit{incidencia\_id}\\\textit{usuario\_id}\\tipo, detalle, fecha};
+  \node[ent] (man) at (0,-7.6) {\textbf{mantenimientos}\\{\underline{id}}\\\textit{equipo\_id}, fecha\\\textit{tecnico\_id}, tipo\\tareas, próximo};
+  \node[ent] (pre) at (3.4,-7.6) {\textbf{prestamos}\\{\underline{id}}\\\textit{equipo\_id}\\\textit{solicitante\_id}\\\textit{aprobado\_por}\\estado, fechas};
+  \node[ent] (ir) at (6.8,-7.6) {\textbf{incidencia\_repuestos}\\{\underline{id}}\\\textit{incidencia\_id}\\\textit{repuesto\_id}\\cantidad};
+  \node[ent] (rep) at (10.2,-7.6) {\textbf{repuestos}\\{\underline{id}}\\nombre, categoría\\stock, stock\_mínimo\\ubicación};
+  \draw[rel] (sec) -- node[card,pos=0.12,above]{1} node[card,pos=0.88,above]{N} (usr);
+  \draw[rel] (sec) -- node[card,pos=0.15,right]{1} node[card,pos=0.85,right]{N} (eq);
+  \draw[rel] (usr) -- node[card,pos=0.12,above]{1} node[card,pos=0.88,above]{N} (act);
+  \draw[rel] (usr) -- node[card,pos=0.15,right]{1} node[card,pos=0.85,right]{N} (inc);
+  \draw[rel] (usr.south west) -- node[card,pos=0.1,left]{1} node[card,pos=0.9,above]{N} (eq.north east);
+  \draw[rel] (eq) -- node[card,pos=0.15,above]{1} node[card,pos=0.85,above]{N} (inc);
+  \draw[rel] (inc) -- node[card,pos=0.15,above]{1} node[card,pos=0.85,above]{N} (ev);
+  \draw[rel] (eq) -- node[card,pos=0.12,right]{1} node[card,pos=0.85,right]{N} (man);
+  \draw[rel] (eq.south east) -- node[card,pos=0.12,right]{1} node[card,pos=0.85,right]{N} (pre.north);
+  \draw[rel] (inc.south) -- node[card,pos=0.12,right]{1} node[card,pos=0.85,right]{N} (ir.north);
+  \draw[rel] (rep) -- node[card,pos=0.15,above]{1} node[card,pos=0.85,above]{N} (ir);
+\end{tikzpicture}
+\caption{Diagrama entidad-relación de la base \texttt{firulais} (claves foráneas en cursiva)}\label{fig:der}
+\end{figure}
+
+\begin{longtable}{@{}L{3.6cm}L{10.8cm}@{}}
+\caption{Tablas de la base de datos}\label{tab:tablas}\\
+\toprule
+\textbf{Tabla} & \textbf{Guarda} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Tabla} & \textbf{Guarda} \\ \midrule
+\endhead
+\texttt{sectores} & Las 33 oficinas del edificio, con su planta (0 a 3) y bocas de red \\
+\texttt{usuarios} & Nombre, email, contraseña cifrada, rol, sector y si está activo \\
+\texttt{equipos} & Código, tipo, marca, modelo, serie, IP, año de fabricación, sector, a quién está asignado, estado, si es prestable y fechas de último y próximo mantenimiento \\
+\texttt{incidencias} & Equipo, quién la reportó, técnico asignado, componente que falla, prioridad, estado, descripción y solución \\
+\texttt{incidencia\_eventos} & Historial de cada incidencia: comentarios y cambios de estado \\
+\texttt{repuestos} & Nombre, categoría, compatibilidad, stock, stock mínimo y ubicación \\
+\texttt{incidencia\_repuestos} & Qué repuestos se usaron en cada reparación \\
+\texttt{mantenimientos} & Fecha, tipo (preventivo/correctivo), tareas, técnico y próximo mantenimiento \\
+\texttt{prestamos} & Equipo, solicitante, quién lo entregó, motivo, destino, fechas y estado \\
+\texttt{actividad} & Registro de quién hizo qué y cuándo \\
+\bottomrule
+\end{longtable}
+
+\section{XAMPP y versión de PHP (punto 17.f)}
+
+\textbf{XAMPP} es un paquete que instala en una sola PC un servidor web Apache, la base de datos MariaDB y PHP, ideal
+para desarrollar y probar antes de pasar al servidor \parencite{xampp}.
+
+\begin{enumerate}
+  \item Descargar XAMPP para Windows desde \url{https://www.apachefriends.org} e instalarlo en \texttt{C:\textbackslash xampp}
+        con los componentes Apache, MySQL (MariaDB), PHP y phpMyAdmin.
+  \item En \texttt{C:\textbackslash xampp\textbackslash php\textbackslash php.ini} verificar que esté activa la línea \texttt{extension=pdo\_mysql}.
+  \item Abrir el \textbf{XAMPP Control Panel} e iniciar \textbf{Apache} y \textbf{MySQL}.
+  \item Entrar a \url{http://localhost/phpmyadmin} $\rightarrow$ \textbf{Importar}: primero
+        \archivo{backend/database/schema.sql} (crea la base \texttt{firulais}) y después \archivo{seed.sql} con la
+        base seleccionada (datos de ejemplo).
+  \item Copiar la carpeta \archivo{backend} a \texttt{C:\textbackslash xampp\textbackslash htdocs\textbackslash firulais}.
+  \item Entrar a \url{http://localhost/firulais/public/} e iniciar sesión.
+\end{enumerate}
+
+\pendiente{panel de control de XAMPP con Apache y MySQL en verde, importación en phpMyAdmin y el sistema abierto en
+\texttt{localhost}.}
+
+\textbf{Versión de PHP.} El sistema se desarrolló y probó con PHP~8.5. En el servidor web (SRV-WEB) quedó
+\textbf{PHP~8.5}, la versión que trae Ubuntu Server 26.04 LTS. Para respetar la versión entre el desarrollo y el
+servidor, en XAMPP se recomienda PHP~8.3 o superior.
+
+\section{Arquitectura del sistema}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.1cm},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[caja,fill=grisf,draw=gray,text width=2.3cm] (n) {Navegador\\(React = Vista)};
+  \node[caja,right=1.1cm of n,text width=2.3cm] (fc) {\texttt{api/index.php}\\Front Controller};
+  \node[caja,right=0.6cm of fc,text width=1.6cm] (r) {Router\\(rol, CSRF)};
+  \node[caja,right=0.6cm of r,text width=1.9cm] (c) {Controlador\\(valida)};
+  \node[caja,right=0.6cm of c,text width=1.6cm] (m) {Modelo\\(SQL)};
+  \node[caja,below=0.9cm of m,text width=1.6cm] (db) {MariaDB};
+  \draw[flecha] (n) -- node[above,font=\scriptsize]{JSON} (fc);
+  \draw[flecha] (fc) -- (r);
+  \draw[flecha] (r) -- (c);
+  \draw[flecha] (c) -- (m);
+  \draw[flecha] (m) -- node[right,font=\scriptsize]{PDO} (db);
+\end{tikzpicture}
+\caption{Recorrido de un pedido por las capas del sistema}\label{fig:mvc}
+\end{figure}
+
+\begin{lstlisting}[style=salida]
+backend/                PHP sin frameworks, misma estructura que el CRUD MVC de la cátedra
+|-- public/             ÚNICA carpeta accesible desde la web
+|   |-- index.html      la interfaz React ya compilada (Vista)
+|   `-- api/index.php   Front Controller: punto de entrada único de la API
+|-- config/config.php   datos de conexión (por defecto SRV-DB 192.168.20.17)
+|-- core/               Database (PDO Singleton), Router, Auth, Validator, Http, Model
+|-- models/             MODELO: consultas SQL y reglas de negocio (9 modelos)
+|-- controllers/        CONTROLADOR: valida y controla permisos (9 controladores)
+`-- database/           schema.sql (estructura) y seed.sql (datos de FIRULAIS)
+src/                    VISTA: React 19 + Vite (pantallas, componentes, estilos)
+\end{lstlisting}
+
+\textbf{Ejemplo de un pedido.} Un empleado reporta que su PC no enciende: React envía
+\texttt{POST /api/incidencias} $\rightarrow$ \texttt{api/index.php} lo recibe $\rightarrow$ el Router verifica sesión,
+rol y token CSRF $\rightarrow$ \texttt{IncidenciasController} valida los campos $\rightarrow$
+\texttt{IncidenciaModel} guarda la incidencia, su primer evento y la actividad dentro de una
+\textbf{transacción} $\rightarrow$ responde JSON (\texttt{201}) $\rightarrow$ la pantalla muestra «Falla reportada»
+con su número de seguimiento.
+
+\begin{longtable}{@{}L{2.3cm}L{3.6cm}L{3.4cm}L{5cm}@{}}
+\caption{Módulos del sistema}\label{tab:modulos}\\
+\toprule
+\textbf{Módulo} & \textbf{Controlador} & \textbf{Modelo} & \textbf{Regla importante} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Módulo} & \textbf{Controlador} & \textbf{Modelo} & \textbf{Regla importante} \\ \midrule
+\endhead
+Sesión & AuthController & UsuarioModel & 5 intentos fallidos bloquean la cuenta 10 minutos \\
+Panel & DashboardController & DashboardModel & Datos distintos para Sistemas y para empleados \\
+Equipos & EquiposController & EquipoModel & Código único; el empleado solo ve los suyos \\
+Incidencias & IncidenciasController & IncidenciaModel & Estados y efectos sobre el equipo \\
+Mantenimiento & MantenimientosController & MantenimientoModel & Calcula el próximo mantenimiento \\
+Préstamos & PrestamosController & PrestamoModel & Un equipo no se presta dos veces \\
+Repuestos & RepuestosController & RepuestoModel & El stock nunca queda negativo \\
+Usuarios & UsuariosController & UsuarioModel & Email único; contraseña de 8 caracteres o más \\
+Sectores & SectoresController & SectorModel & Los 33 sectores del plano, por planta \\
+\bottomrule
+\end{longtable}
+
+\section{Reglas de negocio}
+
+\begin{itemize}
+  \item \textbf{Incidencias}: pasan por los estados \emph{Abierta $\rightarrow$ En reparación / Esperando repuesto
+        $\rightarrow$ Resuelta $\rightarrow$ Cerrada}. Para salir de \emph{Abierta} tiene que haber un técnico
+        asignado y para resolverla hay que escribir la solución. Mientras está en reparación el equipo figura «en
+        reparación» y al resolverse vuelve a «operativo».
+  \item \textbf{Repuestos}: al usar un repuesto se descuenta del stock en la misma transacción, con la fila
+        bloqueada (\texttt{SELECT \ldots{} FOR UPDATE}); si no alcanza, no se descuenta nada. La base además tiene
+        la restricción \texttt{CHECK (stock >= 0)}.
+  \item \textbf{Préstamos}: solo se prestan equipos prestables que estén en el depósito, y un equipo no se puede
+        prestar dos veces a la vez. Un préstamo vencido se muestra como «Demorado».
+  \item \textbf{Mantenimiento}: registrar un mantenimiento calcula el próximo: \textbf{6 meses} para PCs e
+        impresoras y \textbf{3 meses} para servidores y equipos de red.
+  \item \textbf{Privacidad}: un empleado solo ve sus propios equipos e incidencias.
+\end{itemize}
+
+\section{Seguridad}
+
+\begin{itemize}
+  \item Contraseñas guardadas con \texttt{password\_hash} (bcrypt), nunca en texto plano.
+  \item Sesión con cookie \texttt{HttpOnly} y \texttt{SameSite}; el identificador se renueva al iniciar sesión.
+  \item Token \textbf{CSRF} obligatorio en cada pedido que modifica datos: evita que otra página haga acciones en
+        nombre del usuario \parencite{owasp-top10}.
+  \item \textbf{Consultas preparadas} con PDO: evitan la inyección SQL.
+  \item Validación de todos los datos en el servidor; los errores internos nunca muestran detalles técnicos.
+  \item Bloqueo de 10 minutos después de 5 intentos de inicio de sesión fallidos.
+  \item Solo \archivo{backend/public/} es accesible desde la web.
+\end{itemize}
+
+\section{Pruebas}\label{sec:pruebas-sistema}
+
+\begin{table}[H]
+\centering
+\caption{Pruebas automáticas del sistema}\label{tab:pruebas-sistema}
+\begin{tabular}{@{}L{3.6cm}L{10.6cm}@{}}
+\toprule
+\textbf{Prueba} & \textbf{Qué verifica} \\ \midrule
+API (61 pruebas) & Permisos por rol, validaciones, reglas de negocio y regresiones \\
+Navegador (28 pasos) & Flujos completos con los tres roles en un navegador real: falla $\rightarrow$ repuesto
+$\rightarrow$ resolución, préstamo, mantenimiento y exportación a Excel \\
+Accesibilidad & Norma WCAG 2.1 nivel AA en todas las pantallas, tema claro y oscuro: sin errores \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El código fuente está publicado en GitHub, que usamos como repositorio centralizado:
+\url{https://github.com/nievesthiago24108/firulais-gestion-it}.

@@ -1,0 +1,54 @@
+% ============================================================
+\chapter{Mantenimiento correctivo}\label{cap:correctivo}
+% Punto 6 de la consigna
+% ============================================================
+
+\section{Objetivo y metodología}
+
+Definir el procedimiento para reparar o reemplazar las piezas de las computadoras de FIRULAIS SRL
+y para diagnosticar las fallas más frecuentes. La metodología de trabajo es: registrar la falla,
+diagnosticar siguiendo el manual, reemplazar la pieza afectada con los procedimientos de la
+sección \ref{sec:correctivo-reparacion}, verificar el funcionamiento y registrar la intervención
+en el inventario de repuestos.
+
+\section{Registro de piezas y repuestos}\label{sec:correctivo-repuestos}
+
+Las piezas se registran en \archivo{Inventario\_Repuestos.xlsx}, clasificadas por
+\textbf{fabricante y modelo de placa madre}, con especificación de las que son compatibles con
+cada familia de equipos: módulos de memoria (DDR3/DDR4), placas de red, discos (SSD y HDD),
+placas de video y fuentes de alimentación.
+
+\section{Procedimientos de reparación o cambio}\label{sec:correctivo-reparacion}
+
+El manual detalla el procedimiento para cada pieza. Como ejemplo, los pasos del cambio de placa
+madre:
+
+\begin{itemize}
+  \item Apagar el equipo, desconectar el cable de alimentación y presionar el botón de encendido 30 segundos para descargar la energía residual.
+  \item Documentar y fotografiar el tendido de cables antes de desconectarlos.
+  \item Retirar memoria, placas, discos y procesador según corresponda, depositando los tornillos en un recipiente.
+  \item Extraer la placa y revisar visualmente capacitadores hinchados, pistas quemadas o conectores dañados.
+  \item Instalar la placa compatible, apretar los tornillos en forma cruzada y reconectar todos los componentes.
+  \item Configurar fecha, hora, orden de arranque y opciones de seguridad en el BIOS/UEFI.
+  \item Instalar los controladores del fabricante y verificar el arranque del sistema operativo.
+\end{itemize}
+
+Los procedimientos de módulos de memoria, discos (SSD/HDD), placas de red, placa de video y
+cambio de capacitores de fuentes siguen la misma estructura y están en el manual completo
+(Anexo \ref{anx:manuales}).
+
+\section{Procedimientos de diagnóstico de fallas}
+
+El manual incluye la guía de diagnóstico para diez casos: placa madre, módulos de memoria, discos,
+placa de video, placas de red, fuentes de alimentación, controladores (\emph{drivers}),
+pantallazo azul (BSOD), reinicios inesperados y pérdida de datos. El esquema general es:
+
+\begin{enumerate}
+  \item Observar el síntoma y reproducirlo (cuándo ocurre, si cambia con el hardware).
+  \item Aislar: probar con repuestos conocidos buenos o minimizar la configuración (menos memoria, menos discos).
+  \item Verificar por capas: alimentación $\rightarrow$ BIOS/POST $\rightarrow$ sistema operativo $\rightarrow$ controladores $\rightarrow$ datos.
+  \item Corregir según la pieza responsable y documentar la causa raíz en el inventario.
+\end{enumerate}
+
+\nota{El manual completo de reparación y diagnóstico se entrega como
+\archivo{Manual\_Mantenimiento\_Correctivo\_CTM.pdf} (Anexo \ref{anx:manuales}).}

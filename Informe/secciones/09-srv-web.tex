@@ -1,0 +1,191 @@
+% ============================================================
+\chapter{Servidor web: SRV-WEB}\label{cap:srvweb}
+% Punto 15 de la consigna
+% ============================================================
+
+\section{Objetivo}
+
+SRV-WEB es el servidor que \textbf{publica nuestro sistema web} (\cref{cap:sistema}): recibe los pedidos del
+navegador y responde con las páginas y los datos. Usamos \textbf{NGINX} como servidor web, como pide la consigna,
+y \textbf{PHP-FPM} para ejecutar la API en PHP \parencite{nginx-docs,php-manual}.
+
+\begin{table}[H]
+\centering
+\caption{Datos de SRV-WEB}\label{tab:vm-web}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM / del equipo & SRV-WEB / \texttt{srv-web} \\
+Sistema operativo & Ubuntu Server 26.04.1 LTS \\
+Memoria RAM / procesadores & 1024 MB / 2 \\
+Red & Modo puente · 192.168.20.18/24 · puerta de enlace 192.168.20.1 \\
+Servidor web & NGINX 1.28.3 \\
+Lenguaje & PHP 8.5 con PHP-FPM y las extensiones \texttt{php-mysql} y \texttt{php-mbstring} \\
+Base de datos & En SRV-DB (192.168.20.17), \cref{cap:srvdb} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Instalación del sistema operativo y red (puntos 15.a a 15.c)}
+
+La máquina virtual, la instalación de Ubuntu Server, la IP fija con netplan y el modo puente siguen el
+procedimiento común del \cref{cap:servidores}. El archivo \archivo{/etc/netplan/60-firulais.yaml} usa la interfaz
+\texttt{enp0s3}, la dirección 192.168.20.18/24 y la puerta de enlace 192.168.20.1. Las pruebas de conectividad
+(\cmd{ping} y trazado hacia SRV-DB y hacia Internet) se hicieron desde la consola y por SSH.
+
+\section{Usuario root y SSH (puntos 15.d a 15.f)}
+
+La habilitación de root y la conexión con PuTTY se describen en las secciones \ref{sec:root} y \ref{sec:putty}.
+El acceso por SSH quedó con clave pública además de contraseña.
+
+\section{Instalación de NGINX y PHP (puntos 15.g y 15.h)}
+
+\begin{lstlisting}[style=consola]
+sudo apt update
+sudo apt install -y nginx php-fpm php-mysql php-mbstring
+ls /run/php/          # nombre del socket de PHP-FPM: php8.5-fpm.sock
+\end{lstlisting}
+
+Ubuntu 26.04 trae \textbf{PHP 8.5}. Instalamos los paquetes sin número de versión (\texttt{php-fpm}), y el nombre
+del \emph{socket} de PHP-FPM, que cambia con la versión, lo tomamos de \archivo{/run/php/}. La extensión
+\texttt{php-mbstring} hace falta para el inicio de sesión del sistema.
+
+\begin{itemize}
+  \item \textbf{NGINX} recibe los pedidos HTTP. Consume poca memoria y maneja muchas conexiones a la vez, algo
+        importante en máquinas virtuales de 1~GB.
+  \item \textbf{PHP-FPM} (\emph{FastCGI Process Manager}) mantiene procesos de PHP listos para ejecutar el código
+        cada vez que NGINX se lo pide.
+\end{itemize}
+
+\section{Publicación del sistema web}
+
+\begin{lstlisting}[style=consola]
+sudo mkdir -p /var/www/firulais
+sudo cp -r backend /var/www/firulais/            # queda /var/www/firulais/backend/public
+sudo chown -R www-data:www-data /var/www/firulais
+sudo cp nginx-firulais.conf /etc/nginx/sites-available/firulais
+sudo ln -s /etc/nginx/sites-available/firulais /etc/nginx/sites-enabled/
+sudo rm /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+sudo ufw allow OpenSSH
+sudo ufw allow 'Nginx HTTP'
+sudo ufw --force enable
+\end{lstlisting}
+
+\subsection{Configuración del sitio en NGINX}
+
+\begin{lstlisting}[style=conf]
+server {
+    listen 80;
+    server_name firulais.local 192.168.20.18;
+    root /var/www/firulais/backend/public;   # única carpeta visible desde la web
+    index index.html;
+
+    location /api/ {                          # todos los pedidos de la API...
+        try_files $uri /api/index.php$is_args$args;
+    }
+    location ~ ^/api/index\.php$ {            # ...entran por el front controller
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+        fastcgi_param DB_HOST 192.168.20.17;  # SRV-DB
+        fastcgi_param DB_PORT 3306;
+        fastcgi_param DB_NAME firulais;
+        fastcgi_param DB_USER firulais;
+        fastcgi_param DB_PASS ********;       # la clave no está en el código
+    }
+    location ~ \.php$ { return 404; }         # ningún otro .php se ejecuta
+    location / { try_files $uri $uri/ /index.html; }
+    location /assets/ { expires 30d; add_header Cache-Control "public, immutable"; }
+    location ~ /\. { deny all; }              # archivos ocultos (.htaccess, .git)
+    add_header X-Frame-Options DENY;
+    add_header Referrer-Policy same-origin;
+}
+\end{lstlisting}
+
+\texttt{fastcgi\_param} significa «cuando le pases un pedido a PHP, mandale también esta variable». Así los datos
+de conexión a la base no están escritos en el código fuente.
+
+\section{Cómo viaja un pedido entre los dos servidores}
+
+Ejemplo: un usuario abre la sección \emph{Equipos}.
+
+\begin{enumerate}
+  \item El navegador pide \texttt{GET /api/equipos} a SRV-WEB (HTTP, puerto 80).
+  \item NGINX recibe el pedido y, como es de la API, se lo pasa a PHP-FPM junto con los datos de conexión.
+  \item El código PHP abre una conexión TCP/IP a 192.168.20.17, puerto 3306, usando \textbf{PDO}.
+  \item SRV-DB verifica que la conexión venga de 192.168.20.18 (firewall) y que el usuario y la contraseña sean
+        correctos (MariaDB).
+  \item PHP hace la consulta SQL, recibe las filas y responde en formato \textbf{JSON}.
+  \item La página (React) muestra los equipos.
+\end{enumerate}
+
+\nota{Una forma simple de explicarlo: \textbf{SRV-WEB es el local y SRV-DB es el depósito}. El cliente solo entra
+al local; el local le pide la mercadería al depósito, y el depósito solo le abre al local. NGINX no se conecta a la
+base: el que se conecta es el código PHP.}
+
+\subsection{Dónde está la conexión en el código}
+
+\begin{lstlisting}[language=PHP]
+// backend/config/config.php: lee la variable que pasó NGINX (o usa el valor por defecto)
+function env(string $clave, string $porDefecto): string
+{
+    $valor = getenv($clave);
+    return $valor === false ? $porDefecto : $valor;
+}
+define('DB_HOST', env('DB_HOST', '192.168.20.17'));   // SRV-DB
+define('DB_USER', env('DB_USER', 'firulais'));        // solo aceptado desde 192.168.20.18
+
+// backend/core/Database.php: esta línea conecta SRV-WEB con SRV-DB
+$dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
+$this->conexion = new PDO($dsn, DB_USER, DB_PASS, [...]);
+\end{lstlisting}
+
+La clase \texttt{Database} usa el patrón \emph{Singleton}: se abre una sola conexión por pedido y la comparten todos
+los modelos. Todas las consultas son \textbf{consultas preparadas}, que evitan la inyección SQL.
+
+\subsection{El mismo código en XAMPP y en el servidor}
+
+En XAMPP (desarrollo, punto 17.f) la base está en la misma PC. Para no tocar el código, sus datos de conexión
+van en \archivo{backend/public/api/.htaccess}, que solo lee Apache y que NGINX ignora:
+
+\begin{lstlisting}[style=conf]
+# Datos de conexión SOLO para XAMPP: la base está en la misma PC.
+SetEnv DB_HOST localhost
+SetEnv DB_USER root
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Dónde está la base en cada etapa}\label{tab:etapas-db}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Etapa} & \textbf{Dónde} & \textbf{Base de datos} \\ \midrule
+Desarrollo y pruebas (17.f) & PC con XAMPP (Apache + MariaDB + PHP) & \texttt{localhost} \\
+Producción (10 y 15) & SRV-WEB (NGINX + PHP) $\rightarrow$ SRV-DB (MariaDB) & \texttt{192.168.20.17} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pruebas con la aplicación (punto 15.i)}
+
+Iniciamos sesión como administrador en \url{http://192.168.20.18/} y recorrimos todas las secciones. Todas
+respondieron correctamente (código HTTP 200) y mostraron los mismos datos que antes de la migración. Sin iniciar
+sesión, la API rechaza los pedidos (código 401). Además, las pruebas automáticas del sistema se corrieron contra
+NGINX + PHP-FPM con esta misma configuración y pasaron todas (\cref{sec:pruebas-sistema}).
+
+\figura[0.85]{03-app-login}{Inicio de sesión del sistema publicado en SRV-WEB}
+\figura[0.95]{04-app-panel}{Panel de Sistemas con los datos traídos desde SRV-DB}
+\figura[0.95]{05-app-equipos}{Inventario de equipos (112 registros) leído desde SRV-DB}
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[style=consola]
+systemctl is-active nginx php8.5-fpm                  # estado de los servicios
+sudo nginx -t && sudo systemctl reload nginx          # aplicar cambios de NGINX
+sudo grep DB_ /etc/nginx/sites-available/firulais     # a qué base se conecta la app
+sudo tail -f /var/log/nginx/access.log                # pedidos en vivo
+\end{lstlisting}
+
+\nota{\textbf{Mejora recomendada para producción:} publicar el sitio con HTTPS (certificado de Let's Encrypt con
+\cmd{certbot --nginx}). La cookie de sesión del sistema se marca como segura automáticamente cuando la conexión es
+HTTPS.}

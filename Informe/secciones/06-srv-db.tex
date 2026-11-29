@@ -1,0 +1,256 @@
+% ============================================================
+\chapter{Servidor de base de datos: SRV-DB}\label{cap:srvdb}
+% Punto 10 de la consigna
+% ============================================================
+
+\section{Objetivo}
+
+SRV-DB es el servidor que \textbf{guarda los datos} del sistema web de FIRULAIS (\cref{cap:sistema}). Elegimos
+\textbf{MariaDB}, un motor de base de datos relacional libre, compatible con MySQL (el que usamos en XAMPP durante
+el desarrollo) y disponible en los repositorios oficiales de Ubuntu \parencite{mariadb-docs}.
+
+La idea central es que \textbf{el usuario nunca se conecta directamente a la base de datos}: solo habla con el
+servidor web, y el servidor web es el único equipo que puede consultar a SRV-DB.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.2cm},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[caja,fill=grisf,draw=gray,text width=2.2cm] (u) {Usuario\\(navegador)};
+  \node[caja,right=1.6cm of u,text width=3.6cm] (w) {\textbf{SRV-WEB}\\192.168.20.18\\NGINX $\rightarrow$ PHP-FPM};
+  \node[caja,right=1.9cm of w,text width=3.2cm] (d) {\textbf{SRV-DB}\\192.168.20.17\\MariaDB · base \texttt{firulais}};
+  \draw[flecha] (u) -- node[above,font=\scriptsize]{HTTP · 80} (w);
+  \draw[flecha] (w) -- node[above,font=\scriptsize,align=center]{TCP · 3306\\PDO (MySQL)} (d);
+  \draw[rojof,thick,dashed,-{Stealth}] (u.south) to[bend right=18] node[below,font=\scriptsize,text=rojof]{bloqueado por el firewall} (d.south);
+\end{tikzpicture}
+\caption{Solo el servidor web puede conectarse a la base de datos}\label{fig:db-flujo}
+\end{figure}
+
+\section{Instalación del sistema operativo (punto 10.a)}
+
+\begin{table}[H]
+\centering
+\caption{Máquina virtual de SRV-DB}\label{tab:vm-db}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM / del equipo & SRV-DATABASE / \texttt{srv-db} \\
+Sistema operativo & Ubuntu Server 26.04.1 LTS \\
+Memoria RAM / procesadores & 1024 MB / 2 \\
+Disco & 25 GB (VDI dinámico) \\
+Red & Adaptador 1 en modo puente sobre la placa Wi-Fi \\
+Usuario administrador & \texttt{firulais} \\
+IP & 192.168.20.17/24, puerta de enlace 192.168.20.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Al principio la VM tenía 2~GB de RAM y la red en modo NAT. La cambiamos a modo puente, porque con NAT el servidor
+queda «escondido» detrás de la PC y SRV-WEB no lo puede alcanzar, y bajamos la RAM a 1~GB para que la PC anfitriona
+no se quedara sin memoria (\cref{cap:problemas}).
+
+\subsection{IP fija}
+
+El instalador dejó la red por DHCP (le había dado la 192.168.20.200). Un servidor necesita una IP fija para que los
+demás equipos lo encuentren siempre en el mismo lugar. Guardamos el archivo del instalador
+(\archivo{00-installer-config.yaml}) en \archivo{/root} y creamos \archivo{/etc/netplan/60-firulais.yaml}:
+
+\begin{lstlisting}[style=conf]
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      dhcp6: false
+      addresses: [192.168.20.17/24]
+      routes:
+        - to: default
+          via: 192.168.20.1
+      nameservers:
+        addresses: [192.168.20.1, 1.1.1.1]
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+sudo netplan apply
+\end{lstlisting}
+
+\section{SSH (punto 10.b)}
+
+\begin{lstlisting}[style=consola]
+sudo apt update
+sudo apt install -y openssh-server mariadb-server
+sudo systemctl enable --now ssh
+\end{lstlisting}
+
+OpenSSH permite administrar el servidor de forma remota (con PuTTY desde Windows, \cref{sec:putty}, o con
+\cmd{ssh} desde Linux). Además de la contraseña, configuramos el acceso con \textbf{clave pública}
+(\archivo{~/.ssh/authorized_keys}), que es más seguro.
+
+\section{Instalación y configuración de MariaDB (punto 10.c)}
+
+\subsection{Escuchar en la red}
+
+Por defecto MariaDB solo acepta conexiones de la misma máquina (127.0.0.1). Para que SRV-WEB se pueda conectar, en
+\archivo{/etc/mysql/mariadb.conf.d/50-server.cnf} cambiamos:
+
+\begin{lstlisting}[style=conf]
+bind-address = 192.168.20.17
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+sudo systemctl restart mariadb
+\end{lstlisting}
+
+También aplicamos lo mismo que hace \cmd{mysql\_secure\_installation}: borramos los usuarios anónimos y la base de
+prueba \texttt{test}. El usuario \texttt{root} de MariaDB solo puede entrar desde el propio servidor con
+\cmd{sudo mysql}.
+
+\subsection{Firewall}
+
+\begin{lstlisting}[style=consola]
+sudo ufw allow OpenSSH
+sudo ufw allow from 192.168.20.18 to any port 3306 proto tcp
+sudo ufw --force enable
+\end{lstlisting}
+
+El puerto 3306 de MariaDB queda abierto \textbf{solamente para SRV-WEB (192.168.20.18)}. Lo comprobamos desde otra
+PC de la red (192.168.20.210) y el puerto no respondió.
+
+\figura[0.95]{01-srv-db-estado}{SRV-DB: nombre del equipo, versión de Ubuntu, IP fija, servicios \texttt{ssh} y
+\texttt{mariadb} activos, \texttt{bind-address} y puertos en escucha (22 y 3306)}
+
+\section{Migración de la base desde el servidor web}
+
+En la primera etapa la base de datos estuvo dentro del mismo servidor web (SRV-WEB), porque SRV-DB todavía no
+estaba instalado. Cuando SRV-DB estuvo listo, pasamos la base sin perder datos.
+
+\subsection{Volcado en SRV-WEB}
+
+\begin{lstlisting}[style=consola]
+mysqldump -u firulais -p --single-transaction --no-tablespaces firulais > firulais.sql
+\end{lstlisting}
+
+\texttt{--single-transaction} hace la copia sin bloquear las tablas (la aplicación sigue funcionando) y
+\texttt{--no-tablespaces} evita un permiso que el usuario de la aplicación no tiene ni necesita. El archivo pesó
+77~KB, con las 10 tablas del sistema.
+
+\subsection{Importación en SRV-DB}
+
+Copiamos el archivo con \cmd{scp} (copia por SSH) y lo importamos:
+
+\begin{lstlisting}[style=consola]
+sudo mysql -e "CREATE DATABASE firulais CHARACTER SET utf8mb4 COLLATE utf8mb4_spanish_ci;"
+sudo mysql firulais < firulais.sql
+\end{lstlisting}
+
+Usamos \texttt{utf8mb4\_spanish\_ci} para que los acentos, la ñ y el orden alfabético funcionen bien en español. Al
+terminar borramos el archivo del volcado, porque contiene datos personales de los usuarios.
+
+\subsection{Usuario de la aplicación}
+
+\begin{lstlisting}[language=SQL]
+CREATE USER 'firulais'@'192.168.20.18' IDENTIFIED BY '********';
+GRANT SELECT, INSERT, UPDATE, DELETE ON firulais.* TO 'firulais'@'192.168.20.18';
+\end{lstlisting}
+
+\begin{itemize}
+  \item El usuario es \texttt{firulais@192.168.20.18}: MariaDB solo lo acepta si la conexión viene desde la IP del
+        servidor web.
+  \item Tiene solo los permisos que necesita la aplicación: consultar, agregar, modificar y borrar registros. No
+        puede borrar tablas, crear bases ni crear usuarios (\textbf{principio de mínimo privilegio}).
+\end{itemize}
+
+\subsection{Verificación}
+
+Desde SRV-WEB contamos los registros de cada tabla en la base vieja (local) y en la nueva (SRV-DB):
+
+\begin{table}[H]
+\centering
+\caption{Registros por tabla antes y después de la migración}\label{tab:migracion}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Tabla} & \textbf{SRV-WEB (vieja)} & \textbf{SRV-DB (nueva)} \\ \midrule
+usuarios & 78 & 78 \\
+equipos & 112 & 112 \\
+incidencias & 12 & 12 \\
+incidencia\_eventos & 37 & 37 \\
+incidencia\_repuestos & 3 & 3 \\
+mantenimientos & 112 & 112 \\
+prestamos & 8 & 8 \\
+repuestos & 17 & 17 \\
+sectores & 33 & 33 \\
+actividad & 45 & 45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Las 10 tablas coincidieron}: no se perdió ningún dato.
+
+\section{Pruebas}
+
+\subsection{La base del servidor web está apagada}
+
+\begin{lstlisting}[style=salida]
+firulais@srv-web:~$ systemctl is-active nginx mariadb
+active
+inactive
+firulais@srv-web:~$ systemctl is-enabled mariadb
+disabled
+\end{lstlisting}
+
+Desactivamos MariaDB en el servidor web (\cmd{sudo systemctl disable --now mariadb}). Si la aplicación sigue
+funcionando, tiene que estar usando SRV-DB.
+
+\subsection{Conexión desde SRV-WEB a SRV-DB}
+
+\begin{lstlisting}[style=salida]
+firulais@srv-web:~$ mariadb -h 192.168.20.17 -u firulais -p firulais \
+   -e "SELECT @@hostname AS servidor_bd, VERSION() AS version, CURRENT_USER() AS usuario; SHOW GRANTS;"
+servidor_bd   version                                  usuario
+srv-db        11.8.6-MariaDB-5ubuntu0.1 from Ubuntu    firulais@192.168.20.18
+
+Grants for firulais@192.168.20.18
+GRANT USAGE ON *.* TO `firulais`@`192.168.20.18` IDENTIFIED BY PASSWORD '*****'
+GRANT SELECT, INSERT, UPDATE, DELETE ON `firulais`.* TO `firulais`@`192.168.20.18`
+\end{lstlisting}
+
+La base responde que se llama \textbf{srv-db}, que nos conectamos como \texttt{firulais@192.168.20.18} y que
+solo tenemos permisos de SELECT, INSERT, UPDATE y DELETE.
+
+\subsection{Consultas en vivo}
+
+Para ver en tiempo real cómo el servidor web consulta la base, activamos en SRV-DB el registro de consultas:
+
+\begin{lstlisting}[style=consola]
+sudo mysql -e "SET GLOBAL general_log_file='/var/log/mysql/consultas.log'; SET GLOBAL general_log=ON;"
+sudo tail -f /var/log/mysql/consultas.log
+\end{lstlisting}
+
+\begin{lstlisting}[style=salida]
+Connect   firulais@192.168.20.18 on firulais using TCP/IP
+Query     SELECT ... FROM equipos ...
+Quit
+\end{lstlisting}
+
+Cada conexión viene desde la IP del servidor web. Al terminar se apaga el registro
+(\cmd{SET GLOBAL general\_log=OFF}), porque guarda todas las consultas y ocupa espacio.
+
+\section{Clúster de base de datos y balanceo (punto 10.d)}
+
+El presupuesto prevé el servidor de base de datos y el web en clúster (dos nodos cada uno). La arquitectura
+propuesta para MariaDB es \textbf{Galera Cluster} (replicación sincrónica multi-maestro, incluida en MariaDB) con
+un balanceador \textbf{HAProxy} delante de los nodos web y de base, de modo que si un nodo se apaga el otro sigue
+atendiendo \parencite{mariadb-galera}. En esta entrega quedó implementado un nodo de cada servidor.
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[style=consola]
+systemctl status mariadb                        # estado del servicio
+sudo ss -ltnp | grep 3306                       # MariaDB escuchando en la red
+sudo ufw status                                 # reglas del firewall
+sudo mysql -e "SHOW DATABASES;"
+sudo mysql firulais -e "SHOW TABLES;"
+sudo mysql -e "SELECT user, host FROM mysql.user;"
+sudo mysqldump firulais > firulais-$(date +%F).sql   # copia de seguridad
+\end{lstlisting}

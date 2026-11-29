@@ -1,0 +1,47 @@
+% ------------------------------------------------------------
+% Portada (logo dibujado con TikZ: no necesita archivo de imagen)
+% ------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[azulf] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
+  \fill[azulf!70] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.5cm]current page.north east);
+  \fill[azulf] (current page.south west) rectangle ([yshift=1.2cm]current page.south east);
+  % Logo FIRULAIS: tres nodos de red unidos
+  \begin{scope}[shift={([xshift=-3.4cm,yshift=-2.6cm]current page.north east)},scale=0.9]
+    \draw[white,line width=2.2pt] (0,0.9) -- (-0.85,-0.55) -- (0.85,-0.55) -- cycle;
+    \draw[white,line width=2.2pt] (0,0.9) -- (0,-0.05) (-0.85,-0.55) -- (0,-0.05) -- (0.85,-0.55);
+    \foreach \p in {(0,0.9),(-0.85,-0.55),(0.85,-0.55)} \fill[white] \p circle (0.24);
+    \fill[azulf!30] (0,-0.05) circle (0.2);
+  \end{scope}
+  \node[anchor=west,text=white,font=\sffamily\bfseries\Huge] at ([xshift=2.2cm,yshift=-2.1cm]current page.north west) {FIRULAIS SRL};
+  \node[anchor=west,text=white!85!azulf,font=\sffamily\large] at ([xshift=2.2cm,yshift=-3.1cm]current page.north west) {Implementación de la infraestructura informática del nuevo edificio};
+  \node[text=white,font=\sffamily\small] at ([yshift=0.6cm]current page.south) {\escuela\ · Técnico en Informática Profesional y Personal};
+\end{tikzpicture}
+
+\vspace*{5.2cm}
+\begin{center}
+  {\sffamily\bfseries\color{azulf}\fontsize{30}{36}\selectfont TRABAJO FINAL 2026\par}
+  \vspace{0.4cm}
+  {\Large Red corporativa, servidores y sistema informático web\par}
+  \vspace{0.3cm}
+  {\large Proyecto de servicios informáticos para \textbf{FIRULAIS SRL}\par}
+  \vspace{1.2cm}
+
+  \begin{tabular}{@{}R{4.6cm}L{8cm}@{}}
+    \toprule
+    \textbf{Empresa de servicios:} & \empresaServicios \\[2pt]
+    \textbf{Espacios curriculares:} & Redes de Comunicación \\
+                                    & Programación \\
+                                    & Instalación y Reemplazo de Componentes Internos \\[2pt]
+    \textbf{Docente:} & Lic. Hugo Omar Arias \\[2pt]
+    \textbf{Curso:} & 5º año --- Informática \\[2pt]
+    \textbf{Ciclo lectivo:} & 2026 \\[2pt]
+    \textbf{Integrantes:} & \parbox[t]{8cm}{\integrantes} \\[2pt]
+    \textbf{Fecha de entrega:} & \fechaEntrega \\
+    \textbf{Versión:} & 1.0 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\vfill
+\end{titlepage}

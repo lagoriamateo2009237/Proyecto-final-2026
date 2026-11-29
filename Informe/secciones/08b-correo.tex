@@ -1,0 +1,236 @@
+% ============================================================
+\chapter{Servidor de correo: SRV-MAIL con Postfix y Dovecot}\label{cap:correo}
+% Punto 13 de la consigna (y alojamiento del agente del punto 18)
+% ============================================================
+
+\section{Objetivo}
+
+FIRULAIS necesita correo electrónico propio con su dominio (\texttt{@firulais.local}) para que los sectores se
+comuniquen sin depender de un servicio externo. La consigna pide instalarlo sobre \textbf{CentOS}, administrarlo desde
+Windows con PuTTY y probar el intercambio de correos entre clientes. Usamos \textbf{CentOS Stream 10}
+\parencite{centos-stream} con dos programas libres que trabajan juntos:
+
+\begin{description}
+  \item[Postfix (SMTP).] Es el \emph{cartero}: recibe los correos que mandan los clientes y los entrega en la casilla
+        del destinatario, o los reenvía a otro servidor. Habla el protocolo SMTP \parencite{postfix-docs,rfc5321}.
+  \item[Dovecot (IMAP).] Es el \emph{buzón}: guarda las casillas y deja que cada usuario lea su correo desde su
+        programa o su celular, con los mensajes guardados en el servidor. Habla IMAP \parencite{dovecot-docs,rfc9051}.
+\end{description}
+
+Además, en este mismo servidor vive el \textbf{agente de IA Hermes} del punto 18 (\cref{cap:hermes}): tiene su propia
+casilla, \texttt{hermes@firulais.local}, y resume los documentos que le llegan por correo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.1cm},
+  cli/.style={caja,fill=grisf,draw=gray,text width=2.7cm},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[cli,text width=2.3cm] (a) {Cliente de Ventas\\\texttt{ventas@}};
+  \node[caja,right=2.4cm of a,text width=2.3cm] (pf) {\textbf{Postfix}\\SMTP 25 / 587};
+  \node[caja,right=1.3cm of pf,text width=2.1cm] (md) {Casillas\\\texttt{\textasciitilde/Maildir}};
+  \node[caja,right=0.8cm of md,text width=2.1cm] (dv) {\textbf{Dovecot}\\IMAPS 993};
+  \node[cli,below=1.1cm of dv] (b) {Cliente de Soporte\\\texttt{soporte@}};
+  \node[caja,below=1.1cm of md,text width=2.4cm,fill=white] (h) {Agente Hermes\\\texttt{hermes@}};
+  \draw[flecha] (a) -- node[above,font=\scriptsize,align=center]{envía\\587, TLS} (pf);
+  \draw[flecha] (pf) -- node[above,font=\scriptsize]{entrega} (md);
+  \draw[flecha] (md) -- (dv);
+  \draw[flecha] (dv) -- node[right,font=\scriptsize]{lee (993, TLS)} (b);
+  \draw[flecha,dashed] (dv.south west) -- node[above left,font=\scriptsize]{IMAPS local} (h);
+  \begin{scope}[on background layer]
+    \node[draw=azulf,dashed,rounded corners,fit=(pf)(md)(dv)(h),inner sep=8pt,label={[font=\scriptsize\itshape,text=azulf]above:SRV-MAIL · 10.0.0.21 · CentOS Stream 10}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Recorrido de un correo dentro de SRV-MAIL}\label{fig:correo-flujo}
+\end{figure}
+
+\section{Instalación del sistema operativo (puntos 13.a y 13.b)}
+
+\begin{table}[H]
+\centering
+\caption{Datos de SRV-MAIL}\label{tab:vm-mail}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM / del equipo & SRV-MAIL / \texttt{srv-mail.firulais.local} \\
+Sistema operativo & CentOS Stream 10 (\emph{Coughlan}), kernel 6.12 \\
+Memoria RAM / procesadores & 1,5 GB (por el agente Hermes) / 2 \\
+Disco & 20 GB (VDI dinámico), LVM \\
+Red & Modo puente · 10.0.0.21/24 · puerta de enlace 10.0.0.1 · DNS 10.0.0.1 y 1.1.1.1 \\
+Usuario administrador & \texttt{firulais} (grupo \texttt{wheel}, puede usar \cmd{sudo}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La instalación fue \textbf{desatendida} con un archivo \emph{kickstart} \parencite{rhel-kickstart}, que contiene
+todas las respuestas del instalador: idioma, teclado, zona horaria, IP fija, particiones, usuario y paquetes. Así la
+instalación se puede repetir idéntica. VirtualBox todavía no sabe preparar CentOS 10 por sí solo, de modo que pusimos
+el kickstart en un segundo CD con la etiqueta \texttt{OEMDRV}: el instalador de CentOS busca un disco con ese nombre y
+usa el archivo \texttt{ks.cfg} automáticamente.
+
+\begin{lstlisting}[style=conf]
+# ks.cfg (extracto)
+url --url=https://mirror.stream.centos.org/10-stream/BaseOS/x86_64/os/
+keyboard us
+lang es_AR.UTF-8
+timezone America/Argentina/Buenos_Aires --utc
+network --bootproto=static --device=link --ip=10.0.0.21 --netmask=255.255.255.0
+        --gateway=10.0.0.1 --nameserver=10.0.0.1,1.1.1.1 --hostname=srv-mail.firulais.local
+user --name=firulais --groups=wheel --password=<hash SHA-512> --iscrypted
+firewall --enabled --service=ssh
+selinux --enforcing
+autopart --type=lvm --nohome
+%packages
+@^minimal-environment
+openssh-server
+%end
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+genisoimage -V OEMDRV -J -r -o oemdrv.iso oemdrv/     # CD con el kickstart
+VBoxManage storageattach SRV-MAIL --storagectl SATA --port 2 --type dvddrive --medium oemdrv.iso
+\end{lstlisting}
+
+En CentOS la IP fija la maneja \textbf{NetworkManager} (no netplan como en Ubuntu); se consulta con
+\cmd{nmcli device show enp0s3} y se cambia con \cmd{nmcli connection modify}.
+
+\section{Conectividad y trazado de IP (punto 13.c)}
+
+\begin{lstlisting}[style=consola]
+ping -c 3 10.0.0.1            # puerta de enlace
+ping -c 3 8.8.8.8             # salida a Internet
+traceroute -n 8.8.8.8         # camino de saltos hasta Internet
+\end{lstlisting}
+
+\figura[0.85]{mail-01-red-y-traza}{IP fija, ping y trazado de IP desde SRV-MAIL}
+
+\section{Usuario root (punto 13.f) y SSH (puntos 13.d y 13.e)}
+
+CentOS, a diferencia de Ubuntu, permite usar la cuenta root. La consigna pide ponerle una contraseña nueva
+\textbf{desde la consola}: iniciamos sesión en la consola de la VM con el usuario \texttt{firulais} y ejecutamos
+\cmd{sudo passwd root}; después lo probamos con \cmd{su -} y \cmd{whoami}.
+
+\figura[0.8]{mail-02-root-consola}{Contraseña nueva de root desde la consola de SRV-MAIL}
+
+SSH viene instalado y activo (\cmd{systemctl status sshd}). Igual que en los demás servidores, root no puede entrar
+por SSH y solo el administrador tiene acceso (\archivo{/etc/ssh/sshd_config.d/10-firulais.conf}, con
+\texttt{PermitRootLogin no} y \texttt{AllowUsers firulais}). La conexión desde Windows con PuTTY es la de la
+\cref{sec:putty}, con la IP 10.0.0.21.
+
+\section{Instalación y configuración del correo (punto 13.g)}
+
+Toda la configuración está en el script \archivo{setup-mail.sh} (\cref{anx:scripts}). Sus pasos son:
+
+\subsection{Paquetes}
+\begin{lstlisting}[style=consola]
+sudo dnf -y install epel-release        # repositorio EPEL (para fail2ban)
+sudo dnf -y install postfix dovecot s-nail openssl rsyslog fail2ban traceroute
+\end{lstlisting}
+
+\subsection{Casillas}
+Cada casilla es un usuario del sistema \textbf{sin acceso a la consola} (\texttt{/sbin/nologin}): puede mandar y
+leer correo, pero no iniciar sesión en el servidor. Creamos \texttt{ventas}, \texttt{soporte} y \texttt{hermes}; los
+mensajes se guardan en formato \emph{Maildir} (un archivo por mensaje) en \texttt{/home/<usuario>/Maildir}.
+
+\begin{lstlisting}[style=consola]
+sudo useradd --create-home --shell /sbin/nologin ventas
+echo "ventas:<contraseña>" | sudo chpasswd
+\end{lstlisting}
+
+\subsection{Postfix}
+\begin{lstlisting}[style=conf]
+myhostname = srv-mail.firulais.local
+mydomain = firulais.local
+myorigin = $mydomain
+inet_interfaces = all
+mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+mynetworks = 127.0.0.0/8 10.0.0.0/24
+home_mailbox = Maildir/
+smtpd_tls_cert_file = /etc/pki/tls/certs/srv-mail.crt
+smtpd_tls_key_file = /etc/pki/tls/private/srv-mail.key
+smtpd_tls_security_level = may
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_relay_restrictions = permit_mynetworks, permit_sasl_authenticated, defer_unauth_destination
+\end{lstlisting}
+
+El puerto \textbf{587} (\emph{submission}) es el de los clientes: exige TLS y usuario y contraseña. Postfix no guarda
+contraseñas: le pregunta a Dovecot si son válidas (\textbf{SASL}). Así hay una sola base de usuarios.
+
+\subsection{Dovecot}
+\begin{lstlisting}[style=conf]
+# /etc/dovecot/local.conf
+protocols = imap
+mail_location = maildir:~/Maildir
+disable_plaintext_auth = yes
+ssl = required
+ssl_cert = </etc/pki/tls/certs/srv-mail.crt
+ssl_key = </etc/pki/tls/private/srv-mail.key
+service auth {
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0660
+    user = postfix
+    group = postfix
+  }
+}
+\end{lstlisting}
+
+El certificado TLS es autofirmado (\emph{FIRULAIS SRL, srv-mail.firulais.local}, 10 años), igual que en el
+servidor FTP.
+
+\subsection{Firewall y fail2ban}
+\begin{lstlisting}[style=consola]
+sudo firewall-cmd --permanent --add-service={ssh,smtp,smtp-submission,imaps}
+sudo firewall-cmd --reload
+sudo fail2ban-client status        # cárceles sshd, postfix-sasl y dovecot
+\end{lstlisting}
+
+\figura[0.85]{mail-03-servicios}{Postfix, Dovecot y fail2ban activos, y los puertos 25, 587 y 993 escuchando}
+
+\section{Pruebas de intercambio de correos (punto 13.h)}
+
+Probamos el intercambio entre dos clientes distintos: la PC de administración (casilla \texttt{ventas}) y el propio
+servidor con el cliente de consola \texttt{s-nail} (casilla \texttt{soporte}).
+
+\begin{lstlisting}[style=consola]
+# Cliente 1 (PC de administración): ventas le escribe a soporte por SMTP 587 con TLS
+curl --ssl-reqd -k -u ventas --mail-from ventas@firulais.local \
+     --mail-rcpt soporte@firulais.local -T correo.txt smtp://10.0.0.21:587
+# Lectura de la casilla de soporte por IMAPS
+curl -k -u soporte "imaps://10.0.0.21/INBOX" -X "SEARCH ALL"
+\end{lstlisting}
+
+\begin{longtable}{@{}C{0.6cm}L{6.2cm}L{7.4cm}@{}}
+\caption{Pruebas del servidor de correo}\label{tab:mail-pruebas}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & Ping y trazado a la puerta de enlace e Internet & \ok{} Responden; el primer salto es el router 10.0.0.1 \\
+2 & Servicios y puertos & \ok{} postfix, dovecot, fail2ban, firewalld y sshd activos; 25, 587 y 993 escuchando \\
+3 & Envío ventas $\rightarrow$ soporte por 587 & \ok{} \texttt{235 Authentication successful} y \texttt{250 Ok: queued} \\
+4 & Lectura por IMAPS de la casilla de soporte & \ok{} \texttt{SEARCH 1}, con remitente y asunto correctos \\
+5 & Respuesta soporte $\rightarrow$ ventas desde el servidor (s-nail) & \ok{} Llega a la casilla de ventas \\
+6 & Envío por 587 sin contraseña & \ok{} Rechazado con código 554: el puerto exige autenticación \\
+7 & Lectura por IMAP sin cifrar (puerto 143) & \ok{} Rechazada: el firewall solo abre IMAPS (993) \\
+8 & Contraseña equivocada repetida & \ok{} fail2ban bloqueó la IP 10.0.0.79 (cárcel \texttt{dovecot}) \\
+\bottomrule
+\end{longtable}
+
+\figura[0.85]{mail-04-intercambio}{Envío de ventas a soporte y lectura de la casilla por IMAPS}
+
+\nota{Durante las primeras pruebas, la PC de administración quedó bloqueada por fail2ban después de varios intentos con
+la contraseña mal cargada: es exactamente la protección esperada. Se la desbloqueó con
+\cmd{sudo fail2ban-client unban 10.0.0.79} y se la agregó a \texttt{ignoreip}.}
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[style=consola]
+systemctl status postfix dovecot          # estado de los servicios
+sudo tail -f /var/log/maillog             # registro del correo en vivo
+postqueue -p                              # correos en cola (debería estar vacía)
+sudo doveadm mailbox status -u soporte messages INBOX   # mensajes en una casilla
+sudo fail2ban-client status dovecot       # IPs bloqueadas
+\end{lstlisting}

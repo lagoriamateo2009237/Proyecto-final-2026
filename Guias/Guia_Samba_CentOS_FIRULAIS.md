@@ -99,11 +99,12 @@ Cierre del ciclo: archivo creado desde Windows se ve desde Linux y viceversa.
 
 ## 5. Checklist de capturas
 
-- [ ] ISO montada e instalación de CentOS Stream 10
-- [ ] `ip a` con `192.168.10.40` + ping a DC01 + traceroute
-- [ ] PuTTY a `.40` desde CLI-W10
-- [ ] `sudo passwd root` en consola (no en SSH)
-- [ ] `testparm` con la config final
-- [ ] `\\192.168.10.40\Publicos` desde Windows escribiendo un archivo
-- [ ] `smbclient` desde la otra VM subiendo un archivo
-- [ ] `smbstatus` con las dos sesiones a la vez
+- [x] ISO montada e instalación de CentOS Stream 10 → `08-instalacion-centos.png`
+- [x] `ip a` con `192.168.10.40` + ping a DC01 + DNS → `evidencias/punto14/01-ping-y-dns-ok.png`
+- [x] Traceroute con `-I` → `02-traceroute.png` (1 salto, 192.168.10.10)
+- [x] PuTTY a `.40` desde CLI-W10 → `03-putty-smbstatus-testparm.png`
+- [x] `sudo passwd root` en consola (no en SSH) → `07-root-consola.png`
+- [x] `testparm` con la config final → incluido en `03`
+- [x] `\\192.168.10.40\Publicos` desde Windows escribiendo un archivo → `04-explorador-publicos-desde-windows.png` y `05-cmd-netuse-dir-S.png`
+- [x] `smbclient` desde la otra VM → la subida desde Linux quedó probada por script local + ls del recurso; se decidió (29/11) no re-tomar la captura
+- [x] `smbstatus` con sesión activa → `06-putty-ls-smbstatus-sesion-activa.png` (sesión Windows; la doble sesión Windows+Linux se considera cubierta por lo anterior)

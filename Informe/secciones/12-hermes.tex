@@ -1,0 +1,196 @@
+% ============================================================
+\chapter{Agente de inteligencia artificial con Hermes}\label{cap:hermes}
+% Punto 18 de la consigna
+% ============================================================
+
+\section{El problema planteado}
+
+La consigna pide un agente de IA construido con el framework \textbf{Hermes}, alojado en un servidor virtualizado e
+integrado con un modelo de lenguaje (local con Ollama o externo por API REST), que:
+
+\begin{enumerate}
+  \item reciba documentos por \textbf{correo electrónico} (adjuntos de texto o PDF),
+  \item extraiga su contenido y genere un \textbf{resumen automático}, y
+  \item envíe el resumen al usuario final por una \textbf{API de mensajería}.
+\end{enumerate}
+
+Además pregunta qué pasos técnicos y arquitectónicos seguiríamos y qué consideraciones de seguridad y rendimiento
+tendríamos en cuenta. En este capítulo respondemos la pregunta con el flujo que \textbf{implementamos y probamos}.
+
+\section{Arquitectura implementada}
+
+La decisión principal fue \textbf{alojar el agente dentro del servidor de correo} (SRV-MAIL, \cref{cap:correo}). Así
+el agente tiene su propia casilla, \texttt{hermes@firulais.local}, y lee el correo por IMAP desde el mismo equipo: no
+hace falta ningún servicio externo para recibir los documentos ni abrir puertos hacia Internet. Por los recursos de
+la PC de virtualización (7,5~GB de RAM), el agente comparte la máquina virtual con el correo en lugar de tener una
+propia; por eso corre sobre CentOS Stream y no sobre Ubuntu Server, sin que eso cambie su funcionamiento.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\footnotesize,text width=2.05cm,minimum height=1.3cm},
+  ext/.style={caja,fill=grisf,draw=gray},
+  flecha/.style={-{Stealth[length=2.2mm]},thick,azulf}]
+  \node[ext] (mail) {Empleado\\correo con PDF};
+  \node[caja,right=0.6cm of mail] (pf) {Postfix\\recibe (SMTP)};
+  \node[caja,right=0.6cm of pf] (dv) {Dovecot\\casilla \texttt{hermes}};
+  \node[caja,right=0.95cm of dv,text width=2.35cm] (py) {\texttt{hermes\_mail.py}\\revisa cada 30~s};
+  \node[caja,below=1.2cm of py] (pdf) {PyMuPDF\\extrae el texto};
+  \node[caja,left=0.95cm of pdf] (hermes) {Agente Hermes\\(\texttt{hermes -z})};
+  \node[ext,left=0.6cm of hermes] (llm) {Modelo de lenguaje\\OpenRouter (API REST)};
+  \node[ext,left=0.6cm of llm] (disc) {Discord\\mensaje directo};
+  \draw[flecha] (mail) -- (pf);
+  \draw[flecha] (pf) -- (dv);
+  \draw[flecha] (dv) -- node[above,font=\scriptsize]{IMAPS} (py);
+  \draw[flecha] (py) -- (pdf);
+  \draw[flecha] (pdf) -- node[above,font=\scriptsize]{texto} (hermes);
+  \draw[flecha,<->] (hermes) -- (llm);
+  \draw[flecha] (py.south east) -- ++(0.3,0) |- ($(disc.south)+(0,-1.1)$) node[pos=0.75,below,font=\scriptsize]{resumen + PDF} -- (disc.south);
+  \draw[flecha,dashed] (py.north) -- ++(0,0.9) -| node[pos=0.25,above,font=\scriptsize]{acuse de recibo (SMTP)} (mail.north);
+  \begin{scope}[on background layer]
+    \node[draw=azulf,dashed,rounded corners,fit=(pf)(dv)(py)(pdf)(hermes),inner sep=7pt,label={[font=\scriptsize\itshape,text=azulf,anchor=north east]south east:SRV-MAIL · CentOS Stream 10 · 10.0.0.21}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Flujo del agente: del correo al mensaje con el resumen}\label{fig:hermes-flujo}
+\end{figure}
+
+\begin{longtable}{@{}L{3.2cm}L{11.2cm}@{}}
+\caption{Componentes del agente}\label{tab:hermes-piezas}\\
+\toprule
+\textbf{Componente} & \textbf{Qué hace} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Componente} & \textbf{Qué hace} \\ \midrule
+\endhead
+Postfix y Dovecot & El servidor de correo de la empresa recibe el mensaje y lo guarda en la casilla del agente
+(\cref{cap:correo}). \\
+\texttt{hermes\_mail.py} & Programa en Python que corre como servicio (\texttt{hermes-mail}). Cada 30 segundos entra
+por \textbf{IMAPS} a la casilla \texttt{hermes}, toma los mensajes no leídos y procesa sus adjuntos. Al terminar mueve
+el mensaje a la carpeta \emph{Procesados}. \\
+PyMuPDF & Biblioteca que extrae el texto del PDF, para que el agente reciba directamente el contenido. \\
+Hermes & Framework de agentes de IA \parencite{hermes-agent}, versión 0.23. Se invoca en modo de una sola orden
+(\texttt{hermes -t file -z "<instrucción>"}), limitado a herramientas de archivos. Usa un modelo de lenguaje
+\textbf{externo por API REST} a través de OpenRouter. \\
+Discord & Un bot envía por \textbf{mensaje directo} al usuario final el resumen junto con el PDF original
+\parencite{discord-api}. Si Discord no responde, el resumen se manda por correo al remitente. \\
+Acuse de recibo & El programa le responde al remitente, por el SMTP del propio servidor, que su documento fue
+resumido. \\
+\bottomrule
+\end{longtable}
+
+\nota{\textbf{¿Por qué Discord y no WhatsApp o Telegram?} Las tres son APIs de mensajería. Discord permite crear un
+bot gratis y sin un número de teléfono, y mandar mensajes directos con archivos adjuntos. Cambiar a Telegram es
+reemplazar una sola función del programa (\texttt{enviar\_discord}) por la llamada \texttt{sendDocument} de la API de
+bots de Telegram.}
+
+\subsection{Primera versión: correo externo y túnel}
+
+La primera versión del agente recibía el correo en una casilla externa y una plataforma de automatización (Make.com y
+luego Brevo) lo reenviaba por \emph{webhook}, a través de un túnel de ngrok, a un programa Flask en la PC
+\parencite{make-docs,ngrok-docs}. Funcionaba, pero dependía de tres servicios externos y de un túnel abierto desde
+Internet. Con el servidor de correo propio todo eso desapareció: el documento nunca sale de la red de FIRULAIS hasta
+que se envía al modelo de lenguaje.
+
+\section{Pasos técnicos que seguimos}
+
+Todo está automatizado en el script \archivo{setup-hermes.sh} (\cref{anx:scripts}):
+
+\begin{enumerate}
+  \item \textbf{Casilla del agente}: usuario \texttt{hermes} sin acceso a la consola, creado junto con las demás
+        casillas en \archivo{setup-mail.sh}.
+  \item \textbf{Instalación de Hermes} con el instalador oficial, ejecutado como el usuario \texttt{hermes}
+        (no como root). El instalador descarga su propio Python, las dependencias y las herramientas que usa.
+  \item \textbf{Modelo de lenguaje}: en \archivo{\textasciitilde/.hermes/config.yaml} se configura el proveedor
+        (OpenRouter, \texttt{https://openrouter.ai/api/v1}) y el modelo; la clave de API va en
+        \archivo{\textasciitilde/.hermes/.env}, con permisos \texttt{600}.
+  \item \textbf{Bot de mensajería}: aplicación y bot creados en el portal de desarrolladores de Discord, con permiso
+        para mandar mensajes directos. El token y el usuario destino van en \archivo{/etc/hermes-mail.env}
+        (permisos \texttt{600}, dueño \texttt{hermes}).
+  \item \textbf{Programa del agente}: \archivo{hermes_mail.py} en \archivo{/opt/hermes-mail}, con un entorno virtual
+        propio de Python (PyMuPDF y requests).
+  \item \textbf{Servicio}: unidad de systemd \texttt{hermes-mail} que arranca con el servidor, corre como el usuario
+        \texttt{hermes} y se reinicia sola ante una falla (\texttt{Restart=on-failure}).
+\end{enumerate}
+
+\begin{lstlisting}[language=Python]
+# Fragmento de hermes_mail.py: resumen con el agente, con tiempo máximo
+def resumir(nombre, texto):
+    prompt = ("Hacé un resumen muy breve en español del siguiente documento "
+              f"(«{nombre}»): 3 o 4 puntos clave, menos de 1500 caracteres.\n\n" + texto[:12000])
+    r = subprocess.run(["hermes", "-t", "file", "-z", prompt],
+                       capture_output=True, text=True, timeout=600)
+    if r.returncode == 0 and r.stdout.strip():
+        return r.stdout.strip()
+    return "Error en Hermes: " + (r.stderr.strip()[-500:] or "sin respuesta")
+\end{lstlisting}
+
+\section{Prueba de punta a punta}
+
+Desde la PC de administración, la casilla \texttt{ventas} le mandó a \texttt{hermes@firulais.local} un correo con un
+PDF adjunto (un informe de soporte de una página). El resultado:
+
+\begin{longtable}{@{}C{0.6cm}L{5.4cm}L{8.2cm}@{}}
+\caption{Prueba del agente}\label{tab:hermes-prueba}\\
+\toprule
+\textbf{\#} & \textbf{Paso} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Paso} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & Envío del correo con el PDF (SMTP 587) & \ok{} \texttt{250 Ok: queued} \\
+2 & El agente detecta el correo & \ok{} A los 10 segundos: «Correo recibido de Ventas FIRULAIS» \\
+3 & Extracción del texto y resumen con Hermes & \ok{} Resumen de 782 caracteres en unos 3 minutos, fiel al
+documento (incidencias, tiempos, mantenimiento, servidores y pedidos) \\
+4 & Envío por Discord & El bot respondió \emph{401 Unauthorized}: el token guardado había sido revocado. El programa
+lo detectó y usó el respaldo \\
+5 & Acuse de recibo con el resumen por correo & \ok{} Llegó a la casilla de \texttt{ventas} con el resumen completo \\
+6 & Correo movido a \emph{Procesados} & \ok{} La bandeja del agente queda vacía \\
+\bottomrule
+\end{longtable}
+
+\figura[0.9]{hermes-01-registro}{Registro del servicio \texttt{hermes-mail}: correo recibido, resumen generado, Discord
+rechazado y acuse con el resumen enviado}
+
+\nota{La prueba sirvió también para validar el \textbf{respaldo}: si la API de mensajería no responde, el resumen no se
+pierde, sino que le llega al remitente por correo. Para que vuelva a salir por Discord alcanza con generar un token
+nuevo en el portal de desarrolladores, cargarlo en \archivo{/etc/hermes-mail.env} y reiniciar el servicio
+(\cmd{sudo systemctl restart hermes-mail}).}
+
+\pendiente{mensaje directo de Discord con el resumen y el PDF, después de cargar el token nuevo del bot.}
+
+\section{Consideraciones de seguridad}
+
+\begin{itemize}
+  \item \textbf{Secretos fuera del código}: la clave de la API, el token del bot y la contraseña de la casilla se leen
+        de archivos con permisos \texttt{600} que solo puede leer el usuario \texttt{hermes}. No aparecen ni en el
+        programa ni en este documento.
+  \item \textbf{Superficie mínima}: el agente no abre ningún puerto. Lee la casilla por IMAPS en el propio servidor
+        (\texttt{127.0.0.1}) y solo sale a Internet hacia el modelo y Discord.
+  \item \textbf{Permisos mínimos}: corre como un usuario sin consola y sin \cmd{sudo}, con
+        \texttt{NoNewPrivileges} y \texttt{PrivateTmp} en systemd; SELinux sigue activo.
+  \item \textbf{Validar los adjuntos}: solo acepta PDF y texto, de hasta 10~MB; el resto se ignora y queda registrado.
+  \item \textbf{Agente limitado}: Hermes se ejecuta solo con herramientas de archivos (sin navegador ni terminal),
+        para que un documento con instrucciones escondidas (\emph{prompt injection}) no pueda hacer que el agente
+        ejecute acciones.
+  \item \textbf{Origen de los correos}: el servidor solo acepta correo de la red de la empresa o de usuarios
+        autenticados; para abrirlo a Internet habría que agregar una lista de remitentes permitidos.
+  \item \textbf{Privacidad}: el texto viaja a un modelo externo; para documentos confidenciales conviene un modelo
+        local con Ollama, que no saca los datos de la red de la empresa \parencite{ollama}.
+\end{itemize}
+
+\section{Consideraciones de rendimiento}
+
+\begin{itemize}
+  \item \textbf{Revisión periódica}: revisar la casilla cada 30 segundos casi no consume recursos y la demora es
+        aceptable para un resumen.
+  \item \textbf{Extraer el texto antes}: el agente recibe el texto ya extraído, lo que ahorra pasos y tokens.
+  \item \textbf{Límite de texto y respuesta corta}: se recortan los primeros 12.000 caracteres y se pide un resumen
+        breve, lo que baja el costo y el tiempo del modelo.
+  \item \textbf{Tiempo máximo}: cada llamada al agente tiene 10 minutos de límite; si se supera, se avisa del error
+        en lugar de quedar colgado.
+  \item \textbf{Recursos de la VM}: con el modelo externo alcanzan 1,5~GB de RAM para el correo y el agente juntos;
+        uno local con Ollama necesitaría varios GB más o una GPU.
+  \item \textbf{Límites de las APIs}: el mensaje de Discord se recorta a 1.950 caracteres (el máximo es 2.000) y los
+        correos se procesan de a uno para no superar los límites de uso del modelo.
+  \item \textbf{Para escalar}: varios procesos que tomen correos de la casilla en paralelo, o una cola de trabajos.
+\end{itemize}

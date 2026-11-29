@@ -1,0 +1,354 @@
+% ============================================================
+\chapter{Red corporativa: plano y cableado estructurado}\label{cap:cableado}
+% Punto 1 de la consigna
+% ============================================================
+
+\section{Qué es el cableado estructurado}
+
+El \textbf{cableado estructurado} es la forma ordenada y normalizada de llevar la red de datos a cada puesto de
+trabajo. Cada computadora, impresora o fotocopiadora tiene su propia \textbf{boca} (un \emph{jack} RJ45 en la pared)
+y desde ahí un cable \textbf{UTP categoría 6} va hasta el \textbf{switch} de la planta, donde termina en una
+\textbf{patchera} del rack. \emph{UTP} (\emph{Unshielded Twisted Pair}) es el cable de pares trenzados sin blindaje
+que se usa en las redes locales; la \emph{categoría 6} soporta 1~Gbps hasta 100~m y 10~Gbps en tramos cortos
+\parencite{tia568}.
+
+\section{Verificación del plano}
+
+Trabajamos sobre una copia del plano del edificio (\archivo{plano de redes - trabajo.dwg}); el original quedó sin
+modificar. Antes de medir verificamos la escala:
+
+\begin{itemize}
+  \item El archivo no declara unidad (\texttt{INSUNITS = 0}) y las cotas están «explotadas» (son líneas y textos,
+        no objetos de cota), así que la verificación se hizo a mano.
+  \item La cota con el texto \textbf{«6,5»} tiene sus puntas de flecha en $y = 152{,}0995$ e $y = 158{,}5995$: la
+        distancia es exactamente \textbf{6,500}.
+  \item \textbf{Conclusión: 1 unidad del dibujo = 1 metro (escala 1:1).}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Ubicación de cada planta en la hoja del plano}\label{tab:plantas-plano}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Planta} & \textbf{Posición en la hoja} & \textbf{Zona aproximada (m)} \\ \midrule
+Planta Baja & arriba a la izquierda & $x$ 217--246 · $y$ 171--176,5 \\
+1.ª Planta  & abajo a la izquierda  & $x$ 217--246 · $y$ 152--158 \\
+2.ª Planta  & abajo a la derecha    & $x$ 272--302 · $y$ 152--158 (sala de servidores) \\
+3.ª Planta  & arriba a la derecha   & $x$ 272,6--300,7 · $y$ 170,3--177,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para el trabajo usamos dos capas del plano: \textbf{Cableado} (recorridos de los cables, en azul) y \textbf{Layer1}
+(cotas de cada tramo y los textos «N UTP» que indican cuántos cables llegan a cada mesa, en verde). Ajustamos el
+estilo de cota STANDARD (texto de 0,07~m, flechas de 0,05~m, 2 decimales con coma) porque ningún objeto lo usaba.
+
+\section{Criterios de diseño}\label{sec:criterios-cableado}
+
+\begin{enumerate}
+  \item \textbf{Un switch por planta, en la escalera}, siempre en la misma posición relativa. Así las cuatro
+        plantas quedan alineadas y la troncal entre pisos baja en línea recta por la escalera.
+  \item \textbf{Un cable por equipo} (topología estrella). Cada computadora, impresora o fotocopiadora tiene su
+        propio cable hasta el switch; no se encadenan equipos.
+  \item \textbf{Mazos por las paredes}: los cables viajan juntos por dentro del espesor de las paredes y se
+        separan con una bajada corta hacia cada escritorio.
+  \item \textbf{Recorridos ortogonales}: solo tramos horizontales y verticales.
+  \item \textbf{Medición real}: para cada cable se mide el recorrido completo desde el switch hasta su equipo
+        siguiendo el camino dibujado. Si 10 cables comparten un tramo de pared, ese tramo cuenta 10 veces.
+  \item \textbf{Control cruzado}: la suma de \emph{longitud de cada tramo $\times$ cables que pasan por él} tiene
+        que dar el mismo total que sumar cable por cable. En todas las plantas coincidió.
+  \item \textbf{Impresoras y fotocopiadoras}: los muebles largos del plano (bloque \texttt{of38-1}) se tomaron
+        como fotocopiadoras/impresoras y se les asignó un cable a cada una.
+\end{enumerate}
+
+\nota{\textbf{¿Por qué medir cable por cable y no usar la fórmula de la consigna?} La fórmula
+\emph{puntos $\times$ 15~m $\times$ 1,2} es una estimación para cuando no se tiene el plano. Como nosotros tenemos el
+plano a escala, medimos lo que de verdad hace falta. Con la fórmula, los 86 puntos darían
+$86 \times 15 \times 1{,}2 = 1.548$~m; con la medición real (más bajadas y reserva) compramos 1.354~m.}
+
+\section{Requerimientos por área}\label{sec:requerimientos}
+
+La \cref{tab:requerimientos} resume, piso por piso y oficina por oficina, los equipos y los puntos de red que
+surgen del plano (formato pedido en el punto 1.a.ii). El nivel de PC corresponde a la clasificación del presupuesto
+(\cref{tab:niveles-pc}).
+
+\begin{longtable}{@{}L{1.5cm}L{4.6cm}C{1.2cm}C{1.4cm}C{1.3cm}L{4cm}@{}}
+\caption{Requerimientos de red por piso y oficina}\label{tab:requerimientos}\\
+\toprule
+\textbf{Piso} & \textbf{Oficina} & \textbf{PC} & \textbf{Impr.} & \textbf{Puntos} & \textbf{Notas} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Piso} & \textbf{Oficina} & \textbf{PC} & \textbf{Impr.} & \textbf{Puntos} & \textbf{Notas} \\ \midrule
+\endhead
+\midrule \multicolumn{6}{r@{}}{\small\itshape continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+PB & Administración            & 4 & 1 & 5 & Mesa de 4 puestos · nivel B \\
+PB & Mesa de Entrada           & 2 & 1 & 3 & Atención al público · nivel A \\
+PB & Seguridad y Entrada (izq.)& 1 & -- & 1 & Nivel A \\
+PB & Archivo                   & 1 & -- & 1 & Nivel A \\
+PB & Medicina Laboral          & 2 & 1 & 3 & Datos sensibles de salud · nivel B \\
+PB & Despacho                  & 1 & 1 & 2 & Nivel B \\
+PB & Asuntos Laborales         & 6 & -- & 6 & Mesas de 4 y de 2 puestos · nivel B \\
+PB & Seguridad y Entrada (der.)& 1 & -- & 1 & Nivel A \\ \midrule
+1.ª & Salón de Reuniones Protocolares & 1 & -- & 1 & PC de la mesa de reuniones \\
+1.ª & Higiene y Seguridad      & 2 & 1 & 3 & Nivel B \\
+1.ª & Planeamiento             & 5 & 1 & 6 & Nivel B \\
+1.ª & Recepción                & 1 & -- & 1 & Nivel A \\
+1.ª & Dirección Comercial      & 2 & -- & 2 & Nivel C \\
+1.ª & Compras y Ventas         & 3 & -- & 3 & Nivel B \\
+1.ª & Contaduría               & 3 & -- & 3 & Nivel B \\
+1.ª & Departamento de Cargas   & 4 & -- & 4 & Nivel A \\
+1.ª & Dirección de Tesorería   & 4 & 1 & 5 & Información financiera · nivel C \\ \midrule
+2.ª & Director de Informática  & 1 & -- & 1 & Nivel D \\
+2.ª & Dirección de Informática & 4 & -- & 4 & Mesa de técnicos · nivel D \\
+2.ª & Prensa y Difusión        & 2 & -- & 2 & Edición multimedia · nivel E \\
+2.ª & Envíos a Nación          & 2 & 1 & 3 & Nivel A \\
+2.ª & Redeterminaciones        & 2 & 1 & 3 & Nivel B \\
+2.ª & Certificaciones          & 2 & -- & 2 & Nivel B \\
+2.ª & Director de Planificación& 1 & -- & 1 & Nivel C \\
+2.ª & Asuntos Legales          & 4 & 1 & 5 & Nivel B \\
+2.ª & Sala de servidores       & -- & -- & -- & Rack principal, 9 servidores, UPS \\ \midrule
+3.ª & Presidencia              & 1 & -- & 1 & Nivel C \\
+3.ª & Secretaría de Presidencia& 2 & 1 & 3 & Nivel B \\
+3.ª & Mesa de Entrada          & 1 & -- & 1 & Nivel A \\
+3.ª & Dirección de Obras       & 5 & 1 & 6 & Planos CAD · nivel D \\
+3.ª & Ingeniero Jefe           & 1 & 1 & 2 & Planos CAD · nivel D \\
+3.ª & Secretarios              & 2 & -- & 2 & Nivel B \\ \midrule
+\multicolumn{2}{@{}l}{\textbf{Total del edificio}} & \textbf{73} & \textbf{13} & \textbf{86} & \\
+\end{longtable}
+
+\section{Planta Baja}\label{sec:cable-pb}
+
+El switch está en un bloque existente en la parte superior de la escalera, al lado del baño de hombres
+(coordenadas $x$ 232,00--232,58 · $y$ 175,75--176,17).
+
+\begin{longtable}{@{}C{0.6cm}L{6.6cm}C{1.4cm}R{1.7cm}C{1.3cm}R{1.6cm}@{}}
+\caption{Planta Baja: metros de cable por boca}\label{tab:cable-pb}\\
+\toprule
+\textbf{\#} & \textbf{Boca} & \textbf{Equipos} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Boca} & \textbf{Equipos} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endhead
+1  & Administración -- mesa de 4 puestos        & 4 PC & 15,20 & 4 & 60,80 \\
+2  & Administración -- impresora/fotocopiadora  & 1 & 17,76 & 1 & 17,76 \\
+3  & Mesa de Entrada -- impresora/fotocopiadora & 1 & 8,72  & 1 & 8,72 \\
+4  & Mesa de Entrada -- escritorio izq.         & 1 PC & 11,95 & 1 & 11,95 \\
+5  & Mesa de Entrada -- escritorio der.         & 1 PC & 10,37 & 1 & 10,37 \\
+6  & Seguridad y Entrada (izq.) -- escritorio   & 1 PC & 13,74 & 1 & 13,74 \\
+7  & Archivo -- escritorio                      & 1 PC & 12,06 & 1 & 12,06 \\
+8  & Medicina Laboral -- escritorio der.        & 1 PC & 6,95  & 1 & 6,95 \\
+9  & Medicina Laboral -- escritorio izq.        & 1 PC & 5,08  & 1 & 5,08 \\
+10 & Medicina Laboral -- impresora/fotocopiadora& 1 & 7,87  & 1 & 7,87 \\
+11 & Despacho -- impresora/fotocopiadora        & 1 & 8,56  & 1 & 8,56 \\
+12 & Despacho -- escritorio                     & 1 PC & 12,09 & 1 & 12,09 \\
+13 & Asuntos Laborales -- mesa de 4 puestos     & 4 PC & 12,88 & 4 & 51,52 \\
+14 & Asuntos Laborales -- mesa de 2 puestos     & 2 PC & 18,24 & 2 & 36,48 \\
+15 & Seguridad y Entrada (der.) -- escritorio   & 1 PC & 16,30 & 1 & 16,30 \\ \midrule
+   & \textbf{Total Planta Baja} & & & \textbf{22} & \textbf{280,25 m} \\
+\bottomrule
+\end{longtable}
+
+Cable más largo: 18,24~m (mesa de 2 de Asuntos Laborales). Cable más corto: 5,08~m (Medicina Laboral). El
+recorrido dibujado (canalización) suma \textbf{72,05~m}. Al switch llegan 22 cables: 19 por la pared superior y 3
+por la pared de la escalera.
+
+\begin{table}[H]
+\centering
+\caption{Planta Baja: mazos principales (cables por tramo)}\label{tab:mazos-pb}
+\begin{tabular}{@{}lcr@{}}
+\toprule
+\textbf{Tramo} & \textbf{Cables} & \textbf{Longitud (m)} \\ \midrule
+Bajada del switch a la pared superior & 19 & 0,22 \\
+Pared superior, del switch hacia Mesa de Entrada / Administración & 10 & 6,62 \\
+Pared superior, del switch hacia Despacho / Asuntos Laborales & 9 & 5,17 \\
+Pared superior, entre Mesa de Entrada y su impresora & 6 & 1,76 \\
+Pared superior, entre la impresora de Mesa de Entrada y Administración & 5 & 2,00 \\
+Pared superior sobre Despacho, hacia Asuntos Laborales & 5 & 4,40 \\
+Bajada a la mesa de 4 de Administración & 4 & 2,37 \\
+Bajada por la pared Mesa de Entrada / Cocina & 4 & 2,34 \\
+Bajada a la mesa de 4 de Asuntos Laborales & 4 & 1,27 \\
+Pared de la escalera hacia Medicina Laboral & 3 & 2,74 \\
+Bajada a la pared inferior (Asuntos Laborales / Seguridad der.) & 3 & 3,05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Estos números sirven para elegir el tamaño de la canaleta de cada tramo: el tramo más cargado lleva 19 cables.
+
+\textbf{Observaciones.} Mesa de Entrada y Seguridad y Entrada (izq.) son un mismo ambiente abierto (lo que parece
+una pared es una cota explotada), por eso ese cable cruza el piso. Las líneas azules que ya tenía el plano
+(Despacho, Asuntos Laborales y Seguridad der.) no llegaban al switch: las unimos con un tramo nuevo sin modificarlas.
+En el plano quedaron 37 cotas alineadas (una por tramo) y 15 textos «N UTP».
+
+\section{1.ª Planta}\label{sec:cable-1ra}
+
+Switch en la escalera, en la misma posición que en Planta Baja ($x$ 232,10--232,68 · $y$ 157,92--158,34).
+
+\begin{longtable}{@{}L{9.2cm}R{1.7cm}C{1.3cm}R{1.6cm}@{}}
+\caption{1.ª Planta: metros de cable por boca}\label{tab:cable-1ra}\\
+\toprule
+\textbf{Boca} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Boca} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endhead
+Salón de Reuniones Protocolares -- PC en la mesa & 11,30 & 1 & 11,30 \\
+Higiene y Seguridad -- escritorio izq. & 9,46 & 1 & 9,46 \\
+Higiene y Seguridad -- escritorio der. & 6,46 & 1 & 6,46 \\
+Higiene y Seguridad -- impresora/fotocopiadora & 12,56 & 1 & 12,56 \\
+Planeamiento -- escritorio junto a pared oeste & 19,92 & 1 & 19,92 \\
+Planeamiento -- impresora/fotocopiadora & 16,77 & 1 & 16,77 \\
+Planeamiento -- escritorios enfrentados (2 puestos) & 16,78 & 2 & 33,56 \\
+Planeamiento -- escritorio contra pared inferior & 13,61 & 1 & 13,61 \\
+Planeamiento -- escritorio junto a pared este & 13,83 & 1 & 13,83 \\
+Recepción -- escritorio & 6,90 & 1 & 6,90 \\
+Director Comercial -- escritorio junto a la escalera & 4,03 & 1 & 4,03 \\
+Director Comercial -- escritorio der. & 11,51 & 1 & 11,51 \\
+Compras y Ventas -- escritorio superior & 4,83 & 1 & 4,83 \\
+Compras y Ventas -- escritorio medio & 7,93 & 1 & 7,93 \\
+Compras y Ventas -- escritorio inferior & 9,28 & 1 & 9,28 \\
+Contaduría -- escritorio superior izq. & 8,02 & 1 & 8,02 \\
+Contaduría -- escritorio superior der. & 9,33 & 1 & 9,33 \\
+Contaduría -- escritorio pared oeste & 8,95 & 1 & 8,95 \\
+Departamento de Cargas -- escritorio 1 & 11,17 & 1 & 11,17 \\
+Departamento de Cargas -- escritorio 2 & 12,39 & 1 & 12,39 \\
+Departamento de Cargas -- escritorio 3 & 13,60 & 1 & 13,60 \\
+Departamento de Cargas -- escritorio 4 & 14,82 & 1 & 14,82 \\
+Dirección de Tesorería -- escritorio superior & 11,75 & 1 & 11,75 \\
+Dirección de Tesorería -- escritorio pared este (sup.) & 15,43 & 1 & 15,43 \\
+Dirección de Tesorería -- impresora/fotocopiadora & 17,18 & 1 & 17,18 \\
+Dirección de Tesorería -- escritorio pared este (inf.) & 18,66 & 1 & 18,66 \\
+Dirección de Tesorería -- escritorio inferior & 17,51 & 1 & 17,51 \\ \midrule
+\textbf{Total 1.ª Planta} & & \textbf{28} & \textbf{340,76 m} \\
+\bottomrule
+\end{longtable}
+
+Recorrido dibujado (canalización): \textbf{78,83~m}.
+
+\section{2.ª Planta}\label{sec:cable-2da}
+
+Switch en la escalera ($x$ 287,10--287,68 · $y$ 158,14--158,56). En esta planta está la \textbf{sala de
+servidores}, donde va el rack principal.
+
+\begin{longtable}{@{}L{9.2cm}R{1.7cm}C{1.3cm}R{1.6cm}@{}}
+\caption{2.ª Planta: metros de cable por boca}\label{tab:cable-2da}\\
+\toprule
+\textbf{Boca} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Boca} & \textbf{m/cable} & \textbf{Cables} & \textbf{Metros} \\ \midrule
+\endhead
+Director de Informática -- escritorio & 10,97 & 1 & 10,97 \\
+Dirección de Informática -- mesa de 4 puestos & 17,86 & 4 & 71,44 \\
+Prensa y Difusión -- escritorios enfrentados (2 puestos) & 16,48 & 2 & 32,96 \\
+Envíos a Nación -- escritorio junto a pared oeste & 14,43 & 1 & 14,43 \\
+Envíos a Nación -- escritorio junto a la escalera & 6,77 & 1 & 6,77 \\
+Envíos a Nación -- impresora/fotocopiadora & 7,98 & 1 & 7,98 \\
+Redeterminaciones -- escritorio junto a la escalera & 4,42 & 1 & 4,42 \\
+Redeterminaciones -- escritorio der. & 12,01 & 1 & 12,01 \\
+Redeterminaciones -- impresora/fotocopiadora & 6,31 & 1 & 6,31 \\
+Certificaciones -- escritorios enfrentados (2 puestos) & 14,14 & 2 & 28,28 \\
+Director de Planificación -- escritorio & 19,23 & 1 & 19,23 \\
+Asuntos Legales -- escritorio 1 (pared oeste) & 9,23 & 1 & 9,23 \\
+Asuntos Legales -- escritorio 2 & 11,97 & 1 & 11,97 \\
+Asuntos Legales -- escritorio 3 & 11,97 & 1 & 11,97 \\
+Asuntos Legales -- escritorio 4 (pared este) & 14,57 & 1 & 14,57 \\
+Asuntos Legales -- impresora/fotocopiadora & 14,57 & 1 & 14,57 \\ \midrule
+\textbf{Total 2.ª Planta} & & \textbf{21} & \textbf{277,11 m} \\
+\bottomrule
+\end{longtable}
+
+Recorrido dibujado (canalización): \textbf{83,58~m}.
+
+\section{3.ª Planta}\label{sec:cable-3ra}
+
+La 3.ª Planta no tenía switch dibujado: lo dibujamos en la parte superior de la escalera, en la misma posición
+relativa que el de Planta Baja ($x$ 287,10--287,68 · $y$ 176,52--176,94).
+
+\begin{longtable}{@{}C{0.6cm}L{8.4cm}C{1.4cm}R{1.6cm}@{}}
+\caption{3.ª Planta: metros de cable por boca}\label{tab:cable-3ra}\\
+\toprule
+\textbf{\#} & \textbf{Boca} & \textbf{Equipos} & \textbf{Metros} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Boca} & \textbf{Equipos} & \textbf{Metros} \\ \midrule
+\endhead
+1  & Presidencia -- escritorio & 1 PC & 13,01 \\
+2  & Secretaría de Presidencia -- impresora/fotocopiadora & 1 & 15,10 \\
+3  & Secretaría de Presidencia -- escritorio izq. & 1 PC & 16,28 \\
+4  & Secretaría de Presidencia -- escritorio der. & 1 PC & 15,07 \\
+5  & Mesa de Entrada -- escritorio & 1 PC & 13,14 \\
+6  & Dirección de Obras -- escritorio junto a la escalera & 1 PC & 4,51 \\
+7  & Dirección de Obras -- escritorio 1 & 1 PC & 9,66 \\
+8  & Dirección de Obras -- escritorio 2 & 1 PC & 10,87 \\
+9  & Dirección de Obras -- escritorio 3 & 1 PC & 12,09 \\
+10 & Dirección de Obras -- escritorio 4 & 1 PC & 13,31 \\
+11 & Dirección de Obras -- impresora/fotocopiadora & 1 & 8,41 \\
+12 & Ingeniero Jefe -- escritorio & 1 PC & 12,56 \\
+13 & Ingeniero Jefe -- impresora/fotocopiadora & 1 & 15,44 \\
+14 & Secretarios -- escritorio izq. & 1 PC & 19,39 \\
+15 & Secretarios -- escritorio der. & 1 PC & 18,17 \\ \midrule
+   & \textbf{Total 3.ª Planta (15 cables)} & & \textbf{196,99 m} \\
+\bottomrule
+\end{longtable}
+
+Recorrido dibujado: \textbf{69,78~m}. Al switch llegan 15 cables: 10 por la pared superior y 5 por la pared este
+de la escalera.
+
+\textbf{Observaciones.} El cable de la impresora de Secretaría de Presidencia primero se trazó por la pared inferior
+(19,92~m); lo cambiamos a una bajada desde la pared superior y quedó en 15,10~m (4,82~m menos). La pared superior
+pasa sobre los vacíos/patios junto a la escalera: el cable va por el muro exterior y hay que verificar en obra que
+ese muro permita el paso.
+
+\section{Resumen del edificio}\label{sec:cable-total}
+
+\begin{table}[H]
+\centering
+\caption{Resumen del cableado del edificio}\label{tab:cable-total}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+\textbf{Planta} & \textbf{Bocas (cables)} & \textbf{Metros de cable} & \textbf{Metros de canalización} \\ \midrule
+Planta Baja & 22 & 280,25 & 72,05 \\
+1.ª Planta  & 28 & 340,76 & 78,83 \\
+2.ª Planta  & 21 & 277,11 & 83,58 \\
+3.ª Planta  & 15 & 196,99 & 69,78 \\ \midrule
+\textbf{Total} & \textbf{86} & \textbf{1.095,11 m} & \textbf{304,24 m} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Metros de cable}: cuánto UTP hay que comprar en planta (cada equipo tiene su cable).
+  \item \textbf{Metros de canalización}: el largo del recorrido por donde pasa el mazo (el cable canal a instalar).
+  \item Todo el detalle, boca por boca, está en la planilla \archivo{cableado_red_edificio.xlsx}. En el Excel el
+        total da 1.095,13~m porque suma los metros por cable ya redondeados a 2 decimales.
+\end{itemize}
+
+\subsection{Del metraje en planta al metraje de compra}
+
+Las medidas del plano son \textbf{horizontales}. Para la compra se suma, por cada cable, la bajada por la pared
+hasta la boca y la subida hasta el switch, más una reserva en el rack y en la boca. Adoptamos \textbf{3~m por
+cable} (2,5~m de bajadas y 0,5~m de reserva):
+
+\[
+  1.095{,}11~\text{m} + 86 \times 3~\text{m} = 1.353{,}11~\text{m} \;\approx\; \mathbf{1.354~m~de~UTP~Cat6}
+\]
+
+La troncal entre switches de cada planta baja por la escalera hasta la sala de servidores de la 2.ª Planta.
+
+\section{Fase física y fase lógica}
+
+\begin{description}
+  \item[Canalizaciones y racks.] Cable canal en los 304~m de recorrido, un rack por planta junto a la escalera y
+        el rack principal en la sala de servidores, siguiendo la norma de cableado estructurado (TIA-568).
+  \item[Certificación.] Una vez instalado, cada enlace se certifica con un equipo tipo Fluke (mapa de cableado,
+        largo, atenuación y diafonía) y se etiqueta en la boca y en la patchera.
+  \item[VLAN por departamento.] Cada departamento tiene su VLAN (802.1Q); el diseño y la prueba en Packet Tracer
+        están en el \cref{cap:pt}.
+  \item[Políticas de compartición.] Los recursos compartidos (carpetas e impresoras) se publican por departamento:
+        cada VLAN usa las impresoras de su sector, y el intercambio de archivos entre sectores se hace a través del
+        servidor FTP (\cref{cap:srvftp}) con usuarios y carpetas propios, en lugar de compartir carpetas entre PCs.
+\end{description}

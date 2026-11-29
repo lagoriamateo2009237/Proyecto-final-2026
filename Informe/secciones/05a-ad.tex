@@ -1,0 +1,72 @@
+% ============================================================
+\chapter{Windows Server y Active Directory}\label{cap:ad}
+% Punto 8 de la consigna
+% ============================================================
+
+\section{Servidor y sistema operativo}
+
+El controlador de dominio es la VM \textbf{SRV-DC01}: Windows Server 2022 con un disco de 80 GB
+dividido en \textbf{dos particiones} (C: de 50 GB para el sistema y D: de 30 GB para los datos),
+como pide el enunciado. Tiene dos adaptadores de red: uno en la red interna del laboratorio
+(`firulais-lan`) con la IP \textbf{192.168.10.10/24}, y otro en NAT solo para actualizaciones.
+
+\section{Active Directory y DNS}
+
+Se instaló el rol \textbf{Active Directory Domain Services} y se promovió el bosque con el dominio
+\textbf{firulais.local}. Tras la promoción, el servidor apunta su DNS a sí mismo
+(\texttt{127.0.0.1}) y agrega un reenviador externo (\texttt{8.8.8.8}) para resolver internet.
+SRV-DC01 es además el servidor DNS y DHCP de la red.
+
+\section{OUs, grupos y usuarios}
+
+La estructura organizativa se creó con PowerShell sobre una OU raíz \texttt{FIRULAIS}, con sub-OUs
+por departamento (Gerencia, Ventas, Compras, Administración, Sistemas y RRHH), cada una con sus
+sub-OUs \emph{Usuarios} y \emph{Equipos}, y grupos de seguridad de lectura y escritura:
+
+\begin{lstlisting}[style=consola]
+$Raiz = "OU=FIRULAIS,DC=firulais,DC=local"
+New-ADOrganizationalUnit -Name "FIRULAIS" -Path $Dominio
+foreach ($d in $Deptos) {
+  New-ADOrganizationalUnit -Name $d -Path $Raiz
+  New-ADOrganizationalUnit -Name "Usuarios" -Path "OU=$d,$Raiz"
+  New-ADOrganizationalUnit -Name "Equipos"  -Path "OU=$d,$Raiz"
+  New-ADGroup -Name "GG_${d}_Lectura"  -GroupScope Global -GroupCategory Security -Path "OU=$d,$Raiz"
+  New-ADGroup -Name "GG_${d}_Escritura" -GroupScope Global -GroupCategory Security -Path "OU=$d,$Raiz"
+}
+\end{lstlisting}
+
+Se crearon 7 usuarios de ejemplo (uno o dos por departamento), entre ellos
+\texttt{jperez} (Ventas) y \texttt{mgomez} (Ventas), que se usan en las pruebas de todo el trabajo.
+
+\section{Carpetas compartidas y permisos}
+
+En D: se crearon las carpetas \textbf{\texttt{Públicos}} (una subcarpeta por departamento) y
+\textbf{\texttt{Privados}} (una por usuario). Se compartieron en red y los permisos NTFS se
+asignaron \textbf{por SID de grupo} (no por nombre): solo el grupo de escritura de cada
+departamento puede escribir en su carpeta pública y cada usuario solo accede a su carpeta privada.
+Las pruebas muestran acceso denegado para usuarios de otros departamentos
+(Anexo \ref{anx:planos}, capturas del punto 8).
+
+\section{Unidades de red automáticas (GPO + script)}
+
+La primera implementación usaba una GPO con clave \texttt{Run}: el valor se aplicaba, pero el
+comando corría antes de que la red estuviera lista y el script no era accesible. La solución
+adoptada fue un \textbf{script de inicio de sesión} (\archivo{map-drives.cmd}) asignado en el
+atributo \emph{scriptPath} de los usuarios, que Windows ejecuta cuando la red ya está disponible.
+Además se creó la GPO \textbf{«Unidades de red FIRULAIS»} vinculada a la OU raíz como evidencia de
+directiva:
+
+\begin{lstlisting}[style=consola]
+whoami /groups | findstr /i /c:"GG_Ventas_" >nul && net use P: \\SRV-DC01\Publicos\Ventas /persistent:no
+if not exist H:\ net use H: \\SRV-DC01\Privados\%USERNAME% /persistent:no
+\end{lstlisting}
+
+\section{Cliente y pruebas}
+
+El cliente \textbf{CLI-W10} (Windows 10, DNS 192.168.10.10) se unió al dominio y verifica el punto:
+inicio de sesión \texttt{FIRULAIS\textbackslash jperez}, unidades \textbf{H:} (privada) y
+\textbf{P:} (pública de Ventas) mapeadas automáticamente, escritura correcta en P:, acceso
+denegado a la carpeta privada de otro usuario y a la pública de Compras, y ping entre cliente y
+servidor.
+
+\figura[0.85]{ad-unidades}{Cliente del dominio: unidades H: y P: mapeadas automáticamente al iniciar sesión}

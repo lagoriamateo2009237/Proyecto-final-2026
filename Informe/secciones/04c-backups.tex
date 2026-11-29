@@ -1,0 +1,63 @@
+% ============================================================
+\chapter{Plan de copias de seguridad}\label{cap:backups}
+% Punto 5 de la consigna
+% ============================================================
+
+\section{Objetivo y metas}
+
+Establecer un plan de copias de seguridad que garantice la integridad, la disponibilidad y la
+recuperación de la información de los servidores y de las computadoras de cada operario de
+FIRULAIS SRL, minimizando la pérdida de datos y el tiempo de inactividad ante fallas, errores
+accidentales o incidentes.
+
+Las metas son: registrar en la planilla el tipo de copia asignado a cada equipo (con piso y
+oficina), ejecutar las copias de forma automática y periódica, lograr una tasa de éxito mínima del
+95 \% en las tareas programadas, verificar periódicamente que los respaldos sean restaurables
+mediante pruebas de recuperación, e instalar y documentar la herramienta de backup en clientes y
+servidores.
+
+\section{Política de copias y registro por equipo}
+
+La copia se asigna según la \textbf{criticidad} del equipo: completa semanal combinada con
+incrementales o diferenciales diarios. Las tareas corren automáticamente fuera del horario
+laboral (ventana diaria a las 20:00 y completa los viernes).
+
+\begin{table}[H]
+\centering
+\caption{Tipos de backup asignados}\label{tab:backup-tipos}
+\begin{tabular}{@{}L{7.2cm}L{7.2cm}@{}}
+\toprule
+\textbf{Tipo de equipo} & \textbf{Esquema de copia} \\ \midrule
+Equipos críticos y servidores & Completo semanal + incremental diario \\
+Resto de las computadoras & Completo semanal + diferencial diario \\
+Destino de los clientes & Carpeta compartida del servidor de archivos \\
+Destino de los servidores & Almacenamiento de respaldo dedicado \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada equipo figura en \archivo{Inventario\_Backups.xlsx} con su piso, departamento, oficina y el
+tipo de backup asignado.
+
+\section{Herramienta de backup en clientes}
+
+Se usa \textbf{Veeam Agent for Microsoft Windows} (versión gratuita), instalado en cada
+computadora con la configuración predeterminada. El trabajo de copia se define como
+\emph{Whole computer} (archivos, configuración y aplicaciones), con destino en la carpeta
+compartida \texttt{\textbackslash Servidor\textbackslash Backups\textbackslash
+Equipos\textbackslash{}<ID\_EQUIPO>} con credenciales del dominio. La programación es diaria a las
+20:00: completa los viernes e incremental de lunes a jueves, con retención de 14 días. Se ejecuta
+una copia de prueba, se verifica el registro de éxito y se restaura un archivo de prueba desde la
+copia generada.
+
+\section{Herramienta de backup de servidores}
+
+Para los nueve servidores se documenta \textbf{Veeam Backup \& Replication (Community Edition)}:
+la consola de gestión se instala en un servidor Windows Server y se agregan los nueve servidores
+al inventario. Se crea un trabajo de copia por servidor, con destino en el almacenamiento de
+respaldo dedicado, retención de 30 días, ejecución diaria fuera del horario hábil y notificaciones
+por correo electrónico ante fallas. La recuperabilidad se confirma con una prueba de restauración
+completa de un servidor.
+
+\nota{La planilla con el detalle por equipo se entrega como \archivo{Inventario\_Backups.xlsx} y el
+manual completo como \archivo{Manual\_Plan\_Backups\_CTM.pdf} (Anexo \ref{anx:manuales}).}

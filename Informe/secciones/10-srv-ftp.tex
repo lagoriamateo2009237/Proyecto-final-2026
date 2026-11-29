@@ -1,0 +1,335 @@
+% ============================================================
+\chapter{Servidor FTP: SRV-FTP}\label{cap:srvftp}
+% Punto 16 de la consigna
+% ============================================================
+
+\section{Objetivo}
+
+FIRULAIS necesita un lugar central para \textbf{intercambiar archivos} entre las oficinas: planillas,
+inventarios, instaladores y respaldos. Instalamos un servidor FTP sobre Ubuntu Server con \textbf{vsftpd}
+(\emph{Very Secure FTP Daemon}), el servidor FTP de los repositorios oficiales de Ubuntu \parencite{vsftpd}.
+
+El FTP clásico envía el usuario, la contraseña y los archivos \textbf{sin cifrar}: cualquiera en la red podría
+leerlos. Por eso lo configuramos como \textbf{FTPS}, el mismo FTP pero dentro de una conexión cifrada con
+\textbf{TLS}, como la de un sitio \texttt{https} \parencite{rfc4217}. Además:
+
+\begin{enumerate}
+  \item Creamos un usuario \textbf{solo para FTP}, que no puede abrir una consola en el servidor.
+  \item Lo \textbf{enjaulamos} (\emph{chroot}): solo ve su carpeta y no puede recorrer el resto del disco.
+  \item Prohibimos el acceso \textbf{anónimo} y el FTP \textbf{sin cifrar}.
+  \item Activamos el firewall \textbf{UFW} y \textbf{fail2ban}, que bloquea a quien prueba contraseñas.
+  \item Probamos subir y bajar archivos y verificamos que llegaran enteros.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[caja,fill=grisf,draw=gray,text width=2.6cm,minimum height=1.2cm] (c) {Cliente\\FileZilla / curl};
+  \node[caja,fill=grisf,draw=gray,text width=2.6cm,minimum height=1.2cm,below=1.5cm of c] (a) {Administrador\\PuTTY / ssh};
+  \node[caja,right=4.6cm of c,yshift=-1.35cm,text width=4.2cm,minimum height=3.6cm] (s) {};
+  \node[font=\small\bfseries,anchor=north] at (s.north) {SRV-FTP · 10.0.0.19};
+  \node[caja,fill=white,text width=3.6cm,anchor=north] (v) at ($(s.north)+(0,-0.55)$) {vsftpd\\jaula \texttt{/srv/ftp/ftpfirulais}};
+  \node[caja,fill=white,text width=3.6cm,below=0.25cm of v] (f) {UFW + fail2ban};
+  \draw[flecha] ($(c.east)+(0,0.25)$) -- node[above,font=\scriptsize]{21: control (TLS)} ($(s.west)+(0,1.6)$);
+  \draw[flecha] ($(c.east)+(0,-0.25)$) -- node[below,font=\scriptsize]{40000--40100: datos (TLS)} ($(s.west)+(0,1.1)$);
+  \draw[flecha] (a.east) -- node[above,font=\scriptsize]{22: SSH} ($(s.west)+(0,-1.3)$);
+\end{tikzpicture}
+\caption{Conexiones del servidor FTP}\label{fig:ftp-arq}
+\end{figure}
+
+\textbf{¿Por qué dos tipos de puertos?} FTP usa una conexión de \textbf{control} (puerto 21) para el usuario y los
+comandos, y abre \textbf{otra conexión} para cada archivo o listado. Usamos el \textbf{modo pasivo}: el servidor le
+indica al cliente a qué puerto conectarse, dentro de un rango fijo (40000--40100) que abrimos en el firewall.
+
+\section{Instalación del sistema operativo (punto 16.a)}
+
+\begin{table}[H]
+\centering
+\caption{Máquina virtual de SRV-FTP}\label{tab:vm-ftp}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM / del equipo & SRVFTP / \texttt{srv-ftp} \\
+Sistema operativo & Ubuntu Server 26.04.1 LTS (kernel 7.0) \\
+Memoria RAM / procesadores & 1 GB (2 GB solo durante la instalación) / 2 \\
+Disco & 25 GB (VDI dinámico) \\
+Red & Adaptador 1 en modo puente (\texttt{wlan0}) \\
+Usuario administrador & \texttt{firulais} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el instalador elegimos idioma español, nombre de equipo \texttt{srv-ftp}, usuario \texttt{firulais} y marcamos
+\emph{Install OpenSSH server}.
+
+\section{Configuración de red (punto 16.b)}
+
+\begin{lstlisting}[style=conf]
+# /etc/netplan/60-firulais.yaml
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: false
+      dhcp6: false
+      addresses: [10.0.0.19/24]
+      routes:
+        - to: default
+          via: 10.0.0.1
+      nameservers:
+        addresses: [10.0.0.1, 8.8.8.8]
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+sudo chmod 600 /etc/netplan/60-firulais.yaml
+sudo netplan apply
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Datos de red de SRV-FTP}\label{tab:red-ftp}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Dirección IP & 10.0.0.19/24 (máscara 255.255.255.0) \\
+Puerta de enlace & 10.0.0.1 \\
+DNS & 10.0.0.1 y 8.8.8.8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pruebas de conectividad y trazado de IP (punto 16.c)}
+
+\figura[0.85]{ftp-01-red-y-ping}{SRV-FTP: nombre del equipo, IP fija, ruta por defecto y \texttt{ping} exitoso a la
+PC de administración (10.0.0.79)}
+
+\figura[0.85]{ftp-06-traza}{Trazado de IP desde SRV-FTP hacia 8.8.8.8: el primer salto es la puerta de enlace
+10.0.0.1 y el segundo, el módem del proveedor}
+
+Desde la PC de administración hacia el servidor:
+
+\begin{lstlisting}[style=salida]
+$ ping -c4 10.0.0.19
+4 paquetes transmitidos, 4 recibidos, 0% packet loss
+rtt min/avg/max/mdev = 0.400/0.458/0.494/0.037 ms
+\end{lstlisting}
+
+Los dos equipos están en la misma red (un solo salto, TTL 64), por eso la respuesta tarda menos de 1~ms.
+
+\section{Usuario root (punto 16.d) y SSH (puntos 16.e y 16.f)}
+
+La habilitación de root se hace con el procedimiento de la \cref{sec:root}. Root solo entra por la consola: por SSH
+está prohibido. El acceso por SSH quedó reforzado con \archivo{/etc/ssh/sshd_config.d/10-firulais.conf}:
+
+\begin{lstlisting}[style=conf]
+PermitRootLogin no      # root no entra por SSH (solo por consola)
+MaxAuthTries 3          # 3 intentos de contraseña por conexión
+LoginGraceTime 30       # 30 s para iniciar sesión
+AllowUsers firulais     # solo el usuario administrador entra por SSH
+X11Forwarding no
+\end{lstlisting}
+
+\begin{lstlisting}[style=consola]
+sudo sshd -t                 # verifica que la configuración no tenga errores
+sudo systemctl restart ssh
+\end{lstlisting}
+
+La conexión desde Windows con PuTTY (16.f) se describe en la \cref{sec:putty}.
+
+\figura[0.8]{ftp-07-root-consola}{Contraseña nueva de root desde la consola de SRV-FTP y prueba con \cmd{su -}}
+
+\pendiente{sesión de PuTTY en SRV-FTP desde Windows.}
+
+\section{Instalación y configuración del servidor FTP (punto 16.g)}
+
+Todo se hizo con un script (\archivo{setup-ftp.sh}) para poder repetirlo igual en otro servidor. Sus pasos son:
+
+\subsection{Paquetes}
+\begin{lstlisting}[style=consola]
+sudo apt update
+sudo apt install vsftpd fail2ban openssl ufw
+\end{lstlisting}
+
+\subsection{Usuario solo para FTP}
+\begin{lstlisting}[style=consola]
+# /usr/sbin/nologin: puede usar FTP pero NO abrir una consola
+echo /usr/sbin/nologin | sudo tee -a /etc/shells     # vsftpd solo acepta shells de esta lista
+sudo useradd --create-home --home-dir /srv/ftp/ftpfirulais --shell /usr/sbin/nologin ftpfirulais
+sudo passwd ftpfirulais
+\end{lstlisting}
+
+\subsection{Jaula (chroot)}
+
+vsftpd exige que la raíz de la jaula \textbf{no se pueda modificar} (si el usuario pudiera escribir ahí, podría
+escaparse). Por eso la raíz pertenece a root y el usuario trabaja en la subcarpeta \texttt{archivos}:
+
+\begin{lstlisting}[style=consola]
+sudo chown root:root /srv/ftp/ftpfirulais
+sudo chmod 755 /srv/ftp/ftpfirulais
+sudo install -d -m 755 -o ftpfirulais -g ftpfirulais /srv/ftp/ftpfirulais/archivos
+echo ftpfirulais | sudo tee /etc/vsftpd.userlist     # lista blanca: solo este usuario entra
+\end{lstlisting}
+
+\subsection{Certificado TLS}
+
+Generamos un certificado \textbf{autofirmado} (RSA de 4096 bits, válido 10 años). En una empresa con dominio propio
+se reemplaza por uno emitido por una autoridad certificante.
+
+\begin{lstlisting}[style=consola]
+sudo openssl req -x509 -nodes -newkey rsa:4096 -days 3650 \
+  -subj "/C=AR/ST=Buenos Aires/O=FIRULAIS SRL/CN=srv-ftp" \
+  -addext "subjectAltName=IP:10.0.0.19,DNS:srv-ftp" \
+  -keyout /etc/ssl/private/vsftpd.key -out /etc/ssl/certs/vsftpd.crt
+sudo chmod 600 /etc/ssl/private/vsftpd.key
+\end{lstlisting}
+
+\subsection{Archivo de configuración de vsftpd}
+
+Guardamos el original como \archivo{/etc/vsftpd.conf.orig} y escribimos uno nuevo:
+
+\begin{longtable}{@{}L{5.2cm}L{3cm}L{6.2cm}@{}}
+\caption{Opciones principales de \texttt{/etc/vsftpd.conf}}\label{tab:vsftpd-conf}\\
+\toprule
+\textbf{Opción} & \textbf{Valor} & \textbf{Para qué sirve} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Opción} & \textbf{Valor} & \textbf{Para qué sirve} \\ \midrule
+\endhead
+\texttt{anonymous\_enable} & NO & Nadie entra sin usuario y contraseña \\
+\texttt{local\_enable}, \texttt{write\_enable} & YES & Los usuarios pueden entrar y subir archivos \\
+\texttt{userlist\_enable}, \texttt{userlist\_deny} & YES, NO & Lista blanca: solo entran los de \texttt{/etc/vsftpd.userlist} \\
+\texttt{chroot\_local\_user} & YES & Cada usuario queda encerrado en su carpeta \\
+\texttt{local\_root} & \texttt{/srv/ftp/\$USER} & Carpeta de cada usuario \\
+\texttt{hide\_ids} & YES & Los listados no muestran los dueños reales \\
+\texttt{ssl\_enable} & YES & Activa TLS \\
+\texttt{force\_local\_logins\_ssl}, \texttt{force\_local\_data\_ssl} & YES & Obliga a cifrar la contraseña y los archivos \\
+\texttt{ssl\_tlsv1\_2}, \texttt{ssl\_tlsv1\_3} & YES & Solo TLS moderno (SSLv2, SSLv3 y TLS 1.0 apagados) \\
+\texttt{ssl\_ciphers} & HIGH & Solo cifrados fuertes \\
+\texttt{pasv\_min\_port}, \texttt{pasv\_max\_port} & 40000, 40100 & Rango del modo pasivo \\
+\texttt{max\_clients}, \texttt{max\_per\_ip} & 20, 5 & Límite de conexiones \\
+\texttt{max\_login\_fails}, \texttt{delay\_failed\_login} & 3, 3 s & Frena a quien prueba contraseñas \\
+\texttt{idle\_session\_timeout} & 300 & Corta sesiones inactivas a los 5 minutos \\
+\texttt{xferlog\_enable}, \texttt{vsftpd\_log\_file} & YES, \texttt{/var/log/vsftpd.log} & Registro de accesos y transferencias \\
+\texttt{ftpd\_banner} & FIRULAIS SRL\ldots & Mensaje de bienvenida \\
+\bottomrule
+\end{longtable}
+
+\begin{lstlisting}[style=consola]
+sudo systemctl enable vsftpd
+sudo systemctl restart vsftpd
+\end{lstlisting}
+
+\figura[0.75]{ftp-03-vsftpd-conf}{Configuración activa de vsftpd (sin comentarios)}
+
+\subsection{Firewall UFW}
+\begin{lstlisting}[style=consola]
+sudo ufw allow OpenSSH
+sudo ufw allow 21/tcp comment 'FTP control (FTPS explicito)'
+sudo ufw allow 40000:40100/tcp comment 'FTP pasivo'
+sudo ufw --force enable
+\end{lstlisting}
+
+\subsection{fail2ban}
+
+fail2ban lee los registros y, si una IP falla \textbf{5 veces en 10 minutos}, la bloquea \textbf{30 minutos}
+\parencite{fail2ban}. Archivo \archivo{/etc/fail2ban/jail.d/firulais.local}:
+
+\begin{lstlisting}[style=conf]
+[DEFAULT]
+bantime  = 30m
+findtime = 10m
+maxretry = 5
+
+[sshd]
+enabled = true
+backend = systemd
+
+[vsftpd]
+enabled = true
+port    = ftp,ftp-data,ftps,ftps-data,40000:40100
+logpath = /var/log/vsftpd.log
+\end{lstlisting}
+
+\figura[0.95]{ftp-02-servicios}{Servicios activos (vsftpd, ssh, fail2ban, ufw) y puertos 21 y 22 en escucha}
+\figura[0.95]{ftp-04-ufw-fail2ban}{Reglas del firewall UFW y estado de la cárcel \texttt{vsftpd} de fail2ban}
+
+\section{Pruebas de intercambio de archivos (punto 16.i)}
+
+Las pruebas se hicieron desde la PC de administración con \textbf{curl}, que soporta FTPS. La opción
+\texttt{-{}-ssl-reqd} exige TLS y \texttt{-k} acepta el certificado autofirmado.
+
+\begin{longtable}{@{}C{0.6cm}L{3.7cm}L{5.4cm}L{4.6cm}@{}}
+\caption{Pruebas del servidor FTP}\label{tab:ftp-pruebas}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Comando (resumido)} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Comando (resumido)} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & Listar la carpeta & \texttt{curl -{}-ssl-reqd -k ftp://10.0.0.19/archivos/} & \ok{} Muestra \texttt{bienvenida.txt} \\
+2 & Subir un archivo de 2~MB y un \texttt{.txt} & \texttt{curl \ldots{} -T prueba-subida.bin \ldots} & \ok{} Aparecen en el listado \\
+3 & Bajar el archivo & \texttt{curl \ldots{} -o bajada.bin \ldots} & \ok{} Descargado \\
+4 & ¿Llegó entero? & \texttt{sha256sum} de los dos archivos & \ok{} Huellas iguales (\texttt{6e2e0e1f\ldots}) \\
+5 & FTP sin cifrar & \texttt{curl ftp://10.0.0.19/} & \ok{} Rechazado: \texttt{530} \\
+6 & Usuario anónimo & \texttt{curl -{}-ssl-reqd -k ftp://10.0.0.19/} & \ok{} Rechazado: \texttt{530} \\
+7 & Usuario del sistema por FTP & \texttt{-{}-user firulais} & \ok{} Rechazado: \texttt{530} (fuera de la lista blanca) \\
+8 & Salir de la jaula & \texttt{ftp://10.0.0.19/\%2Fetc/} & \ok{} \emph{Server denied you to change to the given directory} \\
+9 & Cifrado & \texttt{openssl s\_client -starttls ftp} & \ok{} TLSv1.3, \texttt{TLS\_AES\_256\_GCM\_SHA384} \\
+10 & fail2ban & 6 inicios de sesión con contraseña incorrecta & \ok{} La IP 10.0.0.79 quedó bloqueada \\
+\bottomrule
+\end{longtable}
+
+Resultado de la prueba 10 (después desbloqueamos la IP con
+\cmd{sudo fail2ban-client set vsftpd unbanip 10.0.0.79}):
+
+\begin{lstlisting}[style=salida]
+Status for the jail: vsftpd
+|- Filter
+|  |- Total failed:     6
+`- Actions
+   |- Currently banned: 1
+   |- Total banned:     1
+   `- Banned IP list:   10.0.0.79
+\end{lstlisting}
+
+\figura[0.95]{ftp-05-jaula-y-log}{Jaula del usuario con los archivos subidos y registro de vsftpd
+(\texttt{OK LOGIN} y \texttt{FAIL LOGIN})}
+
+\section{Cliente FTP en Windows: FileZilla (puntos 16.h y 16.i)}
+
+\begin{enumerate}
+  \item Descargar \textbf{FileZilla Client} desde \url{https://filezilla-project.org} (el \emph{Client}, no el
+        \emph{Server}) e instalarlo \parencite{filezilla}.
+  \item \textbf{Archivo $\rightarrow$ Gestor de sitios $\rightarrow$ Nuevo sitio}, nombre \texttt{SRV-FTP FIRULAIS}:
+        \begin{itemize}
+          \item Protocolo: \textbf{FTP -- Protocolo de transferencia de archivos}.
+          \item Servidor: \texttt{10.0.0.19} · Puerto: \texttt{21}.
+          \item Cifrado: \textbf{Requiere FTP explícito sobre TLS}.
+          \item Modo de acceso: \textbf{Normal} · Usuario: \texttt{ftpfirulais} · Contraseña: la del usuario FTP.
+          \item Opciones de transferencia: modo \textbf{Pasivo}.
+        \end{itemize}
+  \item \textbf{Conectar}. Aparece el certificado del servidor (\emph{FIRULAIS SRL, srv-ftp}): tildar
+        \emph{Confiar siempre en este certificado} y aceptar. Es el aviso normal de un certificado autofirmado.
+  \item A la derecha se ve la carpeta \texttt{archivos}. \textbf{Subir}: arrastrar un archivo desde la PC
+        (izquierda) a \texttt{archivos}. \textbf{Bajar}: arrastrar un archivo del servidor a una carpeta de la PC.
+  \item En el registro de mensajes aparece \emph{Conexión TLS establecida} y \emph{Transferencia de archivos
+        exitosa}.
+\end{enumerate}
+
+\pendiente{desde la PC con Windows: gestor de sitios de FileZilla, aviso del certificado, conexión con
+\emph{Conexión TLS establecida}, y subida y bajada exitosas.}
+
+\section{Comandos útiles}
+
+\begin{lstlisting}[style=consola]
+systemctl status vsftpd                      # estado del servicio
+sudo tail -f /var/log/vsftpd.log             # accesos en vivo
+sudo fail2ban-client status vsftpd           # IPs bloqueadas
+sudo fail2ban-client set vsftpd unbanip IP   # desbloquear una IP
+# Agregar otro usuario FTP:
+sudo useradd -d /srv/ftp/NOMBRE -s /usr/sbin/nologin NOMBRE && sudo passwd NOMBRE
+sudo install -d -o root -g root -m 755 /srv/ftp/NOMBRE
+sudo install -d -o NOMBRE -g NOMBRE -m 755 /srv/ftp/NOMBRE/archivos
+echo NOMBRE | sudo tee -a /etc/vsftpd.userlist
+\end{lstlisting}

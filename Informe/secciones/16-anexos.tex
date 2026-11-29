@@ -1,0 +1,98 @@
+% ============================================================
+%  ANEXOS
+% ============================================================
+
+\chapter{Planos del edificio con el cableado}\label{anx:planos}
+
+Las figuras siguientes muestran cada planta del plano de trabajo (\archivo{plano de redes - trabajo.dwg}) con el
+switch de la escalera, los recorridos de los cables (en azul) y las cotas de cada tramo (en verde).
+
+\figura[0.92]{plano-pb}{Planta baja: recorridos de cable (azul) y cotas (verde)}
+\figura[0.92]{plano-1ra}{1.ª planta: recorridos de cable y cotas}
+\figura[0.92]{plano-2da}{2.ª planta: recorridos de cable y cotas}
+\figura[0.92]{plano-3ra}{3.ª planta: recorridos de cable y cotas}.}
+
+\chapter{Scripts de instalación de los servidores}\label{anx:scripts}
+
+Los servidores se configuraron con scripts para que la instalación se pueda repetir de forma idéntica. Las
+contraseñas no forman parte de los scripts: se cargan aparte y se borran al terminar.
+
+\section{SRV-FTP: \texttt{setup-ftp.sh}}
+\lstinputlisting[style=consola]{scripts/setup-ftp.sh}
+
+\section{SRV-VOIP: \texttt{setup-voip.sh}}
+\lstinputlisting[style=consola]{scripts/setup-voip.sh}
+
+\section{SRV-MAIL: \texttt{setup-mail.sh}}
+\lstinputlisting[style=consola]{scripts/setup-mail.sh}
+
+\section{SRV-MAIL: \texttt{setup-hermes.sh}}
+\lstinputlisting[style=consola]{scripts/setup-hermes.sh}
+
+\section{Agente de IA: \texttt{hermes\_mail.py}}
+\lstinputlisting[language=Python]{scripts/hermes_mail.py}
+
+\section{SRV-FW: \texttt{firulais-fw.php}}
+\lstinputlisting[language=PHP]{scripts/firulais-fw.php}
+
+\section{Prueba automática de la central: \texttt{prueba\_sip.py}}
+\lstinputlisting[language=Python]{scripts/prueba_sip.py}
+
+\chapter{Archivos entregados}\label{anx:archivos}
+
+\begin{longtable}{@{}L{6.4cm}L{8cm}@{}}
+\caption{Archivos que acompañan este informe}\label{tab:archivos}\\
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Archivo} & \textbf{Contenido} \\ \midrule
+\endhead
+\archivo{plano de redes - trabajo.dwg} & Plano del edificio con el cableado de las 4 plantas \\
+\archivo{cableado_red_edificio.xlsx} & Detalle boca por boca del cableado (86 bocas) \\
+\archivo{presupuesto_firulais.xlsx} & Presupuesto general (PCs, servidores, red, otros costos y cotizaciones de 3 proveedores) \\
+\archivo{presupuesto_firulais.pdf} & Presupuesto en PDF, con el espacio para la firma \\
+\archivo{presupuesto_pcs_firulais.xlsx} & Detalle del presupuesto de computadoras \\
+\archivo{Planta baja conexiones .pkt} & Simulación de la Planta Baja en Cisco Packet Tracer \\
+\archivo{planta_baja.js} & Script que arma la simulación en Packet Tracer \\
+\archivo{agregar_ap.js} & Script que agrega el punto de acceso Wi-Fi a la simulación \\
+\archivo{ks-srv-mail.cfg} & Kickstart de la instalación desatendida de SRV-MAIL \\
+Repositorio \archivo{firulais-gestion-it} & Código fuente del sistema web, guía de instalación y pruebas \\
+\bottomrule
+\end{longtable}
+
+\chapter{Planificación del proyecto en OpenProject}\label{anx:planificacion}
+
+La planificación completa (WBS de 46 actividades más el hito de entrega, mejor y peor caso,
+precedencias, responsables, horas y costos) se armó en OpenProject y se acompaña como Anexo A en
+formato \textbf{PDF/A} con metadatos de autor, fecha y versión:
+
+\begin{itemize}
+  \item \archivo{Planificacion/Plan Actividades FIRULAIS.xlsx} --- planilla editable del plan.
+  \item \archivo{Planificacion/Anexo A - Planificacion OpenProject FIRULAIS (PDF-A).pdf} --- documento exportado (Gantt, ruta crítica, recursos y costos).
+  \item \archivo{Planificacion/OpenProject import actividades.csv} --- importación de los paquetes de trabajo.
+  \item \archivo{Planificacion/gantt\_openproject\_firulais.png} --- diagrama de Gantt a 300 ppp.
+\end{itemize}
+
+\figura[0.72]{gantt-openproject}{Gantt del proyecto (peor caso con ruta crítica en rojo)}
+
+El mejor caso termina el 11/11/2026 y el peor caso (línea base) el 15/12/2026, dentro de la
+ventana de entrega exigida (13/12--20/12/2026). La ruta crítica tiene 19 actividades y el costo de
+mano de obra estimado es de \$ 11.370.000 (tarifa de referencia de \$ 15.000/h).
+
+\chapter{Manuales e inventarios de mantenimiento}\label{anx:manuales}
+
+Los manuales completos elaborados por el equipo se entregan en formato PDF con la identidad de
+CTM IT Service, junto con las planillas de registro:
+
+\begin{itemize}
+  \item \archivo{Manuales/Manual\_Aplicaciones\_CTM.pdf} --- instalación y uso de las aplicaciones (punto 7).
+  \item \archivo{Manuales/Manual\_Mantenimiento\_Preventivo\_CTM.pdf} --- plan preventivo (punto 4).
+  \item \archivo{Manuales/Manual\_Plan\_Backups\_CTM.pdf} --- plan de copias de seguridad (punto 5).
+  \item \archivo{Manuales/Manual\_Mantenimiento\_Correctivo\_CTM.pdf} --- reparación y diagnóstico (punto 6).
+  \item \archivo{manuales-20261129T170039Z-1-001/} --- planillas \archivo{Inventario\_Mantenimiento\_Preventivo.xlsx}, \archivo{Inventario\_Backups.xlsx} e \archivo{Inventario\_Repuestos.xlsx}.
+\end{itemize}
+
+\chapter{Script de instalación del servidor de archivos Samba}\label{anx:samba-script}
+
+\lstinputlisting[style=consola]{scripts/srv-smb-setup.sh}

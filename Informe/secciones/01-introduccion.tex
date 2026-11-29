@@ -1,0 +1,156 @@
+% ============================================================
+\chapter{Introducción técnica}\label{cap:intro}
+% ============================================================
+
+\section{El encargo}
+
+FIRULAIS SRL se traslada a un \textbf{edificio nuevo de cuatro plantas} (Planta Baja, 1.ª, 2.ª y 3.ª Planta) y,
+como parte de la mudanza, planea adquirir \textbf{9 servidores} y nuevos equipos informáticos. Para eso contrató a
+nuestra empresa de servicios informáticos, \empresaServicios, con el pedido de planificar, presupuestar e implementar
+la infraestructura informática del edificio: la red de datos, los servidores y un sistema informático web propio.
+
+Todo el trabajo parte de un mismo dato de entrada: el \textbf{plano en AutoCAD} de las nuevas instalaciones. Cada
+etapa usa los resultados de la anterior (\cref{fig:flujo-proyecto}): del plano salen las bocas de red y los metros de
+cable; de ahí, el presupuesto, la simulación de la red y los datos con los que trabaja el sistema web, que a su vez
+se publica en los servidores que instalamos.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.1cm,text width=2.9cm},
+  srv/.style={caja,fill=white},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azulf}]
+  \node[caja] (plano) {Plano AutoCAD\\4 plantas};
+  \node[caja,right=0.7cm of plano] (cable) {Cableado\\86 bocas · 1.095 m};
+  \node[caja,above right=0.2cm and 0.7cm of cable] (pres) {Presupuesto\\\$254.731.002};
+  \node[caja,right=0.7cm of cable] (pt) {Packet Tracer\\PB con VLANs};
+  \node[caja,below right=0.2cm and 0.7cm of cable] (datos) {Datos del sistema\\73 PC + 13 impresoras};
+  \node[srv,below=1.3cm of plano] (db) {SRV-DB\\MariaDB};
+  \node[srv,right=0.7cm of db] (web) {SRV-WEB\\NGINX + PHP};
+  \node[srv,below=0.35cm of db] (ftp) {SRV-FTP\\vsftpd (FTPS)};
+  \node[srv,right=0.7cm of ftp] (voip) {SRV-VOIP\\Asterisk};
+  \node[srv,right=0.7cm of voip] (fw) {SRV-FW\\pfSense};
+  \node[srv,right=0.7cm of web] (ia) {Agente IA\\Hermes};
+  \draw[flecha] (plano) -- (cable);
+  \draw[flecha] (cable) -- (pres);
+  \draw[flecha] (cable) -- (pt);
+  \draw[flecha] (cable) -- (datos);
+  \draw[flecha,<->] (db) -- (web);
+  \draw[flecha] (datos.south) |- (web.east);
+\end{tikzpicture}
+\caption{Cómo se relacionan las partes del proyecto}\label{fig:flujo-proyecto}
+\end{figure}
+
+\section{Alcance de este documento}
+
+Este informe documenta, con el detalle de cada paso, las partes del Trabajo Final que realizamos y pusimos en
+funcionamiento. Se organiza siguiendo la numeración de la consigna:
+
+\begin{longtable}{@{}C{1.6cm}L{4.6cm}L{8cm}@{}}
+\caption{Puntos de la consigna desarrollados en este informe}\label{tab:alcance}\\
+\toprule
+\textbf{Punto} & \textbf{Tema} & \textbf{Qué se hizo} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Punto} & \textbf{Tema} & \textbf{Qué se hizo} \\ \midrule
+\endhead
+1   & Red corporativa (física y lógica) & Cableado de las 4 plantas sobre el plano, medición cable por cable, planilla de cableado, VLAN por departamento (\cref{cap:cableado}) \\
+1.b & Presupuesto & Presupuesto de infraestructura, computadoras por nivel de uso y servidores (\cref{cap:presupuesto}) \\
+3   & Simulación & Planta Baja en Cisco Packet Tracer con router, switch, VLANs, DHCP y DNS (\cref{cap:pt}) \\
+10  & Servidor de base de datos & SRV-DB: Ubuntu Server + MariaDB, acceso restringido al servidor web (\cref{cap:srvdb}) \\
+11  & VoIP & SRV-VOIP: Asterisk con internos, buzón de voz y pruebas con softphones (\cref{cap:voip}) \\
+12  & Firewall & SRV-FW: pfSense con WAN/LAN, NAT, reglas y pruebas (\cref{cap:firewall}) \\
+15  & Servidor web & SRV-WEB: Ubuntu Server + NGINX + PHP-FPM con nuestro sistema publicado (\cref{cap:srvweb}) \\
+16  & Servidor FTP & SRV-FTP: vsftpd con FTPS obligatorio, usuario enjaulado, UFW y fail2ban (\cref{cap:srvftp}) \\
+17  & Sistema informático web & FIRULAIS · Gestión IT: PHP con MVC + React + MariaDB (\cref{cap:sistema}) \\
+18  & Agente de IA & Flujo correo $\rightarrow$ resumen con IA $\rightarrow$ mensajería con Hermes (\cref{cap:hermes}) \\
+19 y 20 & Glosario y bibliografía & \Cref{cap:glosario} y bibliografía en formato APA 7.ª edición \\
+\bottomrule
+\end{longtable}
+
+\section{Criterios técnicos de nuestra empresa}
+
+Como empresa de servicios informáticos, definimos al comienzo los criterios técnicos que aplicamos en todo el
+proyecto. Cada decisión que se describe en los capítulos siguientes responde a alguno de ellos.
+
+\subsection{Red física}
+\begin{itemize}
+  \item \textbf{Cableado estructurado UTP categoría 6} según la familia de normas ANSI/TIA-568, en
+        \textbf{topología estrella}: cada equipo tiene su propio cable hasta el switch de su planta, sin
+        encadenar equipos \parencite{tia568}.
+  \item \textbf{Un switch por planta, siempre en la misma posición} (junto a la escalera), para que la
+        troncal entre plantas baje en línea recta.
+  \item \textbf{Recorridos ortogonales por las paredes}, agrupando los cables en mazos y midiendo el recorrido
+        real de cada cable sobre el plano a escala, en lugar de usar solo una fórmula de estimación.
+  \item \textbf{Identificación} de bocas, tramos y equipos con nombres sistemáticos (planta, sector, número),
+        siguiendo la idea de la norma ANSI/TIA-606 de administración de la infraestructura \parencite{tia606}.
+\end{itemize}
+
+\subsection{Red lógica}
+\begin{itemize}
+  \item \textbf{Una VLAN por departamento} (IEEE 802.1Q) para separar el tráfico y aplicar reglas por sector
+        \parencite{ieee8021q}.
+  \item \textbf{Direccionamiento privado} (RFC 1918) con un plan de direcciones documentado: IP fija para
+        servidores, impresoras y equipos de red; DHCP para los puestos de trabajo \parencite{rfc1918}.
+  \item \textbf{Ruteo entre VLANs centralizado} en el router de núcleo (\emph{router-on-a-stick}).
+\end{itemize}
+
+\subsection{Servidores}
+\begin{itemize}
+  \item \textbf{Un servicio por servidor}: si uno falla o se compromete, no arrastra a los demás.
+  \item \textbf{Sistemas operativos con soporte de largo plazo}: Ubuntu Server 26.04 LTS para los servidores
+        Linux \parencite{ubuntu-server-docs}.
+  \item \textbf{Virtualización} con VirtualBox: permite armar y probar todos los servidores en una sola PC y
+        representa el \emph{servidor de virtualización} incluido en el presupuesto \parencite{virtualbox-manual}.
+  \item \textbf{Administración remota cifrada} por SSH, como pide la consigna, con PuTTY desde Windows.
+\end{itemize}
+
+\subsection{Seguridad}
+\begin{itemize}
+  \item \textbf{Mínimo privilegio}: cada usuario y cada servicio tiene solo los permisos que necesita (por
+        ejemplo, la base de datos acepta conexiones únicamente del servidor web).
+  \item \textbf{Firewall con política «todo cerrado salvo lo necesario»} en cada servidor (UFW) y un firewall
+        perimetral (pfSense).
+  \item \textbf{Protocolos cifrados}: SSH para administrar y TLS para transferir archivos.
+  \item \textbf{Protección contra ataques de contraseña} con fail2ban en los servidores expuestos.
+  \item \textbf{Las claves nunca se escriben en el código ni en los documentos}: se guardan aparte.
+\end{itemize}
+
+\subsection{Desarrollo de software}
+\begin{itemize}
+  \item Patrón \textbf{MVC} con PHP y base de datos MariaDB, respetando la estructura del CRUD de la cátedra.
+  \item \textbf{Pruebas automáticas} (API, navegador y accesibilidad) antes de publicar cada versión.
+  \item Código en un \textbf{repositorio Git} público como repositorio centralizado del proyecto.
+\end{itemize}
+
+\subsection{Documentación}
+\begin{itemize}
+  \item Cada instalación se documenta con los comandos exactos, la configuración aplicada, las pruebas y su
+        resultado, y los problemas encontrados con su solución, para que otra persona pueda repetirla.
+  \item Las capturas de pantalla se incluyen junto a cada paso y en los anexos.
+\end{itemize}
+
+\section{Herramientas utilizadas}
+
+\begin{longtable}{@{}L{4.2cm}L{10.2cm}@{}}
+\caption{Herramientas de software usadas en el proyecto}\label{tab:herramientas}\\
+\toprule
+\textbf{Herramienta} & \textbf{Uso en el proyecto} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Herramienta} & \textbf{Uso en el proyecto} \\ \midrule
+\endhead
+AutoCAD / OpenCADStudio & Plano del edificio, dibujo y medición del cableado \\
+LibreOffice Calc / Excel & Planillas de cableado y presupuesto (\archivo{.xlsx}) \\
+Cisco Packet Tracer & Simulación de la red de la Planta Baja \\
+Oracle VirtualBox 7.2 & Máquinas virtuales de los servidores \\
+Ubuntu Server 26.04.1 LTS & Sistema operativo de SRV-DB, SRV-WEB, SRV-FTP y SRV-VOIP \\
+pfSense CE & Sistema operativo del firewall \\
+MariaDB, NGINX, PHP-FPM & Base de datos y servidor web \\
+vsftpd, Asterisk & Servidor FTP y central telefónica IP \\
+PuTTY, FileZilla, Linphone & Clientes SSH, FTP y softphone para las pruebas \\
+Visual Studio Code, Node.js, Vite, React & Desarrollo del sistema web \\
+Git y GitHub & Control de versiones y repositorio centralizado \\
+Hermes, Make.com, ngrok, Discord & Agente de IA y su integración con correo y mensajería \\
+\bottomrule
+\end{longtable}

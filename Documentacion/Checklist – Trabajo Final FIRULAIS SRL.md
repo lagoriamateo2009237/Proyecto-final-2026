@@ -18,12 +18,12 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - [ ] Si es grupal: repartir roles según habilidades (matriz de habilidades) y elegir un **Director de Proyecto**
 - [ ] Si es grupal: redactar el **contrato entre integrantes** (qué pasa con la documentación y las VMs si alguien se retira)
 - [ ] Crear el **repositorio centralizado** (GitHub o Google Drive) con permisos de edición grupal → por ahora solo está el repo de la app (`nievesthiago24108/firulais-gestion-it`)
-- [ ] Configurar un **gestor de contraseñas compartido** (Bitwarden o LastPass)
+- [x] Configurar un **gestor de contraseñas compartido** → KeePassXC (gratis y libre) con base cifrada `Credenciales/firulais-credenciales.kdbx` (21 entradas: VMs, servicios y herramientas); se comparte por el Drive con clave maestra del grupo (29/11)
 - [ ] Acordar que la documentación se actualiza **todos los días**
 - [ ] Definir reuniones semanales y llevar **actas** (objetivos cumplidos, tareas pendientes, decisiones clave)
 - [ ] Definir los objetivos con método **SMART**
-- [ ] Elegir el **nombre del proyecto** y de tu "empresa de servicios informáticos" → en `preambulo.tex` sigue `[Nombre de nuestra empresa de servicios]`
-- [ ] Tener preparadas las herramientas: VirtualBox o VMware, Packet Tracer o GNS3, Draw.io o Visio, Microsoft Project u OpenProject, PuTTY, Excel o LibreOffice → listos VirtualBox, Packet Tracer 9.0.1 y LibreOffice; faltan OpenProject y Draw.io, y PuTTY en Windows
+- [x] Elegir el **nombre del proyecto** y de tu "empresa de servicios informáticos" → **CTM IT Service** (decidido 29/11, logo oficial en `img/`); falta reemplazar `[Nombre de nuestra empresa de servicios]` en `preambulo.tex`
+- [ ] Tener preparadas las herramientas: VirtualBox o VMware, Packet Tracer o GNS3, Draw.io o Visio, Microsoft Project u OpenProject, PuTTY, Excel o LibreOffice → listos VirtualBox, Packet Tracer 9.0.1, LibreOffice y PuTTY en CLI-W10 (27/11); faltan OpenProject (se muestra con el Anexo A/CSV) y Draw.io
 
 ## Fase 1: Planificación del proyecto (punto 2 y metodología)
 
@@ -73,7 +73,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
   - [x] Plotters en red → 2 u
 - [x] Agregar mano de obra, licencias de software y costos logísticos — MO en el presupuesto de cableado; licencias en `Presupuestos/Licencias Software FIRULAIS.pdf` ($41.130.000 el primer año); logística en `Presupuestos/Complementos Presupuesto FIRULAIS.xlsx`
 - [x] Cotizar con **3 proveedores** — `Cotizaciones/Cotizaciones FIRULAIS.pdf` (comparativo con firmas; ganador Sistemas del Litoral $119.277.000) + hoja «Cotizaciones 3 prov»
-- [ ] Entregar el presupuesto en **Excel editable y PDF firmado** (los 4 PDF —cableado, PCs, cotizaciones y licencias— y los Excel ya están; falta imprimir, firmar, escanear y reemplazar los archivos)
+- [x] Entregar el presupuesto en **Excel editable y PDF firmado** → firmados digitalmente los 3 presupuestos (29/11, garabato con herramienta de PDF + datos completados: CTM IT Service como proveedor; sin escaneo físico, el PDF queda como original) — las cotizaciones ya tenían las 6 firmas de las 3 propuestas
 
 ### Checklist de implementación
 
@@ -162,9 +162,9 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
   - [x] Estructura de OUs y grupos
   - [x] Problemas encontrados y soluciones aplicadas
   - [x] Capturas en `evidencias/punto8/` (`net use`, `P:`/`H:`, NTFS denegado, GPO)
-- [ ] Pasar el punto 8 al informe LaTeX (todavía no tiene capítulo de AD)
+- [x] Pasar el punto 8 al informe LaTeX → cap. «Windows Server y Active Directory» (29/11)
 
-## Fase 7: Clúster de Windows Server (punto 9)
+## Fase 7: Clúster de Windows Server (punto 9) — terminada ✅ (29/11, Mateo)
 
 - [x] Tener **2 servidores** Windows Server (Standard o Datacenter) en el mismo dominio AD con IPs estáticas → `SRV-DC02` (.11) y `SRV-CL01` (.21)
 - [x] Configurar el **almacenamiento compartido** (iSCSI, SAN o SAS) → LIO/targetcli en `SRV-STG`, LUN de 40 GB sobre `/dev/sdb`
@@ -174,9 +174,9 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Habilitar **Cluster Shared Volumes (CSV)** → `C:\ClusterStorage\Volume1`
 - [x] Configurar la réplica con **DFS Replication** (`RG-FIRULAIS` sobre `C:\ReplicaFIRULAIS\Datos`; Storage Replica no está disponible en Standard Evaluation)
 - [x] Hacer la **prueba de failover** (mover el CSV y detener un nodo; el volumen sigue online en el sobreviviente) y redactar el reporte
-- [ ] Hacer el **diagrama de arquitectura** del clúster (Draw.io o Visio)
-- [ ] Armar la **guía detallada** (PDF) con capturas, comandos PowerShell y explicación del uso del clúster
-- [ ] Pasar el punto 9 al informe LaTeX (todavía no tiene capítulo del clúster)
+- [x] Hacer el **diagrama de arquitectura** del clúster → PNG 300 ppp con dominio, nodos, VIP, iSCSI/SCSI-3, DFS-R y cliente (29/11); integrado al cap. del clúster del informe
+- [x] Armar la **guía detallada** (PDF) con capturas, comandos PowerShell y explicación del uso del clúster → `Guias/Guia_Cluster_Windows_CTM.pdf` (9 páginas, 29/11): arquitectura con diagrama, iSCSI/SCSI-3 APTPL, validación, creación, CSV, DFS-R, failover y manual de operación, con las 7 capturas de evidencias/punto9
+- [x] Pasar el punto 9 al informe LaTeX → cap. «Clúster de Windows Server» (29/11)
 
 ## Fase 8: Servidor de base de datos (punto 10)
 
@@ -219,7 +219,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar y configurar SSH (desde Windows con PuTTY) → sshd activo + firewall; PuTTY desde CLI-W10 con capturas (putty.exe portable por `\\vboxsvr\descargas`)
 - [x] Habilitar root con nueva contraseña (por consola) → `sudo passwd root` en la consola de VirtualBox
 - [x] Instalar, configurar y poner en funcionamiento **Samba** → Samba 4.24.5 con `Publicos` (grupo `samba`) y `Privados` (mgomez, jperez), SELinux, `smb`/`nmb` habilitados, `testparm` validado
-- [x] **Probar el intercambio de archivos** entre varios clientes → Windows: `\\192.168.10.40\Publicos` como mgomez, `net use S:` + `dir S:` (tras resolver el error 1219: sesión previa de otro usuario, se limpió con `net use * /delete` + IPC$); Linux: `smbclient` OK; `smbstatus` con sesiones. Capturas en `evidencias/punto14/`
+- [x] **Probar el intercambio de archivos** entre varios clientes → Windows: `\\192.168.10.40\Publicos` como mgomez, `net use S:` + `dir S:` (tras resolver el error 1219: sesión previa de otro usuario, se limpió con `net use * /delete` + IPC$); Linux: `smbclient` OK; `smbstatus` con sesiones. Capturas en `evidencias/punto14/` (8: 01 a 08, guía completa 29/11)
 
 ## Fase 13: Servidor web (punto 15)
 
@@ -279,14 +279,14 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 
 ### Estructura obligatoria
 
-- [ ] **Portada**: logo institucional o empresarial, nombre del proyecto, integrantes, fecha de entrega → logo y nombre del proyecto listos; faltan integrantes, empresa, escuela y fecha en `preambulo.tex`
-- [ ] **Índice** con numeración jerárquica (1., 1.1, 1.1.1) y paginación exacta → lo genera LaTeX
-- [ ] **Introducción técnica**: los criterios técnicos que va a aplicar tu empresa de servicios → cap. 1
-- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → faltan los puntos 2, 4, 5, 6, 7, 13 y 14, y pasar el 8 y el 9 al informe
-- [ ] **Conclusión final** (coherente, clara y con un resumen de los puntos relevantes) → cap. 14
-- [ ] **Glosario** de todos los términos técnicos del proyecto (punto 19) → cap. 15
-- [ ] **Bibliografía** en **normas APA 7.ª edición** (punto 20) → biblatex-apa (`referencias.bib`)
-- [ ] **Anexos**: fotos, datos, croquis, capturas y material complementario, más el **Anexo A** de planificación → hay planos, scripts y lista de archivos entregados; **Anexo A listo** en `Planificacion/` (26/11), falta integrar el resto de los anexos
+- [x] **Portada**: logo, nombre del proyecto, integrantes, fecha de entrega → `preambulo.tex` completo (29/11): empresa CTM IT Service, 3 integrantes, Lic. Hugo Omar Arias, ciclo 2026, escuela y fecha 13/12
+- [x] **Índice** con numeración jerárquica y paginación exacta → lo genera LaTeX al compilar
+- [x] **Introducción técnica**: los criterios técnicos que va a aplicar la empresa de servicios → cap. 1
+- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → capítulos integrados 29/11: puntos 2, 4, 5, 6, 7, 8, 9, 13, 14. Faltan solo las 9 capturas de los recuadros naranjas (Thiago: FileZilla, Linphone, XAMPP, root de WEB/FTP, Packet Tracer)
+- [x] **Conclusión final** → cap. 14 del informe
+- [x] **Glosario** (punto 19) → cap. 15 del informe
+- [x] **Bibliografía** en normas APA 7.ª edición (punto 20) → biblatex-apa (`referencias.bib`)
+- [x] **Anexos**: planos reales de las 4 plantas, Gantt, Anexo A de planificación, manuales e inventarios de Camila y script de Samba — integrados al LaTeX (29/11)
 
 ### Control de calidad
 

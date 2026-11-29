@@ -1,0 +1,63 @@
+---
+tipo: proyecto
+tags: [redes/trabajo-final]
+creado: 2026-11-29
+actualizado: 2026-11-29
+relacionado: ["Trabajo Final FIRULAIS — Checklist", "Trabajo Final FIRULAIS — MOC", "Trabajo Final FIRULAIS — Bitácora"]
+---
+
+# 🎤 Checklist — Presentación lunes 30/11 18hs y cierre del TP
+
+CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago · Docente: Lic. Hugo Omar Arias
+
+## 🔴 Hoy domingo (antes de las 22:00) — reunir todo
+
+### Thiago
+- [ ] Mandar por Discord los `informe_*.md` que falten (ya subió la carpeta del 29/11: verificar que estén correo, firewall, BD/web, FTP, VoIP, cableado)
+- [ ] Mandar sus capturas pendientes (FileZilla, Linphone, XAMPP, root de SRV-WEB/FTP, Packet Tracer) — o subirlas al informe LaTeX directo
+- [ ] Confirmar si puede ejecutar hoy/temprano la guía del clúster BD en su PC (`Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md`)
+
+### Camila
+- [ ] Mandar los manuales e inventarios que falten (los .docx/.xlsx ya llegaron y están formateados en `Manuales/` ✅)
+- [ ] Redactar contrato entre integrantes, 1 acta de constitución y los objetivos SMART (media carilla cada uno — ver checklist fase 0)
+
+### Mateo
+- [x] Capítulos del informe de los puntos 2, 8, 9 y 14 ✅ (integrados 29/11)
+- [x] Anexo A + planos reales + manuales integrados al LaTeX ✅
+- [ ] Preparar la estructura del Overleaf para pegar lo de Thiago y Camila
+- [ ] Revisar el `Resumen para exponer` de Thiago contra el estado real del proyecto
+
+## ☀️ Lunes 30/11
+
+### Mañana (10:00 - 14:00) — Mateo
+- [ ] Integrar al LaTeX lo último de Thiago y Camila y **compilar en Overleaf** (pdfLaTeX + Biber)
+- [ ] Revisar el PDF: paginación del índice, imágenes legibles, que cada punto tenga sus ítems
+- [ ] Reemplazar si quedó algún recuadro naranja con las capturas que manden
+
+### Temprano (lo antes posible) — Thiago
+- [ ] Ejecutar el clúster de BD + balanceador (guía lista, §2 a §8) o confirmar que se presenta como diseño
+- [ ] Captura de `smbstatus` si faltara algo del punto 14
+
+### Media tarde (14:00 - 16:00) — Todos
+- [ ] Ensayo de la exposición con el .pptx/Resumen de Thiago: quién expone qué (sugerencia: Mateo = red/presupuesto/planificación, Thiago = servidores y simulación, Camila = manuales/mantenimiento y sistema)
+- [ ] Preparar demo si el aula lo permite: dominio + clúster Windows + Samba + web (olas de arranque A y C)
+
+### 16:00 - 17:30 — Todos
+- [ ] Revisión final de los 3: ortografía, formato uniforme, PDF compilado sin errores
+- [ ] Guardar el PDF final compilado en el directorio (`Informe/` y Drive)
+
+### 🎤 18:00 — PRESENTACIÓN
+
+## 📦 Para la entrega formal (13/12 - 20/12) — lo que queda para después
+
+- [x] Firmar los PDF de presupuesto → ✅ 29/11: firmados digitalmente (garabato) y con los datos completos; las cotizaciones ya estaban. En `Presupuestos/` con los nombres originales
+- [ ] Correo (punto 13): si no se llegó a implementar, documentarlo como trabajo futuro o implementarlo
+- [ ] Troncal VoIP + capturas de Linphone
+- [ ] Captura `02-traceroute` de SRV-SMB con `traceroute -I 192.168.10.10`
+- [ ] Contraseña del admin de pfSense
+- [ ] Root por consola de SRV-WEB y SRV-FTP (con captura)
+- [ ] Cliente FileZilla en CLI-W10 (con captura)
+- [ ] Diagrama de arquitectura del clúster Windows (Draw.io)
+- [ ] Importar el CSV a OpenProject si se quiere mostrar la herramienta real
+- [ ] Repositorio central con todo (fase 0) y copia final a Drive
+- [ ] Entregar PDF + anexos (.xlsx, .pkt, manuales, presupuestos) al docente

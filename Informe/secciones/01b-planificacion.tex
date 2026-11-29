@@ -1,0 +1,50 @@
+% ============================================================
+\chapter{Planificación y gestión del proyecto}\label{cap:planificacion}
+% Punto 2 de la consigna
+% ============================================================
+
+\section{Metodología y herramientas}
+
+Antes de ejecutar cualquier tarea, el proyecto se planificó en \textbf{OpenProject}: se armó la
+estructura de desglose del trabajo (WBS) en 11 fases, se dividieron las fases en actividades de
+responsabilidad única, se asignaron responsables, recursos y relaciones de precedencia
+fin-a-comienzo, y se estimó cada actividad en dos escenarios (mejor y peor caso). La planilla
+completa se acompaña como planilla de cálculo y la exportación del plan como Anexo A
+(\cref{anx:planificacion}).
+
+\section{Estimación en dos escenarios}
+
+El \textbf{mejor caso} asume disponibilidad completa del equipo; el \textbf{peor caso} es el
+cronograma determinístico con el que se hace el seguimiento. La entrega se exige entre el 13/12 y
+el 20/12/2026: el peor caso cierra el 15/12/2026 y la actividad de \emph{margen de contingencia}
+absorbe los desvíos.
+
+\begin{table}[H]
+\centering
+\caption{Resumen del plan (mejor y peor caso)}\label{tab:plan-resumen}
+\begin{tabular}{@{}L{6.2cm}R{3.4cm}R{4.6cm}@{}}
+\toprule
+\textbf{Concepto} & \textbf{Mejor caso} & \textbf{Peor caso (línea base)} \\ \midrule
+Inicio del proyecto & 07/09/2026 & 07/09/2026 \\
+Fin del proyecto & 11/11/2026 & 15/12/2026 \\
+Actividades (más un hito de entrega) & 46 & 46 \\
+Horas estimadas & 758 h & 758 h \\
+Costo de mano de obra & \$ 11.370.000 & \$ 11.370.000 \\
+Actividades en ruta crítica & 19 & 19 \\
+Ventana de entrega exigida & 13/12--20/12 & 13/12--20/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diagrama de Gantt y ruta crítica}
+
+El camino crítico (CPM) sobre el peor caso define la fecha de fin: cualquier atraso en las 19
+actividades con holgura cero (organización, WBS, planos, diagrama lógico, dominio, base de datos,
+desarrollo y despliegue del sistema, y el cierre) atrasa la entrega.
+
+\figura[0.78]{gantt-openproject}{Diagrama de Gantt del proyecto exportado de OpenProject (peor caso con ruta crítica en rojo)}
+
+El seguimiento se hace con un tablero Kanban (estados \emph{nuevo}, \emph{en curso},
+\emph{cerrado}) y actas semanales; los desvíos sobre la ruta crítica se tratan en esa reunión.
+El costo de mano de obra se valuó con una tarifa de referencia de \$ 15.000 por hora por
+integrante; el hardware y las licencias se presupuestan por separado en \cref{cap:presupuesto}.

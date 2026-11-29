@@ -1,0 +1,295 @@
+% ============================================================
+\chapter{Presupuesto de infraestructura tecnológica}\label{cap:presupuesto}
+% Punto 1.b de la consigna
+% ============================================================
+
+Armamos dos planillas: \archivo{presupuesto_firulais.xlsx} (presupuesto general, con hojas de resumen, PCs por
+sector, servidores, materiales de red, otros costos y cotizaciones) y \archivo{presupuesto_pcs_firulais.xlsx} (detalle
+de las computadoras). Los valores están en \textbf{pesos argentinos, con IVA incluido}: son los precios finales que
+publican los proveedores, consultados el 26/11/2026. Las cantidades de computadoras, bocas y metros de cable salen del
+plano (\cref{cap:cableado}), no de una estimación. El presupuesto se entrega en Excel editable y en PDF
+(\archivo{presupuesto_firulais.pdf}) con el espacio para la firma del responsable.
+
+\section{Resumen general}
+
+\begin{table}[H]
+\centering
+\caption{Resumen del presupuesto}\label{tab:pres-resumen}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Rubro} & \textbf{Subtotal} & \textbf{\%} \\ \midrule
+Computadoras (73 equipos) & \$99.300.000 & 39,0 \\
+Servidores (9) & \$65.000.000 & 25,5 \\
+Materiales de red y periféricos & \$10.829.275 & 4,3 \\
+Licencias de software & \$69.727.849 & 27,4 \\
+Mano de obra & \$4.620.000 & 1,8 \\
+Logística (flete y almacenamiento) & \$5.253.878 & 2,1 \\ \midrule
+\textbf{Total general} & \textbf{\$254.731.002} & \textbf{100} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  % Barras horizontales proporcionales (1 cm = $10.000.000)
+  \foreach \yy/\vv/\txt/\pct in {5/9.93/Computadoras/39, 4/6.973/Licencias/27, 3/6.5/Servidores/26, 2/1.083/Red y periféricos/4, 1/0.525/Logística/2, 0/0.462/Mano de obra/2} {
+    \fill[azulf!80] (0,\yy*0.75) rectangle (\vv,\yy*0.75+0.5);
+    \node[anchor=east,font=\small] at (-0.15,\yy*0.75+0.25) {\txt};
+    \node[anchor=west,font=\small] at (\vv+0.08,\yy*0.75+0.25) {\pct\,\%};
+  }
+\end{tikzpicture}
+\caption{Distribución del presupuesto por rubro}\label{fig:pres-barras}
+\end{figure}
+
+Las computadoras y las licencias de software son casi dos tercios del total. Las licencias pesan tanto porque
+presupuestamos \textbf{licencias oficiales} (Windows, Microsoft 365, Windows Server y AutoCAD), que son las únicas que
+una empresa puede usar legalmente.
+
+\section{Computadoras: cinco niveles según el uso}
+
+No todos los puestos necesitan la misma máquina. Definimos cinco niveles y a cada sector le asignamos el que
+corresponde a su trabajo. Así no se compra una PC de diseño para un puesto de atención, ni una básica para quien
+trabaja con planos CAD.
+
+\begin{longtable}{@{}C{0.9cm}L{3.4cm}L{6.2cm}C{1.2cm}R{2.1cm}@{}}
+\caption{Niveles de computadora}\label{tab:niveles-pc}\\
+\toprule
+\textbf{Nivel} & \textbf{Uso} & \textbf{Configuración sugerida} & \textbf{Cant.} & \textbf{Precio unit.} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Nivel} & \textbf{Uso} & \textbf{Configuración sugerida} & \textbf{Cant.} & \textbf{Precio unit.} \\ \midrule
+\endhead
+A & Básica: atención, registro, consulta, vigilancia & Core i3 / Ryzen 3 · 8 GB RAM · SSD 256 GB · monitor 21,5'' & 13 & \$850.000 \\
+B & Estándar: oficina administrativa & Core i5 / Ryzen 5 · 16 GB RAM · SSD 512 GB · monitor 24'' & 39 & \$1.150.000 \\
+C & Ejecutiva: direcciones, presidencia & Core i7 / Ryzen 7 · 16 GB RAM · SSD 512 GB · monitor 27'' & 8 & \$1.550.000 \\
+D & Avanzada/CAD: informática, ingeniería, obras & Core i9 / Ryzen 9 · 32--64 GB RAM · NVMe 1 TB · GPU dedicada · monitor 27'' QHD & 11 & \$2.500.000 \\
+E & Multimedia: prensa y difusión & Core i7 / Ryzen 7 · 32 GB RAM · NVMe 1 TB · GPU dedicada · monitor 27'' calibrado & 2 & \$1.750.000 \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Total computadoras}} & \textbf{73} & \textbf{\$99.300.000} \\
+\bottomrule
+\end{longtable}
+
+\begin{longtable}{@{}L{1.6cm}L{5.6cm}C{1cm}C{1cm}R{2.4cm}@{}}
+\caption{Computadoras por sector}\label{tab:pcs-sector}\\
+\toprule
+\textbf{Piso} & \textbf{Sector} & \textbf{Nivel} & \textbf{Cant.} & \textbf{Subtotal} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Piso} & \textbf{Sector} & \textbf{Nivel} & \textbf{Cant.} & \textbf{Subtotal} \\ \midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{\small\itshape continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+PB & Mesa de Entrada & A & 2 & \$1.700.000 \\
+PB & Archivo & A & 1 & \$850.000 \\
+PB & Seguridad y Entrada 1 & A & 1 & \$850.000 \\
+PB & Seguridad y Entrada 2 & A & 1 & \$850.000 \\
+PB & Administración & B & 4 & \$4.600.000 \\
+PB & Medicina Laboral & B & 2 & \$2.300.000 \\
+PB & Asuntos Laborales & B & 6 & \$6.900.000 \\
+PB & Despacho & B & 1 & \$1.150.000 \\ \midrule
+1.ª & Salón de Reuniones Protocolares & B & 1 & \$1.150.000 \\
+1.ª & Planeamiento & B & 5 & \$5.750.000 \\
+1.ª & Higiene y Seguridad & B & 2 & \$2.300.000 \\
+1.ª & Recepción & A & 1 & \$850.000 \\
+1.ª & Dirección Comercial & C & 2 & \$3.100.000 \\
+1.ª & Departamento de Cargas & A & 4 & \$3.400.000 \\
+1.ª & Compras y Ventas & B & 3 & \$3.450.000 \\
+1.ª & Contaduría & B & 3 & \$3.450.000 \\
+1.ª & Dirección de Tesorería & C & 4 & \$6.200.000 \\ \midrule
+2.ª & Dirección de Informática & D & 4 & \$10.000.000 \\
+2.ª & Director de Informática & D & 1 & \$2.500.000 \\
+2.ª & Prensa y Difusión & E & 2 & \$3.500.000 \\
+2.ª & Envíos a Nación & A & 2 & \$1.700.000 \\
+2.ª & Redeterminaciones & B & 2 & \$2.300.000 \\
+2.ª & Certificaciones & B & 2 & \$2.300.000 \\
+2.ª & Director de Planificación & C & 1 & \$1.550.000 \\
+2.ª & Asuntos Legales & B & 4 & \$4.600.000 \\ \midrule
+3.ª & Presidencia & C & 1 & \$1.550.000 \\
+3.ª & Secretaría de Presidencia & B & 2 & \$2.300.000 \\
+3.ª & Mesa de Entrada & A & 1 & \$850.000 \\
+3.ª & Ingeniero Jefe & D & 1 & \$2.500.000 \\
+3.ª & Secretarios & B & 2 & \$2.300.000 \\
+3.ª & Dirección de Obras & D & 5 & \$12.500.000 \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Total}} & \textbf{73} & \textbf{\$99.300.000} \\
+\end{longtable}
+
+\section{Servidores}
+
+Los roles de los 9 servidores salen del caso de estudio de la cátedra y las tecnologías son las que implementamos.
+Los de base de datos y web se presupuestaron de gama alta porque la consigna pide que funcionen en clúster (alta
+disponibilidad). Como referencia de precio usamos el Dell PowerEdge T160 (torre, entre \$4.041.192 y \$5.127.200)
+para las gamas básica y media, y el PowerEdge R360 (rack, entre \$8.672.275 y \$10.572.275) para la alta.
+
+\begin{longtable}{@{}L{4.4cm}L{6.4cm}L{1.6cm}R{2cm}@{}}
+\caption{Servidores presupuestados}\label{tab:pres-servidores}\\
+\toprule
+\textbf{Rol} & \textbf{Tecnología} & \textbf{Gama} & \textbf{Precio} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Rol} & \textbf{Tecnología} & \textbf{Gama} & \textbf{Precio} \\ \midrule
+\endhead
+Servidor de virtualización (host) & Hipervisor (Proxmox / VMware / Hyper-V): aloja las VMs de los demás servicios & Alta & \$12.000.000 \\
+Active Directory & Windows Server 2022 virtualizado (dominio y clúster) & Media & \$7.000.000 \\
+Samba & Virtualizado sobre CentOS Stream & Media & \$5.000.000 \\
+Correo electrónico & CentOS Stream (Postfix + Dovecot) + agente Hermes & Media & \$6.500.000 \\
+FTP & Ubuntu Server con vsftpd (FTPS) & Básica & \$4.000.000 \\
+Firewall & pfSense virtualizado & Básica & \$4.500.000 \\
+VoIP & Ubuntu Server con Asterisk & Media & \$6.000.000 \\
+Base de datos (en clúster) & Ubuntu Server + MariaDB & Alta & \$11.000.000 \\
+Web (en clúster) & Ubuntu Server + NGINX + PHP & Alta & \$9.000.000 \\ \midrule
+\textbf{Total 9 servidores} & & & \textbf{\$65.000.000} \\
+\bottomrule
+\end{longtable}
+
+\section{Materiales de red y periféricos}
+
+\begin{longtable}{@{}L{6.4cm}R{1.1cm}C{1cm}R{2.2cm}R{2.5cm}@{}}
+\caption{Materiales de red y periféricos}\label{tab:pres-materiales}\\
+\toprule
+\textbf{Material} & \textbf{Cant.} & \textbf{Unidad} & \textbf{Precio unit.} & \textbf{Subtotal} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Material} & \textbf{Cant.} & \textbf{Unidad} & \textbf{Precio unit.} & \textbf{Subtotal} \\ \midrule
+\endhead
+Cable UTP Cat6 (cajas de 305~m) & 5 & caja & \$86.720 & \$433.600 \\
+Fichas RJ45 Cat6 (paquetes de 100) & 4 & paq. & \$13.060 & \$52.240 \\
+Jacks RJ45 Cat6 (\emph{keystone}) & 86 & u & \$2.490 & \$214.140 \\
+Patcheras de 24 puertos & 6 & u & \$44.249 & \$265.496 \\
+Racks murales 9U con puerta (uno por planta) & 4 & u & \$125.130 & \$500.520 \\
+Rack de piso 42U (sala de servidores) & 1 & u & \$1.074.499 & \$1.074.499 \\
+Cable canal 20$\times$10 & 305 & m & \$582 & \$177.510 \\
+Puntos de acceso Wi-Fi (TP-Link EAP225) & 8 & u & \$84.990 & \$679.920 \\
+Switches administrables de 24 puertos (TL-SG3428) & 6 & u & \$103.959 & \$623.754 \\
+Repetidores Wi-Fi (TP-Link RE305) & 4 & u & \$44.240 & \$176.960 \\
+Routers MikroTik RB5009 (núcleo + respaldo) & 2 & u & \$489.000 & \$978.000 \\
+Impresoras láser en red & 7 & u & \$247.390 & \$1.731.730 \\
+Multifunción láser en red (una por planta) & 4 & u & \$413.303 & \$1.653.212 \\
+Plotters en red de 24'' & 2 & u & \$1.133.847 & \$2.267.694 \\ \midrule
+\multicolumn{4}{@{}l}{\textbf{Total materiales de red y periféricos}} & \textbf{\$10.829.275} \\
+\bottomrule
+\end{longtable}
+
+\subsection{De dónde salen las cantidades}
+
+\begin{itemize}
+  \item \textbf{Cable UTP}: 1.095~m medidos + 3~m por cable para bajadas y reserva (86 cables) = 1.354~m
+        (\cref{sec:cable-total}), que son 5 cajas de 305~m (1.525~m; el sobrante queda de reserva).
+  \item \textbf{Jacks}: uno por boca (86). \textbf{Fichas RJ45}: 4 por boca (dos \emph{patch cords}, uno en el
+        rack y otro en el puesto) = 344, que son 4 paquetes de 100.
+  \item \textbf{Patcheras y switches}: uno por planta y el de la sala de servidores. Con 24 puertos alcanzan la
+        Planta Baja (22 bocas + el AP), la 2.ª (21) y la 3.ª (15). La \textbf{1.ª Planta tiene 28 bocas}, así que lleva
+        dos patcheras y dos switches de 24 puertos: en total, 6 de cada uno.
+  \item \textbf{Racks}: uno mural de 9U con puerta y llave por planta, para el switch y la patchera, y uno de piso de
+        42U en la sala de servidores.
+  \item \textbf{Routers}: con VLANs y troncales (\cref{cap:pt}), todo el edificio se rutea en un único router de
+        núcleo; el segundo queda de respaldo.
+  \item \textbf{Impresión}: el plano tiene 13 bocas de impresión. Se reparten en 7 impresoras, 4 multifunción (una
+        por planta: Mesa de Entrada de la Planta Baja, Planeamiento, Asuntos Legales y Secretaría de Presidencia) y 2
+        plotters para los planos de Dirección de Obras y del Ingeniero Jefe.
+  \item \textbf{Cable canal}: los 304,24~m de canalización dibujada, redondeado a 305~m.
+\end{itemize}
+
+\section{Otros costos: licencias, mano de obra y logística}
+
+\begin{longtable}{@{}L{6.6cm}R{1.1cm}C{1.2cm}R{2.1cm}R{2.4cm}@{}}
+\caption{Licencias, mano de obra y logística}\label{tab:pres-otros}\\
+\toprule
+\textbf{Concepto} & \textbf{Cant.} & \textbf{Unidad} & \textbf{Precio unit.} & \textbf{Subtotal} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Concepto} & \textbf{Cant.} & \textbf{Unidad} & \textbf{Precio unit.} & \textbf{Subtotal} \\ \midrule
+\endhead
+\multicolumn{5}{@{}l}{\textit{Licencias de software}} \\
+Windows 11 Pro (una por PC) & 73 & lic. & \$259.999 & \$18.979.927 \\
+Microsoft 365 Empresa Estándar (1 año) & 73 & usuario & \$305.513 & \$22.302.442 \\
+Windows Server 2022 Standard, 16 núcleos & 2 & lic. & \$3.279.505 & \$6.559.011 \\
+AutoCAD, suscripción anual (Obras e Ingeniería) & 6 & lic. & \$3.647.745 & \$21.886.470 \\
+Antivirus: Microsoft Defender (incluido en Windows) & 73 & PC & \$0 & \$0 \\
+Linux, pfSense, Asterisk y demás software libre & -- & -- & \$0 & \$0 \\ \midrule
+\multicolumn{5}{@{}l}{\textit{Mano de obra}} \\
+Instalación de puntos de red Cat6 & 86 & punto & \$15.000 & \$1.290.000 \\
+Montaje de racks, certificación y etiquetado & 6 & jornal & \$90.000 & \$540.000 \\
+Instalación y configuración de los 9 servidores & 18 & jornal & \$90.000 & \$1.620.000 \\
+Instalación de PCs y aplicaciones (6 por jornal) & 13 & jornal & \$90.000 & \$1.170.000 \\ \midrule
+\multicolumn{5}{@{}l}{\textit{Logística}} \\
+Flete y almacenamiento (3\,\% del equipamiento) & 3\,\% & -- & \$175.129.275 & \$5.253.878 \\ \midrule
+\multicolumn{4}{@{}l}{\textbf{Total otros costos}} & \textbf{\$79.601.728} \\
+\bottomrule
+\end{longtable}
+
+\begin{itemize}
+  \item \textbf{Windows Server}: cada licencia Standard de 16 núcleos permite 2 máquinas virtuales Windows; con dos
+        cubrimos el controlador de dominio y los dos nodos del clúster (\cref{cap:servidores}).
+  \item \textbf{Licencias oficiales}: hay claves de Windows a \$20.000 y de AutoCAD a \$100.000, pero no tienen un
+        origen verificable. Por eso adoptamos los precios oficiales de Microsoft y de Autodesk (AutoCAD: USD 2.361 al año,
+        a \$1.545 por dólar).
+  \item \textbf{Mano de obra}: \$15.000 por punto de red \parencite{triax} y jornal técnico de \$90.000, el tope del
+        rango de \$55.000 a \$90.000 publicado para 2026 \parencite{todoresuelto}.
+  \item \textbf{Logística}: el 3\,\% del equipamiento (computadoras, servidores y materiales) es una estimación propia
+        para el traslado desde los proveedores y el depósito hasta la instalación.
+\end{itemize}
+
+\section{Cotizaciones de tres proveedores}\label{sec:cotizaciones}
+
+Cada rubro se cotizó en tres proveedores argentinos (hoja \emph{Cotizaciones}, con el enlace de cada publicación). El
+criterio general es adoptar \textbf{el menor de los tres precios}; las excepciones son las licencias (se adopta la
+oficial), las PCs (equipo completo con monitor) y el rack de piso (800~mm de profundidad, porque los servidores no
+entran en uno de 600~mm).
+
+\begin{longtable}{@{}L{3.6cm}L{2.9cm}L{2.9cm}L{2.9cm}R{1.9cm}@{}}
+\caption{Cotizaciones por rubro (precios con IVA, 26/11/2026)}\label{tab:cotizaciones}\\
+\toprule
+\textbf{Rubro} & \textbf{Proveedor 1} & \textbf{Proveedor 2} & \textbf{Proveedor 3} & \textbf{Adoptado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Rubro} & \textbf{Proveedor 1} & \textbf{Proveedor 2} & \textbf{Proveedor 3} & \textbf{Adoptado} \\ \midrule
+\endhead
+\midrule \multicolumn{5}{r@{}}{\small\itshape continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+UTP Cat6, caja 305~m & Mercado Libre \$86.720 & Todomicro \$89.256 & Matcomsa \$176.100 & \$86.720 \\
+Fichas RJ45 x100 & Mercado Libre \$13.060 & Todoconectores \$33.759 & Todomicro \$58.844 & \$13.060 \\
+Jack keystone Cat6 & Mercado Libre \$2.490 & Local Nueve \$3.518 & Matcomsa \$7.100 & \$2.490 \\
+Patchera 24 puertos & Mercado Libre \$44.249 & Combracks \$45.000 & Todomicro \$45.729 & \$44.249 \\
+Rack mural 9U & Mercado Libre \$125.130 & Mercado Libre \$149.999 & TLCM \$165.837 & \$125.130 \\
+Rack de piso 42U & Powerfiber \$1.074.499 & APC SV \$3.226.698 & Nerdstore \$6.510.270 & \$1.074.499 \\
+Cable canal (m) & Taad \$582 & Zoloda \$1.150 & Boggio \$1.967 & \$582 \\
+Punto de acceso & Mercado Libre \$84.990 & Ofit \$99.999 & Shift Digital \$106.650 & \$84.990 \\
+Switch 24 puertos & Mercado Libre \$103.959 & Ofit \$242.999 & Gerbio \$334.716 & \$103.959 \\
+Repetidor Wi-Fi & PC Core \$44.240 & Gaming City \$45.124 & Shift Digital \$50.200 & \$44.240 \\
+Router & Mercado Libre \$489.000 & Mercado Libre \$499.000 & Mauri Comp. \$824.733 & \$489.000 \\
+Impresora láser & PC Core \$247.390 & PC Core \$264.481 & Prov. Compras \$280.000 & \$247.390 \\
+Multifunción láser & Mebac \$413.303 & Comeros \$417.532 & HP Store \$426.999 & \$413.303 \\
+Plotter 24'' & Arrichetta \$1.133.847 & Topcomp. \$1.421.022 & Gerbio \$1.433.472 & \$1.133.847 \\
+PC nivel A (con monitor) & Frávega \$850.000 & Área Digital \$539.100\textsuperscript{*} & Electromisiones \$551.637\textsuperscript{*} & \$850.000 \\
+PC nivel B (con monitor) & Pc Registrada \$1.158.999 & Marstech \$1.467.400 & Gaming City \$629.849\textsuperscript{*} & \$1.150.000 \\
+PC nivel C & Comeros \$1.286.141\textsuperscript{*} & Litecorp \$1.419.459\textsuperscript{*} & Mercado Libre \$1.511.875\textsuperscript{*} & \$1.550.000 \\
+Windows 11 Pro & Microsoft \$259.999 & VTX \$493.341 & Softwarestudio \$19.900\textsuperscript{†} & \$259.999 \\
+Windows Server 2022 & Datahaus \$3.279.505 & pcactual (s/precio) & ActivaYA \$31.000\textsuperscript{†} & \$3.279.505 \\
+AutoCAD anual & Autodesk \$3.647.745 & Licencias CAD \$140.000\textsuperscript{†} & MundoCAD \$100.000\textsuperscript{†} & \$3.647.745 \\
+\end{longtable}
+
+{\small \textsuperscript{*}~Sin monitor: el precio adoptado suma el monitor del nivel. \textsuperscript{†}~Clave de
+origen no verificable: no se adopta. Las PCs de nivel D (CAD) y E (multimedia) llevan placa de video dedicada y se
+cotizan a pedido; su precio es una estimación propia.}
+
+\section{Fórmulas de la consigna aplicadas}
+
+\begin{table}[H]
+\centering
+\caption{Comparación con las fórmulas de estimación de la consigna}\label{tab:formulas}
+\begin{tabular}{@{}L{4.2cm}L{5.4cm}R{3.4cm}@{}}
+\toprule
+\textbf{Rubro} & \textbf{Cálculo} & \textbf{Resultado} \\ \midrule
+UTP por puntos de red & $86 \times 15~\text{m} \times 1{,}2$ & 1.548~m \\
+UTP medido en el plano & $1.095{,}11 + 86 \times 3$ & 1.354~m \\
+Mano de obra & $86 \times \$15.000 + 37~\text{jornales} \times \$90.000$ & \$4.620.000 \\
+Licencias de software & Windows, Microsoft 365, Windows Server y AutoCAD & \$69.727.849 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La medición real resulta \textbf{194~m menor} que la estimación por fórmula (un 12,5\,\% menos de cable).

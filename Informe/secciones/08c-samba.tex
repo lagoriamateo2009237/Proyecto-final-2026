@@ -1,0 +1,75 @@
+% ============================================================
+\chapter{Servidor de archivos Samba: SRV-SMB}\label{cap:samba}
+% Punto 14 de la consigna
+% ============================================================
+
+\section{Servidor y sistema operativo}
+
+El servidor de archivos es la VM \textbf{SRV-SMB} con \textbf{CentOS Stream 10} (el enunciado
+permite CentOS 8, 9 o 10; se eligió Stream 10 por tener soporte vigente y por uniformidad con el
+resto de los servidores Linux del proyecto): 2 procesadores, 2 GB de RAM y un disco de 25 GB.
+Tiene dos adaptadores de red: la red interna del laboratorio con la IP \textbf{192.168.10.40/24}
+(DNS \texttt{192.168.10.10}, el controlador de dominio del punto 8) y NAT para descargar
+paquetes.
+
+Las pruebas de conectividad documentadas son ping a \texttt{192.168.10.10} y a
+\texttt{firulais.local} (resuelto por el DNS del dominio) y el trazado (\emph{traceroute}) hacia
+el DC.
+
+\section{SSH y usuario root}
+
+Se instaló y habilitó \textbf{OpenSSH} y se abrió el servicio en el firewall (\texttt{firewalld}).
+Todo el proceso de configuración se documentó \textbf{desde Windows con PuTTY} en CLI-W10
+(192.168.10.100). El usuario \textbf{root} se habilitó con una nueva contraseña desde la
+\textbf{consola} de la máquina (no por SSH), como pide el enunciado.
+
+\section{Samba: recursos compartidos}
+
+Se instaló \textbf{Samba 4.24.5} con dos recursos compartidos:
+
+\begin{table}[H]
+\centering
+\caption{Recursos compartidos de SRV-SMB}\label{tab:samba-shares}
+\begin{tabular}{@{}L{3cm}L{5.6cm}L{5.6cm}@{}}
+\toprule
+\textbf{Recurso} & \textbf{Ruta} & \textbf{Permisos} \\ \midrule
+Publicos & /srv/samba/publicos & Escritura para el grupo \texttt{samba} (usuarios por departamento) \\
+Privados & /srv/samba/privados & Solo los usuarios habilitados (p. ej. \texttt{mgomez}, \texttt{jperez}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La configuración (\texttt{smb.conf}) usa \texttt{security = user} con contraseñas propias de Samba
+(\texttt{smbpasswd}) y grupo \texttt{samba} para el acceso a \emph{Publicos}. En SELinux se
+habilitó \texttt{samba\_export\_all\_rw} para permitir la escritura en los recursos, y el servicio
+\emph{samba} quedó habilitado en \texttt{firewalld}. Los servicios \texttt{smb} y \texttt{nmb}
+quedaron habilitados al arranque y la configuración se validó con \texttt{testparm}.
+
+\section{Intercambio de archivos entre varios clientes}
+
+Las pruebas de uso real fueron, por un lado, Windows: en CLI-W10 se abrió
+\texttt{\textbackslash\textbackslash 192.168.10.40\textbackslash Publicos} con el usuario
+\texttt{mgomez} y se creó un archivo; luego se mapeó la unidad \textbf{S:} con
+\texttt{net use S: ... /user:mgomez} y se listó su contenido. Por otro lado, Linux: desde
+\texttt{smbclient} se listó el recurso y se subió un archivo al recurso \emph{Privados}.
+
+\begin{lstlisting}[style=consola]
+C:\Users\jperez> net use S: \\192.168.10.40\Publicos /user:mgomez *
+C:\Users\jperez> dir S:      # leeme.txt y prueba-desde-windows.txt
+[smbadmin@SRV-SMB ~]$ ls -l /srv/samba/publicos/
+-rw-r--r--. 1 root   samba 50 nov 27 04:47 leeme.txt
+-rwxr--r--. 1 mgomez samba  0 nov 27 01:29 prueba-desde-windows.txt
+[smbadmin@SRV-SMB ~]$ sudo smbstatus     # sesión activa desde 192.168.10.100
+\end{lstlisting}
+
+\section{Problema encontrado y solución}
+
+Al mapear la unidad S: apareció el \textbf{error 1219} de Windows: «las conexiones múltiples para
+un servidor o recurso compartido usando más de un nombre de usuario no están permitidas». Había
+una sesión SMB previa a \texttt{192.168.10.40} con otro usuario (del intento inicial por el
+explorador). Se resolvió cerrando las ventanas del explorador que sostenían la sesión, limpiando
+las conexiones (\texttt{net use * /delete /y} y el borrado de \texttt{IPC\$}) y volviendo a mapear
+con el usuario correcto. Las unidades H: y P: del dominio, que también se desconectaron con ese
+comando, se re-mapean solas al iniciar sesión (GPO + \emph{scriptPath} del punto 8).
+
+\figura[0.85]{samba-smbstatus}{PuTTY desde CLI-W10: archivo creado desde Windows, dueño mgomez en Linux y sesión activa en smbstatus}

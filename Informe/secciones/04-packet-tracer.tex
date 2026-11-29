@@ -1,0 +1,233 @@
+% ============================================================
+\chapter{Simulación de la red en Cisco Packet Tracer}\label{cap:pt}
+% Punto 3 y fase lógica del punto 1 (VLANs)
+% ============================================================
+
+\section{Qué simulamos}
+
+La consigna permite simular un piso del edificio. Simulamos la \textbf{Planta Baja} completa con los mismos
+equipos y bocas del plano de cableado (\cref{sec:cable-pb}): \textbf{22 bocas, 18 computadoras y 4
+impresoras/fotocopiadoras}, más un \textbf{punto de acceso Wi-Fi} en uno de los puertos de reserva del switch. Las bocas llegan al switch de la escalera, que se une por una troncal con el router de
+núcleo ubicado en la sala de servidores de la 2.ª Planta. Herramienta: Cisco Packet Tracer 9.0.1
+\parencite{packet-tracer}. Archivo: \archivo{Planta baja conexiones .pkt}.
+
+\begin{table}[H]
+\centering
+\caption{Equipos de la simulación}\label{tab:pt-equipos}
+\begin{tabular}{@{}L{2.6cm}L{4.2cm}L{8.3cm}@{}}
+\toprule
+\textbf{Equipo} & \textbf{Modelo en Packet Tracer} & \textbf{Función} \\ \midrule
+R-NUCLEO & Cisco ISR 2911 & Puerta de enlace de cada VLAN (\emph{router-on-a-stick}) y DHCP \\
+SW-PB & Cisco Catalyst 2960-24TT & Switch de planta: 22 bocas, el AP, 1 de reserva y una troncal \\
+SRV-WEB & Server-PT & Servidor web (HTTP) y DNS (\texttt{firulais.local}) \\
+PC-PB-\ldots{} (18) & PC-PT & Puestos de trabajo, IP por DHCP \\
+IMP-PB-\ldots{} (4) & Printer-PT & Impresoras en red, IP fija \\
+AP-PB-01 & AccessPoint-PT & Punto de acceso Wi-Fi (SSID \texttt{FIRULAIS-PB}, WPA2) en la VLAN 28 \\
+TAB-PB-01 & TabletPC-PT & Cliente inalámbrico de prueba, IP por DHCP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  dev/.style={draw=azulf,fill=azulc,rounded corners=2pt,font=\footnotesize,align=center,minimum height=0.9cm},
+  vl/.style={draw=azulf!60,fill=white,rounded corners=2pt,font=\scriptsize,align=center,text width=1.75cm,minimum height=1.1cm},
+  enl/.style={thick,azulf}]
+  \node[dev,text width=2.6cm] (r) {R-NUCLEO\\ISR 2911 · DHCP};
+  \node[dev,right=3.6cm of r,text width=2.6cm] (srv) {SRV-WEB\\192.168.10.10\\HTTP + DNS};
+  \node[dev,below=1.3cm of r,text width=2.6cm] (sw) {SW-PB\\Catalyst 2960\\VLAN 99: .99.2};
+  \draw[enl] (r) -- node[above,font=\scriptsize]{Gi0/1 · 192.168.10.1} (srv);
+  \draw[enl,line width=1.6pt] (r) -- node[right,font=\scriptsize,align=left]{Troncal 802.1Q\\Gi0/0 $\leftrightarrow$ Gi0/1\\VLANs 21--28, 99} (sw);
+  \foreach \ii/\vlan/\txt in {0/21/ADMINIS-\\TRACIÓN\\4 PC + 1 imp.,1/22/MESA ENTRADA\\2 PC + 1 imp.,2/23/SEGURIDAD\\2 PC,3/24/ARCHIVO\\1 PC,4/25/MEDICINA LAB.\\2 PC + 1 imp.,5/26/DESPACHO\\1 PC + 1 imp.,6/27/ASUNTOS LAB.\\6 PC} {
+    \node[vl] (v\vlan) at ($(sw)+(-5.85+\ii*1.95,-2.4)$) {\textbf{VLAN \vlan}\\\txt};
+    \draw[azulf!60] (sw.south) -- (v\vlan.north);
+  }
+  \node[dev,left=2.2cm of sw,text width=2.2cm] (ap) {AP-PB-01 · Wi-Fi\\VLAN 28};
+  \draw[enl] (sw.west) -- node[above,font=\scriptsize]{Fa0/23} (ap.east);
+  \node[dev,left=0.9cm of ap,text width=1.6cm,dashed] (tab) {TAB-PB-01};
+  \draw[azulf,dashed,decorate,decoration={snake,amplitude=1.2pt,segment length=6pt}] (ap) -- (tab);
+\end{tikzpicture}
+\caption{Topología simulada de la Planta Baja}\label{fig:pt-topologia}
+\end{figure}
+
+\pendiente{vista completa de la topología en Packet Tracer (\archivo{Planta baja conexiones .pkt}).}
+
+\section{VLANs y direccionamiento}
+
+Una \textbf{VLAN} (red local virtual) divide un mismo switch en varias redes separadas. Las PCs de una VLAN no ven
+directamente a las de otra: el tráfico entre departamentos pasa por el router. Esto da \textbf{seguridad} (cada
+sector queda aislado y se pueden aplicar reglas por sector) y \textbf{orden} (menos tráfico de difusión)
+\parencite{ieee8021q}.
+
+\begin{longtable}{@{}C{1cm}>{\footnotesize}L{4cm}L{3.1cm}L{2.8cm}L{3.1cm}@{}}
+\caption{VLANs de la Planta Baja}\label{tab:vlans}\\
+\toprule
+\textbf{VLAN} & \textbf{Nombre} & \textbf{Departamento} & \textbf{Subred} & \textbf{Equipos} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{VLAN} & \textbf{Nombre} & \textbf{Departamento} & \textbf{Subred} & \textbf{Equipos} \\ \midrule
+\endhead
+21 & ADMINISTRACION & Administración & 192.168.21.0/24 & 4 PC + 1 impresora \\
+22 & MESA\_ENTRADA & Mesa de Entrada & 192.168.22.0/24 & 2 PC + 1 impresora \\
+23 & SEGURIDAD & Seguridad y Entrada & 192.168.23.0/24 & 2 PC \\
+24 & ARCHIVO & Archivo & 192.168.24.0/24 & 1 PC \\
+25 & MEDICINA\_LABORAL & Medicina Laboral & 192.168.25.0/24 & 2 PC + 1 impresora \\
+26 & DESPACHO & Despacho & 192.168.26.0/24 & 1 PC + 1 impresora \\
+27 & ASUNTOS\_LABORALES & Asuntos Laborales & 192.168.27.0/24 & 6 PC \\
+28 & WIFI & Wi-Fi de la planta & 192.168.28.0/24 & AP-PB-01 + clientes inalámbricos \\
+99 & GESTION & Administración del switch & 192.168.99.0/24 & SW-PB = 192.168.99.2 \\
+-- & (sin VLAN) & Sala de servidores & 192.168.10.0/24 & SRV-WEB = 192.168.10.10 \\
+\bottomrule
+\end{longtable}
+
+En cada VLAN la puerta de enlace es la \texttt{.1} y la impresora tiene la \texttt{.250}. En el router, cada VLAN
+tiene su grupo DHCP; se excluyen de la entrega automática las direcciones \texttt{.1}--\texttt{.9} (router y equipos
+de red) y \texttt{.250}--\texttt{.254} (impresoras). Cada PC recibe IP, máscara, puerta de enlace y el DNS
+192.168.10.10.
+
+\section{Puertos del switch}
+
+\begin{longtable}{@{}L{2.6cm}L{5.4cm}L{3.6cm}C{1.4cm}@{}}
+\caption{Asignación de puertos de SW-PB}\label{tab:pt-puertos}\\
+\toprule
+\textbf{Puerto} & \textbf{Boca del plano} & \textbf{Equipo} & \textbf{VLAN} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Puerto} & \textbf{Boca del plano} & \textbf{Equipo} & \textbf{VLAN} \\ \midrule
+\endhead
+Fa0/1--Fa0/4 & 1 · Administración, mesa de 4 & PC-PB-ADM-01 a 04 & 21 \\
+Fa0/5 & 2 · Administración, impresora & IMP-PB-ADM-01 & 21 \\
+Fa0/6 & 3 · Mesa de Entrada, impresora & IMP-PB-MES-01 & 22 \\
+Fa0/7 & 4 · Mesa de Entrada, escritorio izq. & PC-PB-MES-01 & 22 \\
+Fa0/8 & 5 · Mesa de Entrada, escritorio der. & PC-PB-MES-02 & 22 \\
+Fa0/9 & 6 · Seguridad y Entrada (izq.) & PC-PB-SEG-01 & 23 \\
+Fa0/10 & 7 · Archivo & PC-PB-ARC-01 & 24 \\
+Fa0/11 & 8 · Medicina Laboral, escritorio der. & PC-PB-MED-01 & 25 \\
+Fa0/12 & 9 · Medicina Laboral, escritorio izq. & PC-PB-MED-02 & 25 \\
+Fa0/13 & 10 · Medicina Laboral, impresora & IMP-PB-MED-01 & 25 \\
+Fa0/14 & 11 · Despacho, impresora & IMP-PB-DES-01 & 26 \\
+Fa0/15 & 12 · Despacho, escritorio & PC-PB-DES-01 & 26 \\
+Fa0/16--Fa0/19 & 13 · Asuntos Laborales, mesa de 4 & PC-PB-ASU-01 a 04 & 27 \\
+Fa0/20--Fa0/21 & 14 · Asuntos Laborales, mesa de 2 & PC-PB-ASU-05 y 06 & 27 \\
+Fa0/22 & 15 · Seguridad y Entrada (der.) & PC-PB-SED-01 & 23 \\
+Fa0/23 & -- (montado en el techo del pasillo) & AP-PB-01 & 28 \\
+Fa0/24 & -- & Reserva (apagado) & -- \\
+Gi0/1 & -- & Troncal a R-NUCLEO Gi0/0 & trunk \\
+\bottomrule
+\end{longtable}
+
+Los puertos de acceso tienen \texttt{spanning-tree portfast} para que las PCs tengan red apenas se conectan, y cada
+uno lleva una descripción con su número de boca para encontrarlo fácilmente en el rack.
+
+\section{Configuración}
+
+\subsection{Router de núcleo (extracto, se repite para cada VLAN)}
+\begin{lstlisting}[style=conf]
+hostname R-NUCLEO
+interface GigabitEthernet0/0
+ no shutdown
+interface GigabitEthernet0/0.21
+ description ADMINISTRACION
+ encapsulation dot1Q 21
+ ip address 192.168.21.1 255.255.255.0
+interface GigabitEthernet0/1
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ip dhcp excluded-address 192.168.21.1 192.168.21.9
+ip dhcp excluded-address 192.168.21.250 192.168.21.254
+ip dhcp pool VLAN21-ADMINISTRACION
+ network 192.168.21.0 255.255.255.0
+ default-router 192.168.21.1
+ dns-server 192.168.10.10
+\end{lstlisting}
+
+\subsection{Switch de la planta (extracto)}
+\begin{lstlisting}[style=conf]
+hostname SW-PB
+vlan 21
+ name ADMINISTRACION
+interface FastEthernet0/1
+ description Boca 1 Administracion mesa 4 - PC-PB-ADM-01
+ switchport mode access
+ switchport access vlan 21
+ spanning-tree portfast
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 21-28,99
+interface Vlan99
+ ip address 192.168.99.2 255.255.255.0
+ip default-gateway 192.168.99.1
+\end{lstlisting}
+
+\subsection{Servidor}
+SRV-WEB tiene la IP 192.168.10.10/24 con puerta de enlace 192.168.10.1, el servicio HTTP con una página de
+FIRULAIS y el servicio DNS con los registros \texttt{firulais.local} y \texttt{srv-web.firulais.local} apuntando a
+192.168.10.10.
+
+\section{Cómo funciona}
+\begin{description}
+  \item[Troncal 802.1Q.] El switch y el router están unidos por un solo cable que lleva todas las VLANs; cada
+        trama va «etiquetada» con el número de su VLAN.
+  \item[Router-on-a-stick.] El router tiene una sola interfaz física dividida en subinterfaces, una por VLAN. Así
+        es la puerta de enlace de todas y pasa el tráfico de un departamento a otro.
+  \item[DHCP.] El router reparte las direcciones automáticamente, cada VLAN con su propio grupo.
+  \item[DNS.] El servidor traduce el nombre \texttt{firulais.local} a su dirección IP.
+  \item[Wi-Fi.] El AP funciona como un puente: lo que llega por radio sale por su cable a la VLAN 28. Los equipos
+        inalámbricos quedan en su propia red, separados de los departamentos, y reciben IP del mismo DHCP del router.
+\end{description}
+
+\section{Cómo se armó}
+
+La topología no se dibujó a mano: la arma un script (\archivo{planta_baja.js}) que usa la API de scripting de Packet
+Tracer (\emph{File Script Module}). El script crea los dispositivos, los cables y las notas, carga la configuración
+IOS del router y del switch, y configura las PCs, las impresoras y el servidor. Así la simulación coincide
+exactamente con el plano y se puede rehacer en cualquier momento:
+
+\begin{enumerate}
+  \item Abrir Packet Tracer y crear un archivo nuevo.
+  \item \textbf{Extensions $\rightarrow$ Scripting $\rightarrow$ Edit File Script Module\ldots}
+  \item Pestaña \textbf{General}: en \emph{Security Privileges} marcar todos los privilegios.
+  \item Pestaña \textbf{Script Engine}: seleccionar \texttt{main.js}, borrar su contenido y pegar
+        \archivo{planta_baja.js}.
+  \item \textbf{Run File}. La red aparece armada; a los 25 segundos aparece una nota con el autochequeo del DHCP.
+  \item En Packet Tracer 9 las PCs quedan con 0.0.0.0 aunque piden DHCP: en cada PC, \textbf{Desktop
+        $\rightarrow$ IP Configuration $\rightarrow$ DHCP}, y toma enseguida la IP de su VLAN.
+  \item Borrar el código de \texttt{main.js} (para que el \archivo{.pkt} no pida permisos al abrirse) y guardar.
+\end{enumerate}
+
+El punto de acceso se agregó después con un segundo script, \archivo{agregar_ap.js}, que se corre igual sobre el
+\archivo{.pkt} ya armado: crea la VLAN 28 en el router (subinterfaz y DHCP) y en el switch, habilita Fa0/23 y agrega
+el AP y la tablet. El SSID y la clave se cargan en \textbf{AP-PB-01 $\rightarrow$ Config $\rightarrow$ Port 1}
+(SSID \texttt{FIRULAIS-PB}, \emph{WPA2-PSK}) y en \textbf{TAB-PB-01 $\rightarrow$ Config $\rightarrow$ Wireless0}
+(mismos datos y \emph{DHCP}).
+
+\section{Pruebas}
+
+\begin{longtable}{@{}C{0.6cm}L{4.4cm}L{3.8cm}L{5.4cm}@{}}
+\caption{Pruebas de la simulación}\label{tab:pt-pruebas}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Dónde} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Dónde} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & \texttt{ipconfig} & PC-PB-ADM-01 & \ok{} IP 192.168.21.10, gateway .21.1, DNS 192.168.10.10 \\
+2 & \texttt{ping 192.168.21.1} & PC-PB-ADM-01 & \ok{} Responde su puerta de enlace \\
+3 & \texttt{ping 192.168.21.250} & PC-PB-ADM-01 & \ok{} Responde la impresora de su VLAN \\
+4 & \texttt{ping} a una PC de la VLAN 27 & PC-PB-ADM-01 & \ok{} Responde a través del router \\
+5 & \texttt{ping 192.168.10.10} & Cualquier PC & \ok{} Llega a la sala de servidores \\
+6 & \texttt{http://firulais.local} & Navegador de una PC & \ok{} Se ve la página (DNS + HTTP) \\
+7 & \texttt{show vlan brief} & SW-PB & VLANs 21--28 y 99 con sus puertos \\
+8 & \texttt{show interfaces trunk} & SW-PB & \ok{} Gi0/1 en modo troncal \\
+9 & \texttt{show ip dhcp binding} & R-NUCLEO & \ok{} Las PCs con su IP asignada \\
+10 & \texttt{show ip interface brief} & R-NUCLEO & \ok{} Subinterfaces .21 a .28 y .99 \emph{up/up} \\
+11 & \texttt{ipconfig} en la tablet & TAB-PB-01 & IP 192.168.28.x por Wi-Fi, gateway .28.1 \\
+12 & \texttt{ping 192.168.10.10} y \texttt{http://firulais.local} & TAB-PB-01 & Llega al servidor por Wi-Fi \\
+\bottomrule
+\end{longtable}
+
+\pendiente{capturas de las pruebas 1, 4, 6, 7, 8, 11 y 12 desde Packet Tracer.}
+
+\nota{En la simulación aplicamos la segmentación \textbf{por departamento} que pide la consigna. En el inventario
+del sistema web se usa una subred por planta, por eso esas direcciones no coinciden con las de esta simulación.}

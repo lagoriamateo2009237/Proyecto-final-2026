@@ -1,0 +1,97 @@
+% ============================================================
+\chapter{Glosario}\label{cap:glosario}
+% Punto 19 de la consigna
+% ============================================================
+
+\begin{longtable}{@{}L{3.6cm}L{10.8cm}@{}}
+\caption{Glosario de términos técnicos}\label{tab:glosario}\\
+\toprule
+\textbf{Término} & \textbf{Significado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Término} & \textbf{Significado} \\ \midrule
+\endhead
+\midrule \multicolumn{2}{r@{}}{\small\itshape continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Access point (AP) & Punto de acceso: equipo que conecta los dispositivos inalámbricos (Wi-Fi) a la red cableada \\
+Agente de IA & Programa que usa un modelo de lenguaje para realizar una tarea de forma autónoma \\
+API & \emph{Application Programming Interface}: la «puerta» por la que un programa le pide datos o acciones a otro \\
+API REST & Estilo de API que usa los métodos de HTTP (GET, POST, PUT, DELETE) sobre direcciones (rutas) \\
+Asterisk & Software libre de central telefónica (PBX) para telefonía IP \\
+Boca & Punto de red en la pared (\emph{jack} RJ45) donde se conecta un equipo \\
+Buzón de voz & Servicio de la central que graba un mensaje cuando el interno no atiende \\
+Cableado estructurado & Sistema normalizado de cables, bocas, patcheras y racks que lleva la red a cada puesto \\
+Canalización / cable canal & Conducto por donde pasan los cables por la pared \\
+CentOS Stream & Distribución Linux de la familia Red Hat; la usamos en el servidor de correo \\
+Certificado TLS & Archivo que identifica a un servidor y permite cifrar la conexión con él \\
+Chroot (jaula) & Encierra a un usuario en una carpeta: para él, esa carpeta es la raíz del disco \\
+Clúster & Grupo de servidores que trabajan juntos para dar alta disponibilidad: si uno falla, otro sigue \\
+Códec & Algoritmo que comprime y descomprime la voz o el video (por ejemplo G.711 ulaw/alaw) \\
+Consulta preparada & Consulta SQL en la que los datos van separados del código; evita la inyección SQL \\
+CSRF & \emph{Cross-Site Request Forgery}: ataque en el que otra página hace acciones en nombre del usuario; se evita con un token \\
+CSS & Lenguaje que define el aspecto de una página web \\
+Despliegue & Proceso de instalar un sistema en el servidor donde lo usarán los usuarios \\
+DHCP & Servicio que asigna direcciones IP automáticamente a los equipos \\
+Diagrama entidad-relación & Dibujo de las tablas de una base de datos y de cómo se relacionan \\
+DNS & Servicio que traduce nombres (como \texttt{firulais.local}) a direcciones IP \\
+Dovecot & Servidor IMAP: guarda las casillas y deja que los clientes lean su correo \\
+fail2ban & Programa que bloquea las IP que fallan muchas veces al iniciar sesión \\
+Firewall & Equipo o programa que decide qué conexiones se permiten y cuáles se bloquean \\
+firewalld & Firewall de las distribuciones Red Hat/CentOS; se administra por servicios y zonas \\
+Front Controller & Punto de entrada único por el que pasan todos los pedidos de una aplicación web \\
+FTP / FTPS & Protocolo para transferir archivos; FTPS es FTP cifrado con TLS \\
+Gateway (puerta de enlace) & Equipo por el que salen los paquetes hacia otras redes \\
+HTML & Lenguaje de marcado que define la estructura y el contenido de una página web \\
+HTTP / HTTPS & Protocolo de la web; HTTPS es la versión cifrada con TLS \\
+IMAP / IMAPS & Protocolo para leer el correo dejando los mensajes en el servidor; IMAPS es su versión cifrada (puerto 993) \\
+Interno (extensión) & Número de teléfono interno de la central (por ejemplo 101) \\
+Inyección SQL & Ataque que mete código SQL en un formulario; se evita con consultas preparadas \\
+JavaScript & Lenguaje que se ejecuta en el navegador y hace la página interactiva \\
+JSON & Formato de texto para intercambiar datos entre programas \\
+Kickstart & Archivo con las respuestas del instalador de CentOS para instalar el sistema sin intervención \\
+LAN / WAN & Red local de la empresa / red externa (Internet) \\
+Maildir & Formato de casilla en el que cada mensaje es un archivo dentro de la carpeta del usuario \\
+Máquina virtual & Computadora simulada por software dentro de otra (con VirtualBox) \\
+MariaDB & Motor de base de datos relacional libre, compatible con MySQL \\
+Modo pasivo (FTP) & El cliente abre la conexión de datos hacia un puerto que le indica el servidor \\
+Modo puente & Configuración de red de una VM que le da una IP propia en la red real \\
+MTA & \emph{Mail Transfer Agent}: programa que recibe y reenvía el correo entre servidores (en nuestro caso, Postfix) \\
+MVC & Patrón Modelo--Vista--Controlador: separa datos, pantallas y lógica de cada pedido \\
+NAT & Traducción de direcciones: muchos equipos internos salen a Internet con una sola IP pública \\
+netplan & Herramienta de Ubuntu para configurar la red con archivos YAML \\
+NGINX & Servidor web que recibe los pedidos HTTP \\
+Patchera (\emph{patch panel}) & Panel del rack donde terminan los cables de las bocas \\
+PDO & \emph{PHP Data Objects}: forma de PHP de conectarse a bases de datos \\
+pfSense & Sistema operativo de firewall y router basado en FreeBSD \\
+PHP / PHP-FPM & Lenguaje que se ejecuta en el servidor / servicio que ejecuta PHP cuando NGINX se lo pide \\
+PJSIP & Módulo de Asterisk que implementa el protocolo SIP \\
+Port forward & Regla del firewall que redirige un puerto externo a un equipo interno \\
+Postfix & Servidor SMTP (MTA) libre: recibe, entrega y reenvía el correo \\
+PuTTY & Cliente SSH para Windows \\
+Rack & Gabinete normalizado donde se montan switches, patcheras y servidores \\
+Router & Equipo que conecta redes distintas y decide por dónde va cada paquete \\
+Router-on-a-stick & Un router con una sola interfaz física dividida en subinterfaces, una por VLAN \\
+RTP & Protocolo que transporta el audio de una llamada IP \\
+SASL & Mecanismo de autenticación: Postfix le pregunta a Dovecot si el usuario y la contraseña son válidos \\
+SELinux & Control de acceso obligatorio de Linux: limita qué archivos puede usar cada servicio aunque sea root \\
+SHA-256 & Función que calcula una «huella» de un archivo: si cambia un byte, cambia la huella \\
+SIP & Protocolo que establece, modifica y termina las llamadas de telefonía IP \\
+SMTP / submission & Protocolo para enviar correo (puerto 25 entre servidores; 587, con usuario y TLS, para los clientes) \\
+Softphone & Programa que funciona como teléfono IP en una PC o celular \\
+SSH & Protocolo para administrar un servidor de forma remota y cifrada \\
+Switch & Equipo que conecta los dispositivos de una red local \\
+TLS & Protocolo que cifra las comunicaciones (el de \texttt{https}) \\
+Transacción & Grupo de operaciones en la base que se hacen todas juntas o ninguna \\
+Troncal (802.1Q) & Enlace que transporta varias VLANs por un mismo cable, etiquetando cada trama \\
+Túnel (ngrok) & Conexión que publica en Internet un servicio de la red local \\
+UFW & \emph{Uncomplicated Firewall}: firewall de Ubuntu \\
+UTP Cat6 & Cable de red de pares trenzados sin blindaje, categoría 6 \\
+VLAN & Red local virtual: divide un switch en varias redes separadas \\
+VoIP & Voz sobre IP: telefonía que viaja por la red de datos \\
+Volcado (\emph{dump}) & Copia de toda una base de datos en un archivo SQL \\
+vsftpd & Servidor FTP de Linux (\emph{Very Secure FTP Daemon}) \\
+Webhook & Aviso HTTP automático que un servicio le manda a otro cuando ocurre algo \\
+XAMPP & Paquete que instala Apache, MariaDB y PHP en una PC para desarrollar \\
+\end{longtable}

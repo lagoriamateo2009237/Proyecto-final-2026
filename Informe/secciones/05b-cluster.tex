@@ -1,0 +1,86 @@
+% ============================================================
+\chapter{Clúster de Windows Server}\label{cap:cluster}
+% Punto 9 de la consigna
+% ============================================================
+
+\section{Arquitectura del clúster}
+
+El clúster de failover \textbf{CLUS-FIRULAIS} está formado por dos servidores miembros del dominio
+y un servidor de almacenamiento compartido:
+
+\begin{table}[H]
+\centering
+\caption{Máquinas del clúster}\label{tab:cluster-vms}
+\begin{tabular}{@{}L{2.6cm}L{3.4cm}C{1.6cm}L{6.8cm}@{}}
+\toprule
+\textbf{VM} & \textbf{SO} & \textbf{IP} & \textbf{Rol} \\ \midrule
+SRV-DC01 & Windows Server 2022 Core & .10 & Controlador de dominio (no es nodo del clúster) \\
+SRV-DC02 & Windows Server 2022 Core & .11 & Nodo 1 del clúster \\
+SRV-CL01 & Windows Server 2022 Core & .21 & Nodo 2 del clúster \\
+SRV-STG  & Ubuntu Server 26.04      & .12 & Target iSCSI (LIO / targetcli), LUN de 40 GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La IP virtual del clúster es \textbf{192.168.10.55} (el enunciado ejemplifica \texttt{.50}; se
+documenta el cambio y la justificación de nombres). \textbf{SRV-DC01 no se usa como nodo}: es el
+DC del punto 8 y quedó con el servicio de clúster dañado tras una prueba previa; además, la
+práctica recomendada es no mezclar el rol de controlador de dominio con nodo de clúster.
+
+\figura[0.95]{cluster-arquitectura}{Arquitectura del clúster CLUS-FIRULAIS: dominio, nodos, VIP, almacenamiento iSCSI y cliente}
+
+\section{Almacenamiento compartido: iSCSI con reservas SCSI-3}
+
+El disco del clúster es un LUN iSCSI de 40 GB servido por \textbf{LIO/targetcli} en SRV-STG. El
+detalle clave del punto es que el failover clustering de Windows usa \textbf{reservas persistentes
+SCSI-3} y pide que sobrevivan a un corte (\emph{APTPL}): sin el directorio de persistencia del
+target, las reservas no se guardan y el disco del clúster queda en estado \emph{Failed} aunque el
+LUN se vea correctamente.
+
+\begin{lstlisting}[style=consola]
+# en SRV-STG (root)
+targetcli /backstores/block create name=disk1 dev=/dev/sdb
+targetcli /iscsi create iqn.2026-11.local.firulais:stg
+targetcli /iscsi/iqn.2026-11.local.firulais:stg/tpg1/luns create /backstores/block/disk1
+mkdir -p /etc/rtslib-fb-target/pr      # imprescindible para SCSI-3 PR (APTPL)
+targetcli saveconfig
+\end{lstlisting}
+
+En cada nodo se habilita el iniciador iSCSI, se conecta el target de forma persistente y el disco
+aparece como \emph{LIO-ORG disk1} de 40 GB. El particionado y formateo NTFS se hace solo en el
+primer nodo (el disco queda offline para que lo gestione el clúster).
+
+\section{Rol, validación y creación del clúster}
+
+Se instaló la característica \textbf{Failover-Clustering} en ambos nodos y se ejecutó el asistente
+de validación:
+
+\begin{lstlisting}[style=consola]
+Install-WindowsFeature Failover-Clustering -IncludeManagementTools
+Test-Cluster -Node SRV-DC02,SRV-CL01        # ClusterConditionallyApproved
+New-Cluster -Name CLUS-FIRULAIS -Node SRV-DC02,SRV-CL01 -StaticAddress 192.168.10.55
+\end{lstlisting}
+
+La validación devolvió \textbf{\emph{ClusterConditionallyApproved}}: aprobado con avisos de
+quórum (un testigo sería recomendable en producción), estado de recursos y nivel de
+actualizaciones, y un error esperado en las pruebas de red por usar una única red del laboratorio.
+
+\section{Disco de clúster, CSV y réplica DFS}
+
+Se habilitaron los \textbf{volúmenes compartidos de clúster (CSV)}: el LUN queda como
+\texttt{C:\textbackslash ClusterStorage\textbackslash Volume1} accesible por ambos nodos
+simultáneamente.
+
+Para la réplica de datos entre nodos se usó \textbf{DFS Replication} (grupo
+\texttt{RG-FIRULAIS} sobre \texttt{C:\textbackslash ReplicaFIRULAIS\textbackslash Datos}), porque
+\emph{Storage Replica} no está disponible en Windows Server Standard Evaluation; el enunciado
+admite DFS-R como alternativa.
+
+\section{Prueba de failover}
+
+Se movió el rol del CSV al segundo nodo y se detuvo un nodo: el volumen siguió online en el
+sobreviviente y los servicios continuaron, cumpliendo el objetivo del punto.
+
+\figura[0.85]{cluster-csv}{Clúster CLUS-FIRULAIS con el volumen CSV online}
+
+\figura[0.85]{cluster-failover}{Prueba de failover: el nodo detenido y el volumen operativo en el sobreviviente}

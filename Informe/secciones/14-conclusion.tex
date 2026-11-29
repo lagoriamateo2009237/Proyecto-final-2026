@@ -1,0 +1,41 @@
+% ============================================================
+\chapter{Conclusión}\label{cap:conclusion}
+% ============================================================
+
+El Trabajo Final nos puso en el rol de una empresa de servicios informáticos que tiene que resolver, de punta a
+punta, la informatización de un edificio nuevo. Lo que más destacamos es que \textbf{todas las partes salieron de
+un mismo dato de entrada}, el plano del edificio, y quedaron conectadas entre sí: las 86 bocas que medimos sobre el
+plano son las que presupuestamos, las que simulamos en Packet Tracer (Planta Baja) y los equipos que carga el
+sistema web, que a su vez está publicado en los servidores que instalamos.
+
+Los puntos más relevantes del trabajo fueron:
+
+\begin{itemize}
+  \item \textbf{Medir en lugar de estimar.} Medir cada cable sobre el plano a escala dio 1.095~m en planta y
+        1.354~m a comprar, un 12,5\,\% menos que la fórmula de estimación. Con un plano real, la medición es más
+        precisa y más barata.
+  \item \textbf{Segmentar la red.} Una VLAN por departamento separa el tráfico de cada sector y permite aplicar
+        reglas por sector; el router de núcleo hace de puerta de enlace y de servidor DHCP de todas.
+  \item \textbf{Un servicio por servidor.} Separar la base de datos del servidor web, y cada servicio en su propia
+        máquina, hace que un problema en uno no arrastre a los demás. La base de datos solo acepta al servidor web.
+  \item \textbf{Seguridad por capas.} En cada servidor aplicamos el mismo esquema: firewall cerrado por defecto,
+        administración solo por SSH, root sin acceso remoto, protocolos cifrados (TLS en el FTP) y fail2ban contra
+        los ataques de contraseña, y por encima un firewall perimetral.
+  \item \textbf{Repetibilidad.} Instalar con scripts y documentar cada comando permite reconstruir cualquier
+        servidor de forma idéntica, que es lo que necesita una empresa real.
+  \item \textbf{Software propio con buenas prácticas.} El sistema web respeta el patrón MVC de la cátedra, controla
+        los permisos en el servidor, y lo validamos con pruebas automáticas antes de publicarlo.
+  \item \textbf{IA aplicada a una tarea concreta.} El agente con Hermes muestra cómo integrar un modelo de lenguaje
+        en un flujo real (correo $\rightarrow$ resumen $\rightarrow$ mensaje), y que lo importante no es solo que
+        funcione sino cuidar los secretos, limitar lo que puede hacer el agente y que no dependa de que alguien lo
+        esté mirando.
+\end{itemize}
+
+También aprendimos de los problemas: la falta de memoria de la PC con varias máquinas virtuales, el cambio de red a
+mitad del proyecto y las descargas lentas nos obligaron a planificar mejor el orden de las tareas y a dejar todo
+documentado para poder retomarlo.
+
+Como próximos pasos para completar la infraestructura de FIRULAIS quedan los servidores de Windows Server con
+Active Directory y su clúster, el correo y Samba sobre CentOS, el clúster de base de datos con balanceador, y los
+planes de mantenimiento preventivo, correctivo y de copias de seguridad, para los que el sistema web ya ofrece el
+registro de equipos, incidencias, repuestos y mantenimientos.

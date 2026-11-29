@@ -1,0 +1,201 @@
+% ============================================================
+\chapter{Firewall perimetral: SRV-FW con pfSense}\label{cap:firewall}
+% Punto 12 de la consigna
+% ============================================================
+
+\section{Objetivo}
+
+Cada servidor ya tiene su propio firewall (UFW), pero la empresa necesita además un \textbf{firewall perimetral}:
+un equipo en el borde de la red que separa la red interna de FIRULAIS de Internet, decide qué tráfico entra y sale,
+y hace la traducción de direcciones (NAT) para que todas las PCs salgan a Internet. De las opciones de la consigna
+(Mikrotik, IPCop, Coyote o pfSense) elegimos \textbf{pfSense CE}: es libre, está basado en FreeBSD, se administra
+desde un panel web y es el más usado y documentado de los cuatro \parencite{pfsense-docs}.
+
+\section{Diseño}
+
+El firewall tiene \textbf{dos placas de red}: una hacia afuera (WAN) y otra hacia la red interna (LAN). Todo el
+tráfico entre las dos redes pasa obligatoriamente por él.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=azulf,fill=azulc,rounded corners=3pt,align=center,font=\small,minimum height=1.2cm},
+  ext/.style={caja,fill=grisf,draw=gray},
+  flecha/.style={thick,azulf}]
+  \node[ext,text width=2.4cm] (inet) {Internet\\(router de la red)};
+  \node[caja,right=2.2cm of inet,text width=3cm] (fw) {\textbf{SRV-FW}\\pfSense CE};
+  \node[ext,right=2.2cm of fw,text width=3cm] (cli) {Clientes LAN\\192.168.30.100--199\\(DHCP)};
+  \draw[flecha] (inet) -- node[above,font=\scriptsize]{WAN: em0} node[below,font=\scriptsize]{DHCP (192.168.20.238)} (fw);
+  \draw[flecha] (fw) -- node[above,font=\scriptsize]{LAN: em1} node[below,font=\scriptsize]{192.168.30.1/24} (cli);
+\end{tikzpicture}
+\caption{Ubicación del firewall entre la red externa y la red interna}\label{fig:fw-diseno}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Máquina virtual de SRV-FW}\label{tab:vm-fw}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\ \midrule
+Nombre de la VM & SRV-FW \\
+Sistema operativo & pfSense CE 2.7.2 (FreeBSD 14) \\
+Memoria RAM / procesadores / disco & 1 GB / 1 / 8 GB \\
+Placa 1 (WAN, \texttt{em0}) & Modo puente sobre la placa Wi-Fi · IP por DHCP del router (en la prueba: 192.168.20.238) \\
+Placa 2 (LAN, \texttt{em1}) & Red interna de VirtualBox \texttt{firulais-lan} · 192.168.30.1/24 \\
+DHCP en la LAN & 192.168.30.100 a 192.168.30.199 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En VirtualBox, la \textbf{red interna} (\emph{intnet}) es un switch virtual que solo conecta a las máquinas
+virtuales que estén enchufadas a él: así la LAN queda realmente detrás del firewall, sin otra salida.
+
+\nota{\textbf{WAN por DHCP.} Durante el trabajo la PC cambió de red Wi-Fi (de 10.0.0.0/24 a 192.168.20.0/24). Por eso
+dejamos la WAN del firewall tomando su dirección por DHCP del router: así funciona en cualquier red sin reconfigurarlo.
+En la red definitiva de la empresa la WAN lleva la IP fija que asigne el proveedor de Internet.}
+
+\section{Instalación}
+
+\begin{enumerate}
+  \item Descargamos la imagen \archivo{pfSense-CE-2.7.2-RELEASE-amd64.iso.gz} del sitio oficial de Netgate y
+        comprobamos su huella SHA-256 con la publicada (\texttt{883fb7bc\ldots{}b7cd9e4}): coinciden.
+  \item Creamos la VM con las dos placas (\cref{tab:vm-fw}) y arrancamos desde la imagen.
+  \item En el instalador: aceptar el aviso de derechos de autor $\rightarrow$ \emph{Install} $\rightarrow$
+        \emph{Auto (UFS)} (UFS usa menos memoria que ZFS, importante con 1~GB) $\rightarrow$ \emph{Entire Disk}
+        $\rightarrow$ esquema MBR $\rightarrow$ \emph{Finish} $\rightarrow$ \emph{Commit}. Al terminar, quitar la
+        imagen y reiniciar.
+  \item En el primer arranque pfSense detecta las placas y asigna \texttt{em0} como WAN (DHCP) y \texttt{em1} como LAN.
+\end{enumerate}
+
+\section{Configuración}
+
+\subsection{Interfaces y DHCP de la LAN (consola, opción 2)}
+
+\begin{lstlisting}[style=salida]
+Enter an option: 2                         (Set interface(s) IP address)
+Enter the number of the interface: 2       (LAN)
+Configure IPv4 address LAN interface via DHCP? n
+Enter the new LAN IPv4 address: 192.168.30.1
+Enter the new LAN IPv4 subnet bit count: 24
+Configure IPv6 address LAN interface via DHCP6? n
+Do you want to enable the DHCP server on LAN? y
+Enter the start address of the IPv4 client address range: 192.168.30.100
+Enter the end address of the IPv4 client address range: 192.168.30.199
+Do you want to revert to HTTP as the webConfigurator protocol? n
+\end{lstlisting}
+
+\figura[0.8]{fw-02-consola-interfaces}{Consola de pfSense: WAN \texttt{em0} por DHCP y LAN \texttt{em1} con
+192.168.30.1/24}
+
+\subsection{Administración remota}
+
+Activamos SSH (opción 14 de la consola) con autenticación por \textbf{clave pública}, y lo permitimos en la WAN
+\textbf{solo desde la PC de administración}. El panel web (HTTPS) queda accesible desde la LAN y, para el
+laboratorio, desde la red WAN.
+
+\subsection{Reglas y NAT}
+
+Las reglas de prueba se cargaron con un script en PHP que usa las funciones de configuración de pfSense
+(\archivo{firulais-fw.php}, \cref{anx:scripts}). Lo mismo se puede hacer desde el panel web en
+\emph{Firewall $\rightarrow$ Rules} y \emph{Firewall $\rightarrow$ NAT}.
+
+\begin{longtable}{@{}L{1.4cm}L{1.6cm}L{5cm}L{6.2cm}@{}}
+\caption{Reglas configuradas en el firewall}\label{tab:fw-reglas}\\
+\toprule
+\textbf{Interfaz} & \textbf{Acción} & \textbf{Qué} & \textbf{Para qué} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Interfaz} & \textbf{Acción} & \textbf{Qué} & \textbf{Para qué} \\ \midrule
+\endhead
+WAN & Bloquear & Todo lo que entra (política por defecto) & Nadie de afuera llega a la red interna si no hay una regla que lo permita \\
+WAN & Permitir & TCP 443 desde la red WAN hacia el firewall & Panel web de administración (solo laboratorio) \\
+WAN & Permitir & TCP 22 desde la PC de administración & Administrar el firewall por SSH \\
+WAN & Reenviar (NAT) & TCP 2222 del firewall $\rightarrow$ 192.168.30.100:22 & Publicar un servicio interno hacia afuera (\emph{port forward}) \\
+LAN & Bloquear y registrar & ICMP (ping) de la LAN hacia 1.1.1.1 & Regla de prueba para demostrar un bloqueo con registro \\
+LAN & Permitir & Todo desde la LAN (regla por defecto) & Las PCs de la empresa salen a Internet \\
+WAN & NAT de salida & 192.168.30.0/24 $\rightarrow$ IP de la WAN & Todas las PCs salen a Internet con la única IP del firewall \\
+\bottomrule
+\end{longtable}
+
+\figura[0.8]{fw-03-reglas}{Reglas cargadas en el filtro de paquetes (\texttt{pfctl -sr}): el bloqueo de prueba, el
+permiso por defecto de la LAN, los accesos de administración y la política por defecto que bloquea todo lo demás}
+
+\subsection{Resolución de nombres}
+
+El resolvedor DNS de pfSense (Unbound) quedó en \textbf{modo reenvío}: les responde a las PCs de la LAN y le pregunta
+al DNS del router. En modo resolvedor completo no funcionaba en esta red por dos motivos que encontramos:
+
+\begin{itemize}
+  \item intentaba consultar los servidores raíz por IPv6, y la red de pruebas no tiene IPv6;
+  \item pfSense 2.7.2 (de 2023) trae la clave de firma raíz de DNSSEC de 2017, y en octubre de 2026 la raíz pasó a
+        firmar con la clave nueva (KSK-2024), así que la validación fallaba. En el laboratorio desactivamos la
+        validación DNSSEC; en producción corresponde actualizar pfSense a una versión que incluya la clave nueva.
+\end{itemize}
+
+\section{Pruebas de funcionamiento (punto 12.b)}
+
+Como cliente de la LAN usamos SRV-FTP, al que le agregamos una segunda placa conectada a la red interna
+\texttt{firulais-lan} configurada por DHCP (\archivo{/etc/netplan/61-lan-prueba.yaml}). Durante las pruebas todo su
+tráfico salía por el firewall.
+
+\figura[0.85]{fw-01-cliente-dhcp}{El cliente de la LAN recibió por DHCP la dirección 192.168.30.100 y la ruta por
+defecto hacia el firewall (192.168.30.1)}
+
+\begin{longtable}{@{}C{0.6cm}L{5cm}L{8.8cm}@{}}
+\caption{Pruebas del firewall}\label{tab:fw-pruebas}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & DHCP en la LAN & \ok{} El cliente recibió 192.168.30.100 y aparece en las concesiones del firewall con el nombre \texttt{srv-ftp} \\
+2 & Ping del cliente a la puerta de enlace (192.168.30.1) & \ok{} 3/3 respuestas, 0,47 ms \\
+3 & Salida a Internet por NAT (ping a 8.8.8.8) & \ok{} 10/10 respuestas, unos 44 ms \\
+4 & Trazado de IP desde el cliente & \ok{} Primer salto 192.168.30.1 (firewall), segundo 192.168.20.1 (router) \\
+5 & Resolución DNS a través del firewall & \ok{} \texttt{www.google.com} resuelto por 192.168.30.1 \\
+6 & Navegación web (HTTPS) desde el cliente & \ok{} Respuestas \texttt{HTTP 200} (ver la nota sobre la red Wi-Fi) \\
+7 & Regla de bloqueo: ping del cliente a 1.1.1.1 & \ok{} 100\,\% de paquetes perdidos y cada intento queda en el registro del firewall; HTTPS al mismo destino sí funciona (\texttt{HTTP 301}), porque solo se bloqueó ICMP \\
+8 & Ping desde afuera (WAN) al firewall & \ok{} Sin respuesta: bloqueado por la política por defecto \\
+9 & HTTP (puerto 80) desde afuera & \ok{} Bloqueado y registrado (\emph{Connection timed out}) \\
+10 & Panel web HTTPS desde la red WAN & \ok{} \texttt{HTTP 200} (permitido por regla) \\
+11 & Reenvío de puertos: SSH al puerto 2222 del firewall & \ok{} Se abre la sesión en el cliente interno: \texttt{SSH\_CONNECTION = 192.168.20.228 \ldots{} 192.168.30.100 22} \\
+\bottomrule
+\end{longtable}
+
+\figura[0.8]{fw-04-nat-y-dhcp}{Reenvío de puertos, NAT de salida de la LAN, concesión DHCP del cliente y sus
+conexiones activas}
+\figura[0.8]{fw-05-registro-bloqueos}{Registro del firewall: los pings bloqueados a 1.1.1.1 desde la LAN y los
+intentos de conexión al puerto 80 bloqueados en la WAN}
+
+\nota{\textbf{Sobre la red Wi-Fi de pruebas.} En 10 intentos de abrir \url{https://www.google.com}, la PC conectada
+directamente a la red Wi-Fi tuvo 9 aciertos y el cliente detrás del firewall 5, mientras que el ping funcionó 10 de
+10. La propia PC, sin pfSense, no podía abrir algunos sitios: el rechazo venía de un equipo del proveedor de Internet
+(\emph{ICMP host unreachable} desde 10.18.18.44). Parte de las pérdidas se suman al hacer doble NAT sobre un puente de
+VirtualBox por Wi-Fi. Además desactivamos la descarga de sumas de verificación (\emph{checksum offload}) en las placas
+virtuales, un problema conocido de pfSense en VirtualBox. En una red cableada estas pérdidas no deberían aparecer.}
+
+\pendiente{desde el navegador de una PC: el panel de pfSense (\emph{Dashboard}), \emph{Firewall $\rightarrow$ Rules}
+(WAN y LAN), \emph{Firewall $\rightarrow$ NAT $\rightarrow$ Port Forward} y \emph{Status $\rightarrow$ System Logs
+$\rightarrow$ Firewall}.}
+
+\section{Seguridad del propio firewall}
+
+\begin{itemize}
+  \item \textbf{Cambiar la contraseña del usuario \texttt{admin}} del panel web en el primer ingreso
+        (\emph{System $\rightarrow$ User Manager}); la de fábrica es pública.
+  \item En producción, el panel web y SSH \textbf{solo desde la LAN} (o una VPN): borrar las reglas de laboratorio de la
+        WAN.
+  \item Mantener pfSense actualizado (\emph{System $\rightarrow$ Update}).
+\end{itemize}
+
+\section{Comandos útiles (consola, opción 8)}
+
+\begin{lstlisting}[style=consola]
+pfctl -sr                    # reglas cargadas
+pfctl -sn                    # reglas de NAT
+pfctl -ss                    # conexiones activas (estados)
+tail -f /var/log/filter.log  # registro del firewall en vivo
+cat /var/dhcpd/var/db/dhcpd.leases   # concesiones DHCP
+\end{lstlisting}
+

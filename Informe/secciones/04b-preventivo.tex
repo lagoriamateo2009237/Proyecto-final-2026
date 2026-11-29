@@ -1,0 +1,48 @@
+% ============================================================
+\chapter{Mantenimiento preventivo}\label{cap:preventivo}
+% Punto 4 de la consigna
+% ============================================================
+
+\section{Objetivo y metas}
+
+Establecer un plan de mantenimiento preventivo para las \textbf{300 computadoras de escritorio}
+de FIRULAIS SRL que permita conservar su funcionamiento, prevenir fallas y prolongar la vida útil
+de los equipos. Las metas son: registrar la totalidad de las computadoras en la planilla,
+realizar las revisiones con una frecuencia trimestral por equipo, mantener actualizados el
+sistema operativo, los controladores y el antivirus, reducir las fallas y los tiempos de
+inactividad, y contar con un registro histórico por equipo.
+
+\section{Metodología de trabajo}
+
+El mantenimiento se encaró de manera planificada y periódica, con una frecuencia \textbf{trimestral
+(cada 90 días) por puesto}. Cada intervención sigue cuatro etapas:
+
+\begin{enumerate}
+  \item \textbf{Planificación:} consultar en la planilla la fecha probable del próximo mantenimiento de cada equipo y agrupar las visitas por piso y departamento.
+  \item \textbf{Preparación:} coordinar el acceso al puesto con el responsable del área y preparar los elementos de limpieza y verificación.
+  \item \textbf{Ejecución:} con el equipo apagado y desconectado, revisar el estado físico (carcasa, ventiladores, cables y conectores), retirar el polvo con aire comprimido y brocha antiestática, verificar ventilación y temperaturas, comprobar actualizaciones del sistema operativo y del antivirus, revisar el espacio libre en disco, la fecha y hora del sistema, y hacer pruebas de encendido y conectividad.
+  \item \textbf{Registro:} cargar en la planilla la fecha real de la intervención y las observaciones; la fecha probable del próximo mantenimiento se calcula automáticamente sumando 90 días.
+\end{enumerate}
+
+\section{Registro de las computadoras}
+
+Todas las computadoras se registran en \archivo{Inventario\_Mantenimiento\_Preventivo.xlsx}. Cada
+fila corresponde a un equipo identificado por piso, departamento y oficina, con estos datos:
+
+\begin{table}[H]
+\centering
+\caption{Campos del inventario de mantenimiento preventivo}\label{tab:inv-prev}
+\begin{tabular}{@{}L{5.2cm}L{9.2cm}@{}}
+\toprule
+\textbf{Campo} & \textbf{Contenido} \\ \midrule
+Piso / departamento / oficina & Ubicación física del puesto \\
+Año de fabricación & Antigüedad del equipo \\
+Fecha del último mantenimiento & De la última intervención registrada \\
+Observaciones & Estado, fallas detectadas, reemplazos \\
+Próximo mantenimiento & Fecha probable (último mantenimiento + 90 días) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\nota{El inventario completo se entrega como \archivo{Inventario\_Mantenimiento\_Preventivo.xlsx} y el
+manual detallado como \archivo{Manual\_Mantenimiento\_Preventivo\_CTM.pdf} (Anexo \ref{anx:manuales}).}

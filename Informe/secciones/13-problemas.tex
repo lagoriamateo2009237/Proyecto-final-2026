@@ -1,0 +1,63 @@
+% ============================================================
+\chapter{Problemas encontrados y soluciones aplicadas}\label{cap:problemas}
+% ============================================================
+
+Como empresa de servicios, documentamos cada problema que apareció durante el proyecto, su causa y la solución que
+aplicamos, para que no se repita y para que otra persona pueda resolverlo si le pasa lo mismo.
+
+\begin{longtable}{@{}L{3.6cm}L{4.4cm}L{6.4cm}@{}}
+\caption{Problemas encontrados y soluciones}\label{tab:problemas}\\
+\toprule
+\textbf{Problema} & \textbf{Causa} & \textbf{Solución} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Problema} & \textbf{Causa} & \textbf{Solución} \\ \midrule
+\endhead
+\midrule \multicolumn{3}{r@{}}{\small\itshape continúa en la página siguiente} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\textbf{Plano y cableado}} \\
+Las cotas del plano no se podían medir con la herramienta de cotas & Las cotas estaban «explotadas» (líneas y textos) y el archivo no declaraba unidad & Verificamos la escala midiendo la distancia entre las flechas de una cota conocida (6,5 = 6,500 unidades $\Rightarrow$ 1 unidad = 1 m) \\
+Líneas de cableado existentes que no llegaban al switch & El plano original tenía tramos sueltos & Las unimos con un tramo nuevo sin modificar las existentes \\
+Cable de impresora más largo de lo necesario (3.ª Planta) & El primer recorrido daba la vuelta por la pared inferior & Lo cambiamos por una bajada desde la pared superior: 4,82 m menos \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Packet Tracer}} \\
+Las PCs quedaban con IP 0.0.0.0 después de correr el script & Comportamiento de Packet Tracer 9 con el script & En cada PC, \emph{IP Configuration $\rightarrow$ DHCP}: toman la IP de su VLAN enseguida \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Servidores}} \\
+SRV-WEB no llegaba a SRV-DB & La VM tenía la red en modo NAT & Cambiamos el adaptador a modo puente sobre la placa Wi-Fi \\
+El servidor tenía IP por DHCP & Configuración por defecto del instalador & IP fija con netplan (\archivo{60-firulais.yaml}) \\
+VirtualBox se cerró solo y se apagaron las VMs en medio de la instalación & La PC anfitriona (8 GB de RAM) se quedó sin memoria y el sistema (\texttt{systemd-oomd}) cerró VirtualBox & Bajamos cada VM a 1 GB de RAM, instalamos de a un servidor y cerramos las ventanas de VirtualBox que no se usaban \\
+Paquetes instalados pero sin configurar (\texttt{iU} en \cmd{dpkg -l}) & La instalación se cortó cuando se apagó la VM & \cmd{sudo dpkg --configure -a} y volver a correr el script \\
+\cmd{apt update} fallaba con un error de \texttt{file:/cdrom} & El instalador dejó la ISO de Ubuntu como fuente de paquetes & Movimos \archivo{/etc/apt/sources.list.d/cdrom.sources} a \archivo{/root} como respaldo \\
+El servidor no podía descargar el script desde la PC & El firewall de la PC anfitriona bloquea las conexiones entrantes & Pasamos el script por la consola codificado en \emph{base64} y verificamos con \cmd{sha256sum} que llegara entero; después, por \cmd{scp} \\
+Los símbolos salían cambiados en la consola & La consola estaba con distribución de teclado en español & \cmd{sudo loadkeys us} (o \cmd{loadkeys es} para volver) \\
+La consola de la VM se veía en negro & Protector de pantalla de la consola de Linux & Apretar una tecla; administrar por SSH \\
+La PC cambió de red a mitad del proyecto (192.168.20.0/24 $\rightarrow$ 10.0.0.0/24) & Se conectó a otra red Wi-Fi & Los servidores nuevos se configuraron en la red nueva; para mover un servidor solo se cambia su archivo de netplan (\cref{sec:direccionamiento}) \\
+El primer intento de SSH daba \emph{timeout} & El servidor todavía estaba arrancando servicios & Esperar a que termine el arranque \\
+Conexión a Internet lenta durante las instalaciones & Varias descargas grandes al mismo tiempo por la misma red Wi-Fi & Descargar de a una cosa por vez; las descargas de \cmd{curl} se pueden pausar y retomar con \cmd{curl -C -} \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Central telefónica (VoIP)}} \\
+La instalación de un servidor tardaba horas (actualizaciones de a un paquete cada varios minutos) & El disco de la PC anfitriona es un disco rígido mecánico y VirtualBox le pasaba cada escritura forzada (\emph{fsync}) del servidor virtual & Activar la caché de disco del anfitrión en el controlador SATA de la VM (\cmd{VBoxManage storagectl \ldots{} --hostiocache on}); las actualizaciones se completaron después con \cmd{dpkg --configure -a} \\
+La VM volvió a instalarse sola desde cero & Al terminar la instalación desatendida seguía conectado el disco del instalador y primero en el orden de arranque & Quitar el disco del instalador y arrancar desde el disco rígido (\cmd{--boot1 disk}) \\
+Las llamadas a un interno sin teléfono no iban al buzón de voz (\emph{No application 'VoiceMail'}) & Se cargaban dos versiones del módulo de buzón; la variante ODBC fallaba y al descargarse borraba las aplicaciones de la otra & \texttt{noload => app\_voicemail\_odbc.so} en \archivo{modules.conf} y reiniciar Asterisk \\
+Paquetes a medio actualizar (\texttt{vim} con versiones distintas) & La actualización de seguridad se interrumpió & \cmd{apt-get update} y \cmd{apt-get --fix-broken install} \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Firewall (pfSense)}} \\
+El instalador se congeló al reiniciar & Quitamos la imagen de instalación mientras el sistema en vivo todavía la estaba usando & Reiniciar la VM: la instalación ya había terminado y arrancó desde el disco \\
+La PC de administración no podía entrar al firewall por la WAN & pfSense bloquea por defecto las redes privadas en la WAN, y en el laboratorio la WAN es una red privada & Destildar \emph{Block private networks} en la WAN y permitir SSH solo desde la PC de administración \\
+El DNS del firewall devolvía SERVFAIL & Consultaba la raíz por IPv6 (la red no tiene) y la clave raíz de DNSSEC de pfSense 2.7.2 es anterior al cambio de clave de 2026 & Resolvedor en modo reenvío al DNS del router y validación DNSSEC desactivada en el laboratorio \\
+Las conexiones TCP a través del firewall fallaban (el ping sí andaba) & Descarga de sumas de verificación (\emph{checksum offload}) en las placas virtuales de VirtualBox & Desactivarla en pfSense (\emph{Disable hardware checksum offload}) y en el cliente (\cmd{ethtool -K enp0s8 tx off rx off}) \\
+Algunas conexiones a Internet seguían fallando & La red Wi-Fi de pruebas rechaza parte del tráfico (también sin pfSense) & Documentado; en red cableada no ocurre \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Correo y agente Hermes (SRV-MAIL)}} \\
+VirtualBox no podía hacer la instalación desatendida de CentOS 10 (\emph{Unknown guest OS major version}) & Su asistente todavía no reconoce la versión 10 & Pusimos el kickstart en un CD con la etiqueta \texttt{OEMDRV}, que el instalador de CentOS lee solo \\
+Postfix no arrancaba (\emph{master.lock: Permission denied}) & \cmd{postfix check} creó \archivo{/var/lib/postfix} con un contexto de SELinux genérico & \cmd{restorecon -R /var/lib/postfix}; agregado al script antes de iniciar los servicios \\
+Las casillas quedaban bloqueadas aunque \cmd{chpasswd} no daba error & SELinux no deja que \cmd{chpasswd} lea un archivo del \emph{home} del usuario & Pasarle las contraseñas por una tubería (\cmd{cat archivo | chpasswd}) \\
+La PC de administración no podía conectarse al correo & Después de varios intentos con contraseña equivocada, fail2ban la bloqueó: la protección funcionó & \cmd{fail2ban-client unban 10.0.0.79} y agregarla a \texttt{ignoreip} \\
+El instalador de Hermes no instalaba Node & Faltaba la biblioteca \texttt{libatomic} y el usuario \texttt{hermes} no tiene \cmd{sudo} & Instalar \texttt{libatomic} antes, desde el script con permisos de administrador \\
+El agente ignoraba el PDF adjunto & El correo tenía partes MIME anidadas y el programa solo miraba el primer nivel & Recorrer todas las partes con \texttt{walk()} y deducir la extensión por el tipo MIME si falta el nombre \\
+Discord respondía \emph{401 Unauthorized} & El token del bot guardado había sido revocado & Respaldo por correo con el resumen; generar un token nuevo en el portal de Discord \\
+La clave de root quedó escrita en pantalla al tipearla por consola & El servidor estaba lento y el texto se mandó antes de que apareciera el pedido de contraseña & Se descartó esa clave, se generó otra y se esperó cada pedido antes de escribir \\
+SRV-FTP pasó a solo lectura y después arrancó en modo de emergencia & Se usó a la vez con la instalación de Hermes en el mismo disco rígido: las escrituras demoraron tanto que el sistema de la VM dio el disco por fallado & Reparar el disco con \texttt{fsck.mode=force fsck.repair=yes} desde GRUB; no prender dos VMs con mucha escritura a la vez \\ \midrule
+\multicolumn{3}{@{}l}{\textbf{Sistema web}} \\
+El servidor de desarrollo no tomaba los cambios en el código PHP & La caché de PHP (\emph{opcache}) revisaba los archivos cada 3 minutos & Iniciar el servidor de desarrollo con \texttt{opcache.revalidate\_freq=0} \\
+Pruebas automáticas que fallaban a veces & La base de desarrollo estaba en un disco rígido lento: cada escritura tardaba hasta 1 s & Configurar MariaDB de desarrollo con \texttt{innodb-flush-log-at-trx-commit=2} \\
+Parecía que la base de datos estaba en el mismo servidor web & El valor por defecto de \texttt{DB\_HOST} en el código era \texttt{localhost} & El código ahora indica SRV-DB (192.168.20.17) y XAMPP recibe \texttt{localhost} por su \archivo{.htaccess} \\
+\end{longtable}
