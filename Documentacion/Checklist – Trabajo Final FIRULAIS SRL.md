@@ -10,15 +10,15 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 27/11.** Hechos: red y presupuesto (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅ 26/11), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), **Samba (14 ✅ 27/11)**, sistema web (15), Hermes (16, completo) y casi toda la estructura del informe LaTeX (17). Falta: organización (fase 0), correo (11), el clúster de BD y balanceador de la fase 8 (guía lista, en la PC de Thiago), las capturas pendientes desde Windows (PuTTY, FileZilla, Linphone, XAMPP, root y Packet Tracer) y el armado final (17). Los cuadros naranjas «Captura a agregar» del informe LaTeX marcan dónde va cada una.
+> **Estado al 29/11.** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅ con guía PDF), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), **Samba (14 ✅ con 8 capturas)**, gestor de contraseñas + repositorio central (fase 0 ✅ parcial), sistema web (15), Hermes (16, completo) e informe LaTeX integrado con los 20 puntos (17, falta compilar). Falta: contrato/actas/SMART (0), clúster de BD y balanceador (guía lista, PC de Thiago), capturas naranjas del informe (FileZilla, Linphone, XAMPP, root, Packet Tracer) y revisión final.
 
 ## Fase 0: Organización del equipo y herramientas
 
 - [x] Definir si trabajás **individual** o en **grupo (3 o 4 integrantes)** → grupal: el informe está en plural y la portada tiene 4 integrantes
 - [ ] Si es grupal: repartir roles según habilidades (matriz de habilidades) y elegir un **Director de Proyecto**
 - [ ] Si es grupal: redactar el **contrato entre integrantes** (qué pasa con la documentación y las VMs si alguien se retira)
-- [ ] Crear el **repositorio centralizado** (GitHub o Google Drive) con permisos de edición grupal → por ahora solo está el repo de la app (`nievesthiago24108/firulais-gestion-it`)
-- [x] Configurar un **gestor de contraseñas compartido** → KeePassXC (gratis y libre) con base cifrada `Credenciales/firulais-credenciales.kdbx` (21 entradas: VMs, servicios y herramientas); se comparte por el Drive con clave maestra del grupo (29/11)
+- [x] Crear el **repositorio centralizado** (GitHub o Google Drive) con permisos de edición grupal → repo de GitHub `nievesthiago24108/firulais-gestion-it` usado como repositorio central del grupo (29/11): ahí se subió la base de credenciales del equipo
+- [x] Configurar un **gestor de contraseñas compartido** → KeePassXC (gratis y libre) con base cifrada `Credenciales/firulais-credenciales.kdbx` (21 entradas: VMs, servicios y herramientas); **subida al repo de GitHub del grupo** (29/11) — pendiente: cada uno cambia la clave maestra temporal al abrirla y carga las contraseñas reales
 - [ ] Acordar que la documentación se actualiza **todos los días**
 - [ ] Definir reuniones semanales y llevar **actas** (objetivos cumplidos, tareas pendientes, decisiones clave)
 - [ ] Definir los objetivos con método **SMART**

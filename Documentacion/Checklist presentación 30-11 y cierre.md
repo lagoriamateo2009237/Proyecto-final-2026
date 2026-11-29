@@ -59,5 +59,5 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 - [ ] Cliente FileZilla en CLI-W10 (con captura)
 - [ ] Diagrama de arquitectura del clúster Windows (Draw.io)
 - [ ] Importar el CSV a OpenProject si se quiere mostrar la herramienta real
-- [ ] Repositorio central con todo (fase 0) y copia final a Drive
+- [x] Repositorio central creado (GitHub: `nievesthiago24108/firulais-gestion-it`) — queda subir ahí el resto de los archivos finales (PDF del informe, presupuestos, manuales)
 - [ ] Entregar PDF + anexos (.xlsx, .pkt, manuales, presupuestos) al docente
