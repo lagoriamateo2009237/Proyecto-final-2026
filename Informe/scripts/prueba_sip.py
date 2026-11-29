@@ -13,12 +13,17 @@ import sys
 import threading
 import time
 
-IP_PC, PBX = sys.argv[1], sys.argv[2]
+IP_PC, PBX = None, None      # los define configurar() (o el bloque principal)
 CLAVES = {}
-for linea in open(sys.argv[3]):
-    partes = linea.split()
-    if len(partes) >= 2:
-        CLAVES[partes[0]] = partes[1]
+
+
+def configurar(ip_pc, pbx, archivo_internos):
+    global IP_PC, PBX
+    IP_PC, PBX = ip_pc, pbx
+    for linea in open(archivo_internos):
+        partes = linea.split()
+        if len(partes) >= 2:
+            CLAVES[partes[0]] = partes[1]
 
 
 def md5(s):
@@ -245,50 +250,52 @@ def resumen(nombre, enviados_marca, recibidos, marca_esperada):
     return iguales
 
 
-t101 = Telefono('101', 5061, 40000)
-t102 = Telefono('102', 5062, 40002)
-log('== Prueba 1: registro de los internos')
-ok1, ok2 = t101.registrar(), t102.registrar()
+if __name__ == '__main__':
+    configurar(sys.argv[1], sys.argv[2], sys.argv[3])
+    t101 = Telefono('101', 5061, 40000)
+    t102 = Telefono('102', 5062, 40002)
+    log('== Prueba 1: registro de los internos')
+    ok1, ok2 = t101.registrar(), t102.registrar()
 
-log('== Prueba 2: 101 llama al 600 (eco)')
-d = t101.llamar('600')
-if d:
-    rec = t101.audio(d['rtp'], 35, b'\x11\x22\x33\x44')
-    eco = resumen('eco', None, rec, b'\x11\x22\x33\x44' * 4)
-    t101.cortar(d)
-    log(f'    RESULTADO ECO: {"OK, la central devolvió nuestra propia voz" if eco else "sin eco"}')
+    log('== Prueba 2: 101 llama al 600 (eco)')
+    d = t101.llamar('600')
+    if d:
+        rec = t101.audio(d['rtp'], 35, b'\x11\x22\x33\x44')
+        eco = resumen('eco', None, rec, b'\x11\x22\x33\x44' * 4)
+        t101.cortar(d)
+        log(f'    RESULTADO ECO: {"OK, la central devolvió nuestra propia voz" if eco else "sin eco"}')
 
-time.sleep(2)
-log('== Prueba 3: 101 llama al 102 (audio en los dos sentidos)')
-d = t101.llamar('102')
-if d:
-    for _ in range(40):
-        if t102.llamada_entrante:
-            break
-        time.sleep(0.1)
-    rec102 = []
-    hilo = threading.Thread(target=lambda: rec102.extend(
-        t102.audio(t102.llamada_entrante['rtp'], 6, b'\xA1\xB2\xC3\xD4')))
-    hilo.start()
-    rec101 = t101.audio(d['rtp'], 6, b'\x55\x66\x77\x88')
-    hilo.join()
-    a = resumen('101 escucha a 102', None, rec101, b'\xA1\xB2\xC3\xD4' * 4)
-    b = resumen('102 escucha a 101', None, rec102, b'\x55\x66\x77\x88' * 4)
-    t101.cortar(d)
-    log(f'    RESULTADO LLAMADA 101-102: {"OK, audio en los dos sentidos" if a and b else "falta audio"}')
+    time.sleep(2)
+    log('== Prueba 3: 101 llama al 102 (audio en los dos sentidos)')
+    d = t101.llamar('102')
+    if d:
+        for _ in range(40):
+            if t102.llamada_entrante:
+                break
+            time.sleep(0.1)
+        rec102 = []
+        hilo = threading.Thread(target=lambda: rec102.extend(
+            t102.audio(t102.llamada_entrante['rtp'], 6, b'\xA1\xB2\xC3\xD4')))
+        hilo.start()
+        rec101 = t101.audio(d['rtp'], 6, b'\x55\x66\x77\x88')
+        hilo.join()
+        a = resumen('101 escucha a 102', None, rec101, b'\xA1\xB2\xC3\xD4' * 4)
+        b = resumen('102 escucha a 101', None, rec102, b'\x55\x66\x77\x88' * 4)
+        t101.cortar(d)
+        log(f'    RESULTADO LLAMADA 101-102: {"OK, audio en los dos sentidos" if a and b else "falta audio"}')
 
-time.sleep(2)
-log('== Prueba 4: 101 llama al 103 (no registrado) -> buzón de voz')
-d = t101.llamar('103')
-if d:
-    # Señal fuerte en u-law (0x7F/0xFF son silencio y el buzón descarta los mensajes mudos)
-    t101.audio(d['rtp'], 20, b'\x10\x90\x05\x85\x20\xa0')
-    t101.cortar(d)
+    time.sleep(2)
+    log('== Prueba 4: 101 llama al 103 (no registrado) -> buzón de voz')
+    d = t101.llamar('103')
+    if d:
+        # Señal fuerte en u-law (0x7F/0xFF son silencio y el buzón descarta los mensajes mudos)
+        t101.audio(d['rtp'], 20, b'\x10\x90\x05\x85\x20\xa0')
+        t101.cortar(d)
 
-time.sleep(2)
-log('== Prueba 5: registro con clave incorrecta (debe rechazar)')
-malo = Telefono('103', 5063, 40004)
-malo.clave = 'clave-incorrecta'
-log(f'    RESULTADO CLAVE INCORRECTA: {"rechazado (correcto)" if not malo.registrar() else "ACEPTADO (mal)"}')
-for t in (t101, t102, malo):
-    t.vivo = False
+    time.sleep(2)
+    log('== Prueba 5: registro con clave incorrecta (debe rechazar)')
+    malo = Telefono('103', 5063, 40004)
+    malo.clave = 'clave-incorrecta'
+    log(f'    RESULTADO CLAVE INCORRECTA: {"rechazado (correcto)" if not malo.registrar() else "ACEPTADO (mal)"}')
+    for t in (t101, t102, malo):
+        t.vivo = False

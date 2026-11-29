@@ -23,7 +23,7 @@ SRV-DC01 & 8  & 192.168.10.10 & Windows Server 2022 & Active Directory (\texttt{
 SRV-DC02 y SRV-CL01 & 9 & 192.168.10.11 y .21 (VIP .55) & Windows Server 2022 Core & Clúster de failover \texttt{CLUS-FIRULAIS}, CSV, DFS Replication \\
 SRV-STG  & 9  & 192.168.10.12 & Ubuntu Server 26.04 & Almacenamiento compartido iSCSI (LIO/targetcli) \\
 SRV-DB   & 10 & 192.168.20.17 & Ubuntu Server 26.04.1 LTS & MariaDB 11.8, SSH, UFW \\
-SRV-VOIP & 11 & 10.0.0.20     & Ubuntu Server 26.04.1 LTS & Asterisk (PJSIP), SSH, UFW, fail2ban \\
+SRV-VOIP & 11 & 10.0.0.20     & Ubuntu Server 26.04.1 LTS & Asterisk (PJSIP) con troncal SIP, SSH, UFW, fail2ban \\
 SRV-FW   & 12 & WAN por DHCP / 192.168.30.1 (LAN) & pfSense CE 2.7.2 & Firewall, NAT, DHCP, DNS \\
 SRV-MAIL & 13 y 18 & 10.0.0.21 & CentOS Stream 10 & Postfix 3.8 (SMTP), Dovecot 2.3 (IMAP), agente Hermes, SSH, firewalld, fail2ban \\
 SRV-SMB  & 14 & 192.168.10.40 & CentOS Stream 10 & Samba 4.24 (\texttt{Publicos} y \texttt{Privados}), SSH, firewalld, SELinux \\
