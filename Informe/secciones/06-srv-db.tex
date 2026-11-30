@@ -414,9 +414,6 @@ $ sudo ARBITRO=si NODOS="192.168.20.17 192.168.20.22" GRUPO=FIRULAIS_DB conectar
    OK     la API consulta la base por la VIP (401 = el usuario de prueba no existe, es lo esperado)
 \end{lstlisting}
 
-\pendiente{VIP en DB01 (\cmd{ip -br a}), estado \texttt{wsrep\_*} en los dos nodos, servicio \texttt{garb} activo
-en SRV-WEB y página de estadísticas de HAProxy (\url{http://192.168.20.25:8404/stats}) con los nodos en verde.}
-
 \subsection{Pruebas}
 
 Desde SRV-WEB, por la VIP y con el usuario de la aplicación, consultamos qué nodo atendió y cuántos miembros tenía el
@@ -444,9 +441,6 @@ DB01 de vuelta                  srv-db02           3          401
 5 & Recuperación de DB01 & \ok{} Vuelve solo al clúster y otra vez son 3 miembros \\
 \bottomrule
 \end{longtable}
-
-\pendiente{la aplicación funcionando con DB01 apagado y, como prueba extra, apagar la VM de DB01 para ver la VIP
-pasar a DB02 (\cmd{ip -br a} en DB02).}
 
 \subsection{Manual de uso del clúster}
 

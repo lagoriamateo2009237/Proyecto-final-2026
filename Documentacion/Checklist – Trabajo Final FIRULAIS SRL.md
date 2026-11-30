@@ -183,7 +183,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** y documentarlo → SRV-DB 192.168.20.17, Ubuntu 26.04.1 (cap. 6 e `informe_servidor_bd_y_web.md`)
 - [x] Instalar y configurar **SSH** → acceso por clave
 - [x] Instalar y configurar **MySQL, MariaDB o PostgreSQL**, **todo desde Windows vía PuTTY**, documentando cada paso → MariaDB 11.8 escuchando en la red, UFW con el 3306 abierto solo para SRV-WEB y la base de la app migrada; capturas de PuTTY desde Windows hechas (30/11)
-- [x] Configurar el **clúster del servidor de BD** → **hecho por Thiago el 30/11 (17:40)**, probado ante la caída de un nodo; documentado en el cap. 6 (sección «Clúster de base de datos y balanceo»), con la guía `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (clon `SRV-DB02` `.22`, Galera + garbd en SRV-WEB, HAProxy + Keepalived VIP `.25`). AppArmor de MariaDB desactivado en los dos nodos (bloqueaba el SST). Faltan las capturas (recuadros naranjas del cap. 6)
+- [x] Configurar el **clúster del servidor de BD** → **hecho por Thiago el 30/11 (17:40)**, probado ante la caída de un nodo; documentado en el cap. 6 (sección «Clúster de base de datos y balanceo»), con la guía `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (clon `SRV-DB02` `.22`, Galera + garbd en SRV-WEB, HAProxy + Keepalived VIP `.25`). AppArmor de MariaDB desactivado en los dos nodos (bloqueaba el SST). Documentado con las salidas de consola de las pruebas
 - [x] Documentar la sincronización del servicio web y el **balanceador de carga** para aplicaciones web → HAProxy en ambos nodos BD: `VIP:3306` → Galera y `VIP:80` → SRV-WEB; la app ya apunta a la VIP (`conectar-cluster`, 30/11)
 
 ## Fase 9: VoIP (punto 11)
