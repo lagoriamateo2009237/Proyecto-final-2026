@@ -5,7 +5,7 @@
 
 \section{Arquitectura del clúster}
 
-El clúster de failover \textbf{CLUS-FIRULAIS} está formado por dos servidores miembros del dominio
+El clúster de failover \parencite{ms-failover} \textbf{CLUS-FIRULAIS} está formado por dos servidores miembros del dominio
 y un servidor de almacenamiento compartido:
 
 \begin{table}[H]
@@ -31,7 +31,7 @@ práctica recomendada es no mezclar el rol de controlador de dominio con nodo de
 
 \section{Almacenamiento compartido: iSCSI con reservas SCSI-3}
 
-El disco del clúster es un LUN iSCSI de 40 GB servido por \textbf{LIO/targetcli} en SRV-STG. El
+El disco del clúster es un LUN iSCSI \parencite{rfc7143} de 40 GB servido por \textbf{LIO/targetcli} \parencite{targetcli} en SRV-STG. El
 detalle clave del punto es que el failover clustering de Windows usa \textbf{reservas persistentes
 SCSI-3} y pide que sobrevivan a un corte (\emph{APTPL}): sin el directorio de persistencia del
 target, las reservas no se guardan y el disco del clúster queda en estado \emph{Failed} aunque el
@@ -71,7 +71,7 @@ Se habilitaron los \textbf{volúmenes compartidos de clúster (CSV)}: el LUN que
 \texttt{C:\textbackslash ClusterStorage\textbackslash Volume1} accesible por ambos nodos
 simultáneamente.
 
-Para la réplica de datos entre nodos se usó \textbf{DFS Replication} (grupo
+Para la réplica de datos entre nodos se usó \textbf{DFS Replication} \parencite{ms-dfsr} (grupo
 \texttt{RG-FIRULAIS} sobre \texttt{C:\textbackslash ReplicaFIRULAIS\textbackslash Datos}), porque
 \emph{Storage Replica} no está disponible en Windows Server Standard Evaluation; el enunciado
 admite DFS-R como alternativa.

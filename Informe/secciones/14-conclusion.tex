@@ -23,6 +23,10 @@ Los puntos más relevantes del trabajo fueron:
         los ataques de contraseña, y por encima un firewall perimetral.
   \item \textbf{Repetibilidad.} Instalar con scripts y documentar cada comando permite reconstruir cualquier
         servidor de forma idéntica, que es lo que necesita una empresa real.
+  \item \textbf{Alta disponibilidad y administración centralizada.} Con Active Directory los usuarios, permisos y
+        unidades de red se administran desde un solo lugar, y con el clúster de failover comprobamos que el
+        almacenamiento sigue disponible aunque se caiga un nodo. Samba nos mostró que Windows y Linux pueden compartir
+        los mismos archivos con los permisos de cada usuario.
   \item \textbf{Software propio con buenas prácticas.} El sistema web respeta el patrón MVC de la cátedra, controla
         los permisos en el servidor, y lo validamos con pruebas automáticas antes de publicarlo.
   \item \textbf{IA aplicada a una tarea concreta.} El agente con Hermes muestra cómo integrar un modelo de lenguaje
@@ -35,7 +39,8 @@ También aprendimos de los problemas: la falta de memoria de la PC con varias m�
 mitad del proyecto y las descargas lentas nos obligaron a planificar mejor el orden de las tareas y a dejar todo
 documentado para poder retomarlo.
 
-Como próximos pasos para completar la infraestructura de FIRULAIS quedan los servidores de Windows Server con
-Active Directory y su clúster, el correo y Samba sobre CentOS, el clúster de base de datos con balanceador, y los
-planes de mantenimiento preventivo, correctivo y de copias de seguridad, para los que el sistema web ya ofrece el
-registro de equipos, incidencias, repuestos y mantenimientos.
+Como próximo paso para completar la infraestructura de FIRULAIS queda el \textbf{clúster de base de datos con
+balanceador de carga} (Galera, HAProxy y Keepalived con una IP virtual), que ya está diseñado y en implementación:
+cuando esté listo, el sistema web va a apuntar a la IP virtual en lugar de a SRV-DB, y si se cae un nodo de la base
+el servicio va a seguir funcionando. Los planes de mantenimiento y de copias de seguridad se pueden apoyar en el
+sistema web, que ya registra los equipos, las incidencias, los repuestos y los mantenimientos.

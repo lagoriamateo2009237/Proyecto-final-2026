@@ -10,7 +10,7 @@ switch de la escalera, los recorridos de los cables (en azul) y las cotas de cad
 \figura[0.92]{plano-pb}{Planta baja: recorridos de cable (azul) y cotas (verde)}
 \figura[0.92]{plano-1ra}{1.ª planta: recorridos de cable y cotas}
 \figura[0.92]{plano-2da}{2.ª planta: recorridos de cable y cotas}
-\figura[0.92]{plano-3ra}{3.ª planta: recorridos de cable y cotas}.}
+\figura[0.92]{plano-3ra}{3.ª planta: recorridos de cable y cotas}
 
 \chapter{Scripts de instalación de los servidores}\label{anx:scripts}
 
@@ -38,6 +38,12 @@ contraseñas no forman parte de los scripts: se cargan aparte y se borran al ter
 \section{Prueba automática de la central: \texttt{prueba\_sip.py}}
 \lstinputlisting[language=Python]{scripts/prueba_sip.py}
 
+\section{SRV-VOIP: troncal SIP, \texttt{setup-troncal.sh}}
+\lstinputlisting[style=consola]{scripts/setup-troncal.sh}
+
+\section{Prueba de la troncal: \texttt{prueba\_troncal.py}}
+\lstinputlisting[language=Python]{scripts/prueba_troncal.py}
+
 \chapter{Archivos entregados}\label{anx:archivos}
 
 \begin{longtable}{@{}L{6.4cm}L{8cm}@{}}
@@ -53,9 +59,10 @@ contraseñas no forman parte de los scripts: se cargan aparte y se borran al ter
 \archivo{presupuesto_firulais.xlsx} & Presupuesto general (PCs, servidores, red, otros costos y cotizaciones de 3 proveedores) \\
 \archivo{presupuesto_firulais.pdf} & Presupuesto en PDF, con el espacio para la firma \\
 \archivo{presupuesto_pcs_firulais.xlsx} & Detalle del presupuesto de computadoras \\
-\archivo{Planta baja conexiones .pkt} & Simulación de la Planta Baja en Cisco Packet Tracer \\
+\archivo{PacketTracer/Planta baja FIRULAIS.pkt} & Simulación de la Planta Baja en Cisco Packet Tracer (con el AP Wi-Fi) \\
 \archivo{planta_baja.js} & Script que arma la simulación en Packet Tracer \\
-\archivo{agregar_ap.js} & Script que agrega el punto de acceso Wi-Fi a la simulación \\
+\archivo{completar_pt.js} & Script que agrega y configura el AP Wi-Fi (VLAN 28) sobre la simulación \\
+\archivo{agregar_ap.js} & Primer intento del script del AP (reemplazado por \archivo{completar_pt.js}) \\
 \archivo{ks-srv-mail.cfg} & Kickstart de la instalación desatendida de SRV-MAIL \\
 Repositorio \archivo{firulais-gestion-it} & Código fuente del sistema web, guía de instalación y pruebas \\
 \bottomrule

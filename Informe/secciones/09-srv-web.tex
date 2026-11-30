@@ -36,6 +36,10 @@ procedimiento común del \cref{cap:servidores}. El archivo \archivo{/etc/netplan
 \section{Usuario root y SSH (puntos 15.d a 15.f)}
 
 La habilitación de root y la conexión con PuTTY se describen en las secciones \ref{sec:root} y \ref{sec:putty}.
+En SRV-WEB, root se habilitó desde la consola de la máquina virtual con \cmd{sudo passwd root} y se probó con
+\cmd{su -}.
+
+\figura[0.85]{web-root-consola}{Contraseña nueva de root desde la consola de SRV-WEB y prueba con \cmd{su -}}
 El acceso por SSH quedó con clave pública además de contraseña.
 
 \section{Instalación de NGINX y PHP (puntos 15.g y 15.h)}

@@ -41,7 +41,7 @@ tipo de backup asignado.
 
 \section{Herramienta de backup en clientes}
 
-Se usa \textbf{Veeam Agent for Microsoft Windows} (versión gratuita), instalado en cada
+Se usa \textbf{Veeam Agent for Microsoft Windows} (versión gratuita) \parencite{veeam-agent}, instalado en cada
 computadora con la configuración predeterminada. El trabajo de copia se define como
 \emph{Whole computer} (archivos, configuración y aplicaciones), con destino en la carpeta
 compartida \texttt{\textbackslash Servidor\textbackslash Backups\textbackslash
@@ -52,7 +52,7 @@ copia generada.
 
 \section{Herramienta de backup de servidores}
 
-Para los nueve servidores se documenta \textbf{Veeam Backup \& Replication (Community Edition)}:
+Para los nueve servidores se documenta \textbf{Veeam Backup \& Replication (Community Edition)} \parencite{veeam-br}:
 la consola de gestión se instala en un servidor Windows Server y se agregan los nueve servidores
 al inventario. Se crea un trabajo de copia por servidor, con destino en el almacenamiento de
 respaldo dedicado, retención de 30 días, ejecución diaria fuera del horario hábil y notificaciones

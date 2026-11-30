@@ -12,7 +12,7 @@ como pide el enunciado. Tiene dos adaptadores de red: uno en la red interna del 
 
 \section{Active Directory y DNS}
 
-Se instaló el rol \textbf{Active Directory Domain Services} y se promovió el bosque con el dominio
+Se instaló el rol \textbf{Active Directory Domain Services} \parencite{ms-adds} y se promovió el bosque con el dominio
 \textbf{firulais.local}. Tras la promoción, el servidor apunta su DNS a sí mismo
 (\texttt{127.0.0.1}) y agrega un reenviador externo (\texttt{8.8.8.8}) para resolver internet.
 SRV-DC01 es además el servidor DNS y DHCP de la red.

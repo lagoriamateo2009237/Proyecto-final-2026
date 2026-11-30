@@ -16,6 +16,7 @@
 \bottomrule
 \endlastfoot
 Access point (AP) & Punto de acceso: equipo que conecta los dispositivos inalámbricos (Wi-Fi) a la red cableada \\
+Active Directory (AD) & Servicio de directorio de Windows Server que centraliza los usuarios, equipos, grupos y permisos de un dominio \\
 Agente de IA & Programa que usa un modelo de lenguaje para realizar una tarea de forma autónoma \\
 API & \emph{Application Programming Interface}: la «puerta» por la que un programa le pide datos o acciones a otro \\
 API REST & Estilo de API que usa los métodos de HTTP (GET, POST, PUT, DELETE) sobre direcciones (rutas) \\
@@ -32,22 +33,29 @@ Códec & Algoritmo que comprime y descomprime la voz o el video (por ejemplo G.7
 Consulta preparada & Consulta SQL en la que los datos van separados del código; evita la inyección SQL \\
 CSRF & \emph{Cross-Site Request Forgery}: ataque en el que otra página hace acciones en nombre del usuario; se evita con un token \\
 CSS & Lenguaje que define el aspecto de una página web \\
+CSV (\emph{Cluster Shared Volumes}) & Volumen de un clúster de Windows que todos los nodos pueden usar a la vez \\
 Despliegue & Proceso de instalar un sistema en el servidor donde lo usarán los usuarios \\
+DFS Replication (DFS-R) & Servicio de Windows Server que mantiene copias iguales de una carpeta en varios servidores \\
 DHCP & Servicio que asigna direcciones IP automáticamente a los equipos \\
+Diagrama de Gantt & Gráfico de barras que muestra cada actividad del proyecto en el tiempo y las relaciones entre ellas \\
 Diagrama entidad-relación & Dibujo de las tablas de una base de datos y de cómo se relacionan \\
 DNS & Servicio que traduce nombres (como \texttt{firulais.local}) a direcciones IP \\
+Dominio & Conjunto de equipos y usuarios administrados por un mismo controlador de dominio (en este trabajo, \texttt{firulais.local}) \\
 Dovecot & Servidor IMAP: guarda las casillas y deja que los clientes lean su correo \\
 fail2ban & Programa que bloquea las IP que fallan muchas veces al iniciar sesión \\
 Firewall & Equipo o programa que decide qué conexiones se permiten y cuáles se bloquean \\
 firewalld & Firewall de las distribuciones Red Hat/CentOS; se administra por servicios y zonas \\
 Front Controller & Punto de entrada único por el que pasan todos los pedidos de una aplicación web \\
 FTP / FTPS & Protocolo para transferir archivos; FTPS es FTP cifrado con TLS \\
+Galera Cluster & Replicación sincrónica de MariaDB entre varios nodos, donde todos aceptan escrituras \\
 Gateway (puerta de enlace) & Equipo por el que salen los paquetes hacia otras redes \\
+GPO & \emph{Group Policy Object}: conjunto de reglas de Active Directory que se aplica a usuarios o equipos (por ejemplo, mapear unidades) \\
 HTML & Lenguaje de marcado que define la estructura y el contenido de una página web \\
 HTTP / HTTPS & Protocolo de la web; HTTPS es la versión cifrada con TLS \\
 IMAP / IMAPS & Protocolo para leer el correo dejando los mensajes en el servidor; IMAPS es su versión cifrada (puerto 993) \\
 Interno (extensión) & Número de teléfono interno de la central (por ejemplo 101) \\
 Inyección SQL & Ataque que mete código SQL en un formulario; se evita con consultas preparadas \\
+iSCSI & Protocolo que transporta comandos de disco SCSI por la red, para que un servidor use un disco remoto como si fuera local \\
 JavaScript & Lenguaje que se ejecuta en el navegador y hace la página interactiva \\
 JSON & Formato de texto para intercambiar datos entre programas \\
 Kickstart & Archivo con las respuestas del instalador de CentOS para instalar el sistema sin intervención \\
@@ -62,6 +70,8 @@ MVC & Patrón Modelo--Vista--Controlador: separa datos, pantallas y lógica de c
 NAT & Traducción de direcciones: muchos equipos internos salen a Internet con una sola IP pública \\
 netplan & Herramienta de Ubuntu para configurar la red con archivos YAML \\
 NGINX & Servidor web que recibe los pedidos HTTP \\
+NTFS (permisos) & Permisos del sistema de archivos de Windows que definen qué puede hacer cada usuario o grupo con una carpeta \\
+OU & \emph{Organizational Unit}: contenedor de Active Directory para agrupar usuarios y equipos (por ejemplo, por departamento) \\
 Patchera (\emph{patch panel}) & Panel del rack donde terminan los cables de las bocas \\
 PDO & \emph{PHP Data Objects}: forma de PHP de conectarse a bases de datos \\
 pfSense & Sistema operativo de firewall y router basado en FreeBSD \\
@@ -74,6 +84,8 @@ Rack & Gabinete normalizado donde se montan switches, patcheras y servidores \\
 Router & Equipo que conecta redes distintas y decide por dónde va cada paquete \\
 Router-on-a-stick & Un router con una sola interfaz física dividida en subinterfaces, una por VLAN \\
 RTP & Protocolo que transporta el audio de una llamada IP \\
+Ruta crítica & Secuencia de actividades sin holgura: si una se atrasa, se atrasa todo el proyecto \\
+Samba / SMB & SMB es el protocolo de Windows para compartir archivos e impresoras; Samba lo implementa en Linux \\
 SASL & Mecanismo de autenticación: Postfix le pregunta a Dovecot si el usuario y la contraseña son válidos \\
 SELinux & Control de acceso obligatorio de Linux: limita qué archivos puede usar cada servicio aunque sea root \\
 SHA-256 & Función que calcula una «huella» de un archivo: si cambia un byte, cambia la huella \\
@@ -85,6 +97,7 @@ Switch & Equipo que conecta los dispositivos de una red local \\
 TLS & Protocolo que cifra las comunicaciones (el de \texttt{https}) \\
 Transacción & Grupo de operaciones en la base que se hacen todas juntas o ninguna \\
 Troncal (802.1Q) & Enlace que transporta varias VLANs por un mismo cable, etiquetando cada trama \\
+Troncal SIP & Enlace entre dos centrales telefónicas (o con un proveedor) por el que salen y entran las llamadas externas \\
 Túnel (ngrok) & Conexión que publica en Internet un servicio de la red local \\
 UFW & \emph{Uncomplicated Firewall}: firewall de Ubuntu \\
 UTP Cat6 & Cable de red de pares trenzados sin blindaje, categoría 6 \\

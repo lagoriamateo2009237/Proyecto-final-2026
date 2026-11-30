@@ -1,13 +1,15 @@
 % ============================================================
 \chapter{Infraestructura de servidores}\label{cap:servidores}
-% Marco común de los puntos 10, 11, 12, 13, 15, 16 y 18
+% Marco común de los puntos 8 a 16 y 18
 % ============================================================
 
 \section{Servidores implementados}
 
 De los 9 servidores presupuestados, implementamos y pusimos en funcionamiento los siguientes. Todos son
-\textbf{máquinas virtuales} de Oracle VirtualBox 7.2 sobre una misma PC, que cumple el papel del
-\emph{servidor de virtualización} del presupuesto \parencite{virtualbox-manual}.
+\textbf{máquinas virtuales} de Oracle VirtualBox 7.2, que cumplen el papel del \emph{servidor de virtualización}
+del presupuesto \parencite{virtualbox-manual}. Como cada PC del grupo tiene poca memoria, los repartimos en dos
+laboratorios: el del dominio Windows (\ip{192.168.10.0/24}, red interna \texttt{firulais-lan}) con Active
+Directory, el clúster y Samba, y el de los servicios Linux, en modo puente sobre la red de la PC.
 
 \begin{longtable}{@{}L{2.2cm}C{1.2cm}L{2.4cm}L{3.6cm}L{4.6cm}@{}}
 \caption{Servidores implementados}\label{tab:servidores}\\
@@ -17,10 +19,14 @@ De los 9 servidores presupuestados, implementamos y pusimos en funcionamiento lo
 \toprule
 \textbf{Servidor} & \textbf{Punto} & \textbf{IP} & \textbf{Sistema operativo} & \textbf{Servicios} \\ \midrule
 \endhead
+SRV-DC01 & 8  & 192.168.10.10 & Windows Server 2022 & Active Directory (\texttt{firulais.local}), DNS, DHCP, carpetas públicas y privadas \\
+SRV-DC02 y SRV-CL01 & 9 & 192.168.10.11 y .21 (VIP .55) & Windows Server 2022 Core & Clúster de failover \texttt{CLUS-FIRULAIS}, CSV, DFS Replication \\
+SRV-STG  & 9  & 192.168.10.12 & Ubuntu Server 26.04 & Almacenamiento compartido iSCSI (LIO/targetcli) \\
 SRV-DB   & 10 & 192.168.20.17 & Ubuntu Server 26.04.1 LTS & MariaDB 11.8, SSH, UFW \\
-SRV-VOIP & 11 & 10.0.0.20     & Ubuntu Server 26.04.1 LTS & Asterisk (PJSIP), SSH, UFW, fail2ban \\
+SRV-VOIP & 11 & 10.0.0.20     & Ubuntu Server 26.04.1 LTS & Asterisk (PJSIP) con troncal SIP, SSH, UFW, fail2ban \\
 SRV-FW   & 12 & WAN por DHCP / 192.168.30.1 (LAN) & pfSense CE 2.7.2 & Firewall, NAT, DHCP, DNS \\
 SRV-MAIL & 13 y 18 & 10.0.0.21 & CentOS Stream 10 & Postfix 3.8 (SMTP), Dovecot 2.3 (IMAP), agente Hermes, SSH, firewalld, fail2ban \\
+SRV-SMB  & 14 & 192.168.10.40 & CentOS Stream 10 & Samba 4.24 (\texttt{Publicos} y \texttt{Privados}), SSH, firewalld, SELinux \\
 SRV-WEB  & 15 & 192.168.20.18 & Ubuntu Server 26.04.1 LTS & NGINX 1.28, PHP 8.5-FPM, SSH, UFW \\
 SRV-FTP  & 16 & 10.0.0.19     & Ubuntu Server 26.04.1 LTS & vsftpd 3.0.5 (FTPS), SSH, UFW, fail2ban \\
 \bottomrule
@@ -36,13 +42,19 @@ SRV-FTP  & 16 & 10.0.0.19     & Ubuntu Server 26.04.1 LTS & vsftpd 3.0.5 (FTPS),
   enl/.style={thick,azulf,-{Stealth[length=2mm]}}]
   \node[cli] (inet) {Internet};
   \node[srv,below=0.8cm of inet] (fw) {\textbf{SRV-FW}\\pfSense\\firewall + NAT};
-  \node[draw=azulf!50,dashed,rounded corners,minimum width=14.6cm,minimum height=4.1cm,below=0.9cm of fw] (lan) {};
+  \node[draw=azulf!50,dashed,rounded corners,minimum width=14.6cm,minimum height=7.2cm,below=0.9cm of fw] (lan) {};
   \node[font=\scriptsize\itshape,color=azulf,anchor=north west] at (lan.north west) {Red interna de FIRULAIS};
-  \node[srv] (web) at ($(lan.center)+(-5.4,0.45)$) {\textbf{SRV-WEB}\\NGINX + PHP\\sistema web};
+  \node[srv] (web) at ($(lan.center)+(-5.4,1.9)$) {\textbf{SRV-WEB}\\NGINX + PHP\\sistema web};
   \node[srv,right=0.25cm of web] (db) {\textbf{SRV-DB}\\MariaDB};
   \node[srv,right=0.25cm of db] (ftp) {\textbf{SRV-FTP}\\vsftpd (FTPS)};
   \node[srv,right=0.25cm of ftp] (voip) {\textbf{SRV-VOIP}\\Asterisk};
   \node[srv,below=0.25cm of voip,text width=2.5cm,minimum height=0.9cm] (mail) {\textbf{SRV-MAIL}\\correo + Hermes};
+  \node[srv] (dc) at ($(lan.center)+(-5.4,-1.95)$) {\textbf{SRV-DC01}\\Active Directory\\DNS + DHCP};
+  \node[srv,right=0.25cm of dc] (clus) {\textbf{SRV-DC02 + SRV-CL01}\\clúster (VIP .55)};
+  \node[srv,right=0.25cm of clus] (stg) {\textbf{SRV-STG}\\iSCSI};
+  \node[srv,right=0.25cm of stg] (smb) {\textbf{SRV-SMB}\\Samba};
+  \node[draw=azulf!40,dotted,rounded corners,fit=(dc)(smb),inner sep=0.2cm,label={[font=\scriptsize\itshape,color=azulf,anchor=south west]north west:Dominio \texttt{firulais.local} (192.168.10.0/24)}] {};
+  \draw[enl,<->] (clus) -- node[above,font=\scriptsize]{iSCSI} (stg);
   \node[cli,below=0.9cm of lan.south west,anchor=north west,xshift=0.4cm] (pc) {PC de los usuarios\\(navegador, FileZilla)};
   \node[cli,right=0.5cm of pc] (tel) {Teléfonos IP\\y softphones};
   \node[cli,right=0.5cm of tel] (adm) {PC de administración\\(PuTTY / SSH)};
@@ -102,8 +114,20 @@ Por seguridad, root solo puede iniciar sesión \textbf{en la consola}: por SSH e
   \item Verificar con \cmd{hostname}, \cmd{ip -br a} y \cmd{systemctl status} del servicio.
 \end{enumerate}
 
-\pendiente{desde la PC con Windows: configuración de la sesión en PuTTY, aviso de la huella y sesión iniciada en
-cada servidor (SRV-DB, SRV-WEB, SRV-FTP, SRV-VOIP y SRV-MAIL).}
+\figura[0.9]{putty-01-02-configuracion-huella}{PuTTY en la PC con Windows: sesiones guardadas (izquierda) y aviso de
+la huella del servidor en la primera conexión a SRV-VOIP (derecha)}
+
+Con la sesión abierta, cada servidor se verificó con \cmd{hostname}, \cmd{ip -br a} y el estado de su servicio
+principal. La sesión en SRV-FTP está en la \cref{fig:putty-03-srv-ftp} y las otras cuatro en la
+\cref{fig:putty-04-sesiones-servidores}.
+
+\figura[0.85]{putty-04-sesiones-servidores}{Sesiones de PuTTY desde Windows en SRV-VOIP (Asterisk), SRV-MAIL
+(Postfix), SRV-DB (MariaDB) y SRV-WEB (NGINX)}
+
+\nota{Las capturas se sacaron en la red de pruebas 10.0.0.0/24. SRV-DB y SRV-WEB tienen su IP fija en la red
+192.168.20.0/24 (\cref{sec:direccionamiento}); para alcanzarlos desde la PC con Windows se les agregó una segunda IP
+temporal, 10.0.0.17 y 10.0.0.18, con \cmd{sudo ip addr add 10.0.0.17/24 dev enp0s3}. Esa IP no queda guardada en
+netplan: se borra al reiniciar el servidor.}
 
 \section{Plan de direccionamiento}\label{sec:direccionamiento}
 

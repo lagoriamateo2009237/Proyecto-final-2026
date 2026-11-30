@@ -175,15 +175,30 @@ directamente a la red Wi-Fi tuvo 9 aciertos y el cliente detrás del firewall 5,
 VirtualBox por Wi-Fi. Además desactivamos la descarga de sumas de verificación (\emph{checksum offload}) en las placas
 virtuales, un problema conocido de pfSense en VirtualBox. En una red cableada estas pérdidas no deberían aparecer.}
 
-\pendiente{desde el navegador de una PC: el panel de pfSense (\emph{Dashboard}), \emph{Firewall $\rightarrow$ Rules}
-(WAN y LAN), \emph{Firewall $\rightarrow$ NAT $\rightarrow$ Port Forward} y \emph{Status $\rightarrow$ System Logs
-$\rightarrow$ Firewall}.}
+\subsection{El panel web}
+
+Las mismas reglas se ven y se administran desde el panel web de pfSense, abierto desde el navegador de la PC de
+administración (\url{https://10.0.0.88}, la IP que el firewall recibió por DHCP en la WAN). En el primer ingreso
+cambiamos la contraseña de fábrica del usuario \texttt{admin} (\emph{System $\rightarrow$ User Manager}) y la
+guardamos en el gestor de contraseñas del grupo; comprobamos que la de fábrica ya no permite entrar.
+
+\figura[0.95]{fw-06-panel-dashboard}{Panel de pfSense (\emph{Status $\rightarrow$ Dashboard}): equipo
+\texttt{srv-fw.firulais.local}, versión 2.7.2 y sesión del usuario \texttt{admin} desde la PC de administración}
+\figura[0.95]{fw-07-panel-reglas-wan}{\emph{Firewall $\rightarrow$ Rules $\rightarrow$ WAN}: bloqueo de redes
+reservadas, panel web desde la WAN (solo laboratorio) y SSH desde la PC de administración}
+\figura[0.95]{fw-08-panel-reglas-lan}{\emph{Firewall $\rightarrow$ Rules $\rightarrow$ LAN}: regla anti-bloqueo, el
+bloqueo de prueba del ping a 1.1.1.1 (con registro) y la salida permitida de la LAN}
+\figura[0.95]{fw-09-panel-nat}{\emph{Firewall $\rightarrow$ NAT $\rightarrow$ Port Forward}: el puerto 2222 de la WAN
+reenviado al SSH del cliente interno 192.168.30.100}
+\figura[0.95]{fw-10-panel-registro}{\emph{Status $\rightarrow$ System Logs $\rightarrow$ Firewall}: paquetes
+rechazados por la política por defecto de la WAN}
 
 \section{Seguridad del propio firewall}
 
 \begin{itemize}
   \item \textbf{Cambiar la contraseña del usuario \texttt{admin}} del panel web en el primer ingreso
-        (\emph{System $\rightarrow$ User Manager}); la de fábrica es pública.
+        (\emph{System $\rightarrow$ User Manager}); la de fábrica es pública. \ok{} Hecho: la clave nueva está en
+        el gestor de contraseñas del grupo.
   \item En producción, el panel web y SSH \textbf{solo desde la LAN} (o una VPN): borrar las reglas de laboratorio de la
         WAN.
   \item Mantener pfSense actualizado (\emph{System $\rightarrow$ Update}).
