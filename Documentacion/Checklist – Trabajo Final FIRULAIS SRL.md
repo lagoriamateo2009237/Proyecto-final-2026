@@ -15,7 +15,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 ## Fase 0: Organización del equipo y herramientas
 
 - [x] Definir si trabajás **individual** o en **grupo (3 o 4 integrantes)** → grupal: el informe está en plural y la portada tiene 4 integrantes
-- [ ] Si es grupal: repartir roles según habilidades (matriz de habilidades) y elegir un **Director de Proyecto**
+- [x] Si es grupal: repartir roles según habilidades (matriz de habilidades) y elegir un **Director de Proyecto** → **Matriz_Habilidades_y_Director_Proyecto.md** de Camila (29/11): Director = Lagoria Mateo; roles por habilidad con responsabilidades
 - [ ] Si es grupal: redactar el **contrato entre integrantes** (qué pasa con la documentación y las VMs si alguien se retira)
 - [x] Crear el **repositorio centralizado** (GitHub o Google Drive) con permisos de edición grupal → repo de GitHub `nievesthiago24108/firulais-gestion-it` usado como repositorio central del grupo (29/11): ahí se subió la base de credenciales del equipo
 - [x] Configurar un **gestor de contraseñas compartido** → KeePassXC (gratis y libre) con base cifrada `Credenciales/firulais-credenciales.kdbx` (21 entradas: VMs, servicios y herramientas); **subida al repo de GitHub del grupo** (29/11) — pendiente: cada uno cambia la clave maestra temporal al abrirla y carga las contraseñas reales
@@ -51,9 +51,9 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 
 - [x] Interpretar el **plano AutoCAD** (escalas, distribución, rutas de cableado)
 - [x] Identificar zonas críticas: sala de servidores (racks, UPS, refrigeración), puntos de acceso WiFi y puestos de trabajo
-- [x] Hacer el **mapeo de equipos** por piso y oficina con simbología **ANSI/TIA-606-B** (AutoCAD, Lucidchart o Visio)
-- [ ] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red, notas como cableado blindado) → tabla «Requerimientos de red por piso y oficina» en el cap. 2 del informe (73 PCs, 13 impresoras, 86 puntos)
-- [ ] Hacer el **inventario técnico**: 300 PCs, 9 servidores, nodos de red, cableado y accesorios
+- [x] Hacer el **mapeo de equipos** por piso y oficina con simbología **ANSI/TIA-606-B** → hecho en el CAD + **Mapeo_Equipos_ANSI_TIA_606B** de Camila con esquema de rotulado (PB-ADM-WS-01, 1P-CON-WS-01...) (29/11)
+- [x] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red) → **Tabla_Requerimientos_Cap2** de Camila (29/11) = la del cap. 2 del informe: 73 PCs, 13 impresoras de oficina, 86 puntos; el presupuesto suma las compartidas (25 en red)
+- [x] Hacer el **inventario técnico**: 300 PCs, 9 servidores, nodos de red, cableado y accesorios → **Inventario_Tecnico** de Camila (md/xlsx/docx, 29/11): 73 relevadas 13A+39B+8C+11D+2E, 125 puntos con reserva, 25 impresoras en red, 10 racks — consistente con los presupuestos
 
 ### Presupuesto
 

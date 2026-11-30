@@ -206,6 +206,16 @@ para desarrollar y probar antes de pasar al servidor \parencite{xampp}.
 \textbf{PHP~8.5}, la versión que trae Ubuntu Server 26.04 LTS. Para respetar la versión entre el desarrollo y el
 servidor, en XAMPP se recomienda PHP~8.3 o superior.
 
+\section{Conexión a producción y despliegue}\label{sec:produccion}
+
+En producción el sistema corre en SRV-WEB y se conecta a la base de datos del punto 10: el archivo
+de configuración (\archivo{config.php}) apunta por defecto a \ip{192.168.20.17} con el usuario
+\texttt{firulais} de MariaDB. Para el desarrollo con XAMPP en una PC se usa el mismo código con la
+directiva \texttt{SetEnv} en \archivo{backend/public/api/.htaccess}, que inyecta la configuración
+local sin modificar el código (misma base de código para ambos entornos). La conexión queda
+documentada además en \archivo{deploy/HOSTING.md} y \archivo{docs/ARQUITECTURA.md} del repositorio,
+y el despliegue incluye la configuración de NGINX (\archivo{nginx-firulais.conf}).
+
 \section{Arquitectura del sistema}
 
 \begin{figure}[H]
