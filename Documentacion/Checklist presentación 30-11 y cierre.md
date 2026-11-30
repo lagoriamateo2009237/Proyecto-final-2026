@@ -14,7 +14,7 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 
 ### Thiago
 - [x] Mandar por Discord los `informe_*.md` que falten → están en la carpeta `Thiago-20261129…` y todo ya está integrado al LaTeX (29/11)
-- [ ] Mandar sus capturas pendientes → **subidas al LaTeX en la rama `thiago/cierre`**: root de SRV-WEB, panel de pfSense y troncal VoIP. Root de FTP ya estaba. Packet Tracer: se hace con PT abierto. FileZilla, Linphone, XAMPP y PuTTY: **en espera** (hace falta una PC con Windows)
+- [ ] Mandar sus capturas pendientes → **subidas al LaTeX en la rama `thiago/cierre`**: root de SRV-WEB, panel de pfSense y troncal VoIP. Root de FTP ya estaba. Packet Tracer: AP + 8 capturas hechas (30/11). FileZilla, Linphone, XAMPP y PuTTY: **en espera** (hace falta una PC con Windows)
 - [x] Confirmar el clúster BD → **lo arma Mateo**; Thiago conecta la app (SRV-WEB → VIP) cuando esté
 
 ### Camila

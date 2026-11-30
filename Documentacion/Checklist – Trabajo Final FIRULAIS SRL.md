@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), AP y capturas de Packet Tracer (Thiago, con PT), capturas desde Windows **en espera** (PuTTY, FileZilla, XAMPP, Linphone), captura de Discord de Hermes (falta token nuevo del bot) y revisión final.
+> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), capturas desde Windows **en espera** (PuTTY, FileZilla, XAMPP, Linphone), captura de Discord de Hermes (falta token nuevo del bot) y revisión final.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -83,9 +83,9 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 ## Fase 3: Simulación de red (punto 3)
 
 - [x] Simular **al menos un piso** en Cisco Packet Tracer o GNS3 → Planta Baja completa: 22 bocas, 18 PCs y 4 impresoras (hecho por Thiago)
-- [x] Incluir switches, router, VLANs, PCs, servidores y APs → hay router ISR 2911, switch 2960, VLANs, PCs y SRV-WEB (DNS + HTTP); **falta un AP**
-- [x] Probar la conectividad y sacar capturas → las 10 pruebas dan OK (cap. 4); faltan las capturas
-- [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `Planta baja conexiones .pkt`
+- [x] Incluir switches, router, VLANs, PCs, servidores y APs → router ISR 2911, switch 2960, VLANs, PCs, SRV-WEB (DNS + HTTP) y **AP-PB-01** en Fa0/23 (VLAN 28, WPA2-PSK) con la tablet TAB-PB-01 (30/11, `PacketTracer/completar_pt.js`)
+- [x] Probar la conectividad y sacar capturas → pruebas OK y 8 capturas en el cap. 4 (topología, ipconfig, ping entre VLANs, navegador, show vlan brief, show interfaces trunk, tablet ipconfig y ping) (30/11)
+- [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `PacketTracer/Planta baja FIRULAIS.pkt` (con el AP; el original `Planta baja conexiones .pkt` queda en la carpeta de Thiago)
 
 ## Fase 4: Mantenimiento y backups (puntos 4, 5 y 6) — hecho por Camila (archivos y manuales en su PC)
 
@@ -282,7 +282,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] **Portada**: logo, nombre del proyecto, integrantes, fecha de entrega → `preambulo.tex` completo (29/11): empresa CTM IT Service, 3 integrantes, Lic. Hugo Omar Arias, ciclo 2026, escuela y fecha 13/12
 - [x] **Índice** con numeración jerárquica y paginación exacta → lo genera LaTeX al compilar
 - [x] **Introducción técnica**: los criterios técnicos que va a aplicar la empresa de servicios → cap. 1
-- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Quedan 6 recuadros naranjas: PuTTY (cap. 5 y 10), Linphone (7), FileZilla (10), XAMPP (11) y Discord (12); y 2 de Packet Tracer (4) hasta sacar esas capturas
+- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Quedan 6 recuadros naranjas: PuTTY (cap. 5 y 10), Linphone (7), FileZilla (10), XAMPP (11) y Discord (12)
 - [x] **Conclusión final** → cap. 14 del informe
 - [x] **Glosario** (punto 19) → cap. 15 del informe
 - [x] **Bibliografía** en normas APA 7.ª edición (punto 20) → biblatex-apa (`referencias.bib`)
