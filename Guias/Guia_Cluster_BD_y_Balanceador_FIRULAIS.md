@@ -126,10 +126,29 @@ wsrep_sst_auth=sst:CLAVE_SST
 ```
 
 ```bash
-sudo chmod 640 /etc/mysql/mariadb.conf.d/60-galera.cnf    # tiene la clave SST
+sudo chown root:mysql /etc/mysql/mariadb.conf.d/60-galera.cnf   # MariaDB corre como mysql: tiene que poder leerlo
+sudo chmod 640 /etc/mysql/mariadb.conf.d/60-galera.cnf          # tiene la clave SST
 ```
 
 > `bind-address` con la IP propia (no `0.0.0.0`) es lo que permite que HAProxy use la VIP `:3306` sin conflicto de puerto. El `.18` en `wsrep_cluster_address` es el garbd de SRV-WEB.
+
+### AppArmor (en los dos nodos, antes de arrancar)
+
+El perfil de AppArmor que trae Ubuntu para MariaDB **no deja ejecutar el script de copia** (SST). Sin esto, DB02 se
+conecta al clúster y MariaDB se cae al pedir la copia, con estos mensajes:
+
+```
+[ERROR] WSREP: posix_spawnp(wsrep_sst_mariabackup --role 'joiner' ...) failed: 13
+audit: apparmor="DENIED" operation="exec" profile="mariadbd" name="/usr/bin/dash"
+```
+
+Solución usada (30/11): desactivar ese perfil en DB01 y DB02 (decisión de seguridad documentada en el informe; la
+base sigue limitada por UFW a la red interna):
+
+```bash
+sudo ln -s /etc/apparmor.d/mariadbd /etc/apparmor.d/disable/mariadbd   # no se carga al arrancar
+sudo apparmor_parser -R /etc/apparmor.d/mariadbd                         # se descarga ahora
+```
 
 ### Arrancar el clúster
 
@@ -267,13 +286,19 @@ vrrp_instance VI_DB {
     interface enp0s3            # nombre real de la NIC (ip -br a)
     virtual_router_id 25
     priority 150
+    advert_int 1
+    unicast_src_ip 192.168.20.17   # avisos VRRP directo al otro nodo
+    unicast_peer {
+        192.168.20.22
+    }
     virtual_ipaddress {
         192.168.20.25/24
     }
 }
 ```
 
-DB02 (BACKUP): igual con `state BACKUP` y `priority 100`.
+DB02 (BACKUP): igual con `state BACKUP`, `priority 100`, `unicast_src_ip 192.168.20.22` y `unicast_peer` `192.168.20.17`.
+Con *unicast* los avisos no dependen de la multidifusión, que en el puente sobre Wi-Fi no es confiable.
 
 ```bash
 sudo systemctl restart haproxy keepalived
@@ -336,7 +361,7 @@ Capturar cada paso: estado de HAProxy antes/después, la app respondiendo con un
 
 ## 9. Manual de uso del clúster (exigido por el enunciado)
 
-**Arranque en frío (todo apagado):** encender primero el nodo con más datos recientes (ver `seqno` en `/var/lib/mysql/grastate.dat`; por defecto DB01) y ejecutar `sudo galera_new_cluster` en él. Después `sudo systemctl start mariadb` en el otro nodo (y `garbd` arranca solo con SRV-WEB). Nunca ejecutar `galera_new_cluster` si el otro nodo está arriba: se crean dos clústeres separados.
+**Arranque en frío (todo apagado):** encender primero el nodo con más datos recientes (en Ubuntu 26.04 los datos están en `/var/lib/mariadb/`: ver `safe_to_bootstrap: 1` en `/var/lib/mariadb/grastate.dat`; si los dos nodos se apagaron en orden, es el último que se apagó: DB01) y ejecutar `sudo galera_new_cluster` en él. Después `sudo systemctl start mariadb` en el otro nodo (y `garbd` arranca solo con SRV-WEB). Nunca ejecutar `galera_new_cluster` si el otro nodo está arriba: se crean dos clústeres separados.
 
 **Estado del clúster:**
 
@@ -383,4 +408,5 @@ SHOW STATUS LIKE 'wsrep%';
 - Usuarios `firulais` para `.17` y `.22`: por la VIP, MariaDB ve la conexión desde el nodo con HAProxy.
 - La app se cambia en NGINX (`fastcgi_param DB_HOST`), no en `~/app-dai`; y `server_name` suma la VIP para el balanceo web.
 - La clave SST ya no está escrita en la guía (`CLAVE_SST`); el usuario SST se crea antes de arrancar el clúster, con `BINLOG MONITOR`.
+- (30/11, al armarlo) AppArmor bloquea el SST: se desactiva el perfil `mariadbd` en los dos nodos; `60-galera.cnf` con dueño `root:mysql`; Keepalived en *unicast*; los datos están en `/var/lib/mariadb/`.
 - El frontend web de HAProxy escucha solo en la VIP y en modo `http` (por `option httpchk`).

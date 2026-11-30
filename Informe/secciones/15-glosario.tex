@@ -20,6 +20,8 @@ Active Directory (AD) & Servicio de directorio de Windows Server que centraliza 
 Agente de IA & Programa que usa un modelo de lenguaje para realizar una tarea de forma autónoma \\
 API & \emph{Application Programming Interface}: la «puerta» por la que un programa le pide datos o acciones a otro \\
 API REST & Estilo de API que usa los métodos de HTTP (GET, POST, PUT, DELETE) sobre direcciones (rutas) \\
+AppArmor & Módulo de seguridad de Linux que limita qué archivos y programas puede usar cada servicio según un perfil \\
+Árbitro (\texttt{garbd}) & Miembro de un clúster Galera que vota pero no guarda datos; evita que el clúster se parta en dos (\emph{split-brain}) \\
 Asterisk & Software libre de central telefónica (PBX) para telefonía IP \\
 Boca & Punto de red en la pared (\emph{jack} RJ45) donde se conecta un equipo \\
 Buzón de voz & Servicio de la central que graba un mensaje cuando el interno no atiende \\
@@ -50,14 +52,17 @@ FTP / FTPS & Protocolo para transferir archivos; FTPS es FTP cifrado con TLS \\
 Galera Cluster & Replicación sincrónica de MariaDB entre varios nodos, donde todos aceptan escrituras \\
 Gateway (puerta de enlace) & Equipo por el que salen los paquetes hacia otras redes \\
 GPO & \emph{Group Policy Object}: conjunto de reglas de Active Directory que se aplica a usuarios o equipos (por ejemplo, mapear unidades) \\
+HAProxy & Balanceador de carga: recibe las conexiones y las reparte entre varios servidores, dejando de usar el que no responde \\
 HTML & Lenguaje de marcado que define la estructura y el contenido de una página web \\
 HTTP / HTTPS & Protocolo de la web; HTTPS es la versión cifrada con TLS \\
 IMAP / IMAPS & Protocolo para leer el correo dejando los mensajes en el servidor; IMAPS es su versión cifrada (puerto 993) \\
 Interno (extensión) & Número de teléfono interno de la central (por ejemplo 101) \\
 Inyección SQL & Ataque que mete código SQL en un formulario; se evita con consultas preparadas \\
 iSCSI & Protocolo que transporta comandos de disco SCSI por la red, para que un servidor use un disco remoto como si fuera local \\
+IP virtual (VIP) & Dirección IP que no pertenece a un equipo fijo: la tiene el nodo activo del clúster y pasa al otro si se cae \\
 JavaScript & Lenguaje que se ejecuta en el navegador y hace la página interactiva \\
 JSON & Formato de texto para intercambiar datos entre programas \\
+Keepalived & Servicio que mueve la IP virtual entre los nodos con el protocolo VRRP \\
 Kickstart & Archivo con las respuestas del instalador de CentOS para instalar el sistema sin intervención \\
 LAN / WAN & Red local de la empresa / red externa (Internet) \\
 Maildir & Formato de casilla en el que cada mensaje es un archivo dentro de la carpeta del usuario \\
@@ -93,6 +98,7 @@ SIP & Protocolo que establece, modifica y termina las llamadas de telefonía IP 
 SMTP / submission & Protocolo para enviar correo (puerto 25 entre servidores; 587, con usuario y TLS, para los clientes) \\
 Softphone & Programa que funciona como teléfono IP en una PC o celular \\
 SSH & Protocolo para administrar un servidor de forma remota y cifrada \\
+SST / IST & Copia completa (SST) o solo de los cambios que faltan (IST) que recibe un nodo de Galera al unirse al clúster \\
 Switch & Equipo que conecta los dispositivos de una red local \\
 TLS & Protocolo que cifra las comunicaciones (el de \texttt{https}) \\
 Transacción & Grupo de operaciones en la base que se hacen todas juntas o ninguna \\

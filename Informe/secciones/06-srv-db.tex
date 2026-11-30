@@ -236,12 +236,237 @@ Quit
 Cada conexión viene desde la IP del servidor web. Al terminar se apaga el registro
 (\cmd{SET GLOBAL general\_log=OFF}), porque guarda todas las consultas y ocupa espacio.
 
-\section{Clúster de base de datos y balanceo (punto 10.d)}
+\section{Clúster de base de datos y balanceo (punto 10.d)}\label{sec:cluster-bd}
 
-El presupuesto prevé el servidor de base de datos y el web en clúster (dos nodos cada uno). La arquitectura
-propuesta para MariaDB es \textbf{Galera Cluster} (replicación sincrónica multi-maestro, incluida en MariaDB) con
-un balanceador \textbf{HAProxy} delante de los nodos web y de base, de modo que si un nodo se apaga el otro sigue
-atendiendo \parencite{mariadb-galera}. En esta entrega quedó implementado un nodo de cada servidor.
+Con un solo servidor de base de datos, si SRV-DB se apaga el sistema web deja de funcionar. Para evitarlo armamos un
+\textbf{clúster Galera} de dos nodos (replicación sincrónica multi-maestro, incluida en MariaDB): los dos nodos
+tienen siempre los mismos datos y los dos aceptan escrituras \parencite{mariadb-galera}. Delante de los nodos va un
+balanceador \textbf{HAProxy} y una \textbf{IP virtual} (VIP) que maneja \textbf{Keepalived}: la aplicación se
+conecta siempre a la VIP, y si un nodo se cae la VIP y las consultas pasan al otro. La guía paso a paso está en
+\archivo{Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md}.
+
+\subsection{Diseño}
+
+\begin{table}[H]
+\centering
+\caption{Componentes del clúster de base de datos}\label{tab:cluster-bd}
+\begin{tabular}{@{}L{2.3cm}L{3.5cm}L{2.3cm}L{6.4cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Equipo} & \textbf{IP} & \textbf{Rol} \\ \midrule
+Nodo 1 (DB01) & SRV-DB & 192.168.20.17 & MariaDB + Galera, HAProxy, Keepalived (principal) \\
+Nodo 2 (DB02) & SRV-DB02 (clon de SRV-DB) & 192.168.20.22 & MariaDB + Galera, HAProxy, Keepalived (respaldo) \\
+Árbitro & \texttt{garbd} en SRV-WEB & 192.168.20.18 & Tercer voto del clúster, sin datos \\
+IP virtual & Keepalived & 192.168.20.25 & Base (3306), web (80) y estadísticas (8404) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  nodo/.style={draw=azulf,fill=azulc,rounded corners=2pt,font=\footnotesize,align=center,text width=3.1cm,minimum height=1.2cm},
+  vip/.style={draw=naranjaf,fill=naranjaf!10,rounded corners=2pt,font=\footnotesize,align=center,text width=3.4cm,minimum height=1cm},
+  enl/.style={thick,azulf,-{Stealth[length=2mm]}}]
+  \node[nodo] (web) {\textbf{SRV-WEB} (.18)\\NGINX + PHP\\árbitro \texttt{garbd}};
+  \node[vip,below=0.9cm of web] (vip) {\textbf{VIP 192.168.20.25}\\HAProxy + Keepalived};
+  \node[nodo,below left=1cm and 0.4cm of vip] (db1) {\textbf{DB01} (.17)\\MariaDB + Galera};
+  \node[nodo,below right=1cm and 0.4cm of vip] (db2) {\textbf{DB02} (.22)\\MariaDB + Galera};
+  \draw[enl] (web) -- node[right,font=\scriptsize]{3306} (vip);
+  \draw[enl] (vip) -- (db1);
+  \draw[enl] (vip) -- (db2);
+  \draw[enl,<->,naranjaf] (db1) -- node[below,font=\scriptsize]{replicación Galera (4567)} (db2);
+  \draw[enl,dashed,<->,gray] (web.west) -| node[pos=0.25,above,font=\scriptsize]{voto} (db1.north west);
+  \draw[enl,dashed,<->,gray] (web.east) -| node[pos=0.25,above,font=\scriptsize]{voto} (db2.north east);
+\end{tikzpicture}
+\caption{Clúster de base de datos: la aplicación entra siempre por la IP virtual}\label{fig:cluster-bd}
+\end{figure}
+
+Con dos nodos solos, si se corta la comunicación entre ellos ninguno sabe si el otro sigue vivo
+(\emph{split-brain}). El \textbf{árbitro} \texttt{garbd} en SRV-WEB agrega un tercer voto: el lado que tiene
+mayoría (2 de 3) sigue atendiendo. No guarda datos y casi no usa memoria.
+
+\subsection{Implementación}
+
+\begin{enumerate}
+  \item \textbf{Segundo nodo.} SRV-DB02 es un clon de SRV-DB (\cmd{VBoxManage clonevm}, con un snapshot previo
+        de SRV-DB para poder volver atrás). Al clon se le dio identidad propia: nombre \texttt{srv-db02},
+        \texttt{machine-id} y claves SSH nuevas, e IP \ip{192.168.20.22} en netplan. La primera vez se prende solo,
+        con SRV-DB apagado, porque arranca con la misma IP.
+  \item \textbf{Paquetes} en los dos nodos: \texttt{galera-4} (ya viene con MariaDB), \texttt{mariadb-backup}
+        (copias entre nodos), \texttt{haproxy} y \texttt{keepalived}.
+  \item \textbf{Firewall (UFW)} en los dos nodos, solo desde la red 192.168.20.0/24: 3306 (base), 4444 (copia
+        completa), 4567--4568 TCP y 4567 UDP (replicación), 80 y 8404 (HAProxy). Keepalived se comunica con el
+        protocolo VRRP, que UFW bloquea; se lo permitió en \archivo{/etc/ufw/before.rules}. Además,
+        \texttt{net.ipv4.ip\_nonlocal\_bind=1} deja que HAProxy escuche en la VIP en el nodo que no la tiene.
+  \item \textbf{Usuarios} (en DB01, antes de arrancar el clúster): \texttt{sst} para las copias entre nodos,
+        \texttt{haproxy\_check} para el control de salud de HAProxy, y el usuario de la aplicación
+        \texttt{firulais} también para las IPs de los nodos: al entrar por la VIP, MariaDB ve la conexión desde el
+        nodo que tiene HAProxy y no desde SRV-WEB.
+  \item \textbf{Galera}: el archivo \archivo{/etc/mysql/mariadb.conf.d/60-galera.cnf} (dueño \texttt{root:mysql},
+        permisos 640 porque tiene la clave del usuario \texttt{sst}). En DB02 cambian la IP y el nombre:
+\end{enumerate}
+
+\begin{lstlisting}[style=conf]
+[mariadb]
+binlog_format=ROW
+default-storage-engine=InnoDB
+innodb_autoinc_lock_mode=2
+bind-address=192.168.20.17            # en DB02: 192.168.20.22
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name=FIRULAIS_DB
+wsrep_cluster_address=gcomm://192.168.20.17,192.168.20.22,192.168.20.18
+wsrep_node_name=SRV-DB01              # en DB02: SRV-DB02
+wsrep_node_address=192.168.20.17      # en DB02: 192.168.20.22
+wsrep_sst_method=mariabackup
+wsrep_sst_auth=sst:********
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+  \item \textbf{Arranque}: en DB01 \cmd{sudo galera\_new\_cluster} crea el clúster; en DB02
+        \cmd{sudo systemctl restart mariadb} lo une, y DB01 le pasa una copia completa de la base (SST, con
+        \texttt{mariabackup}).
+\end{enumerate}
+
+\textbf{Problema encontrado: AppArmor.} La primera vez DB02 se conectó al clúster pero MariaDB se cerró al pedir la
+copia. El registro mostró que no pudo ejecutar el programa de copia, y el núcleo, que lo había bloqueado el perfil de
+AppArmor de MariaDB:
+
+\begin{lstlisting}[style=salida]
+[ERROR] WSREP: posix_spawnp(wsrep_sst_mariabackup --role 'joiner' --address '192.168.20.22' ...) failed: 13
+audit: apparmor="DENIED" operation="exec" class="file" profile="mariadbd" name="/usr/bin/dash"
+\end{lstlisting}
+
+El perfil que trae Ubuntu para MariaDB no contempla los scripts de copia de Galera (error 13: permiso denegado).
+Decidimos \textbf{desactivar ese perfil en los dos nodos}, que es la solución habitual para Galera en Ubuntu, y
+dejarlo documentado como decisión de seguridad: MariaDB sigue limitada por el firewall a la red interna y por los
+permisos de sus usuarios. Una mejora futura es reemplazarlo por reglas propias que permitan solo la copia.
+
+\begin{lstlisting}[style=consola]
+sudo ln -s /etc/apparmor.d/mariadbd /etc/apparmor.d/disable/mariadbd   # no se carga al arrancar
+sudo apparmor_parser -R /etc/apparmor.d/mariadbd                         # se descarga ahora
+\end{lstlisting}
+
+Con eso DB02 recibió la copia y quedó sincronizado:
+
+\begin{lstlisting}[style=salida]
+wsrep_local_state_comment   Synced
+wsrep_incoming_addresses    192.168.20.17:0,192.168.20.22:0
+wsrep_cluster_size          2
+wsrep_cluster_status        Primary
+wsrep_ready                 ON
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+  \item \textbf{HAProxy} (igual en los dos nodos) reparte las conexiones a la base entre DB01 y DB02 y deja de usar
+        el nodo que no responde; también balancea la web hacia SRV-WEB:
+\end{enumerate}
+
+\begin{lstlisting}[style=conf]
+frontend mysql_vip
+    bind 192.168.20.25:3306
+    default_backend galera
+backend galera
+    balance leastconn
+    option mysql-check user haproxy_check
+    server db01 192.168.20.17:3306 check
+    server db02 192.168.20.22:3306 check
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+  \item \textbf{Keepalived} pone la VIP en DB01 (prioridad 150) y la pasa a DB02 (prioridad 100) si DB01 deja de
+        responder. Los avisos VRRP van directo al otro nodo (\emph{unicast}), que es más confiable que la
+        multidifusión sobre Wi-Fi:
+\end{enumerate}
+
+\begin{lstlisting}[style=conf]
+vrrp_instance VI_DB {
+    state MASTER                  # en DB02: BACKUP
+    interface enp0s3
+    virtual_router_id 25
+    priority 150                  # en DB02: 100
+    unicast_src_ip 192.168.20.17  # en DB02: 192.168.20.22
+    unicast_peer { 192.168.20.22 }
+    virtual_ipaddress { 192.168.20.25/24 }
+}
+\end{lstlisting}
+
+\begin{enumerate}[resume]
+  \item \textbf{SRV-WEB}: se instaló el árbitro (\texttt{galera-arbitrator-4}; en Ubuntu el servicio se llama
+        \texttt{garb} y se configura en \archivo{/etc/default/garb}) y la aplicación pasó a usar la VIP. Para
+        hacerlo sin errores armamos el comando \cmd{conectar-cluster} (\archivo{Informe/scripts/conectar-cluster.sh}),
+        que prueba la VIP y el usuario antes de cambiar \texttt{DB\_HOST} en NGINX, y \cmd{volver-a-srv-db} para
+        deshacerlo:
+\end{enumerate}
+
+\begin{lstlisting}[style=salida]
+$ sudo ARBITRO=si NODOS="192.168.20.17 192.168.20.22" GRUPO=FIRULAIS_DB conectar-cluster
+1) ¿Responde la base en la VIP 192.168.20.25:3306?
+   OK     puerto 3306 abierto
+2) ¿Entra el usuario de la app por la VIP?
+   OK     atendió el nodo srv-db (112 equipos)
+3) NGINX: DB_HOST -> 192.168.20.25
+          20:        fastcgi_param DB_HOST 192.168.20.25;
+   OK     NGINX recargado (copia de la configuración anterior en /root/firulais.nginx.antes-cluster)
+4) Árbitro garbd
+   OK     garbd activo (nodos: 192.168.20.17:4567 192.168.20.22:4567, grupo FIRULAIS_DB)
+5) Prueba de la app por HTTP
+   OK     la API consulta la base por la VIP (401 = el usuario de prueba no existe, es lo esperado)
+\end{lstlisting}
+
+\pendiente{VIP en DB01 (\cmd{ip -br a}), estado \texttt{wsrep\_*} en los dos nodos, servicio \texttt{garb} activo
+en SRV-WEB y página de estadísticas de HAProxy (\url{http://192.168.20.25:8404/stats}) con los nodos en verde.}
+
+\subsection{Pruebas}
+
+Desde SRV-WEB, por la VIP y con el usuario de la aplicación, consultamos qué nodo atendió y cuántos miembros tenía el
+clúster, y llamamos a la API del sistema; después apagamos MariaDB en DB01 y repetimos:
+
+\begin{lstlisting}[style=salida]
+                                nodo que atendió   miembros   API
+Clúster completo                srv-db02           3          401
+MariaDB de DB01 apagada         srv-db02           2          401
+DB01 de vuelta                  srv-db02           3          401
+\end{lstlisting}
+
+\begin{longtable}{@{}C{0.6cm}L{5.2cm}L{8.2cm}@{}}
+\caption{Pruebas del clúster de base de datos}\label{tab:pruebas-cluster}\\
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{\#} & \textbf{Prueba} & \textbf{Resultado} \\ \midrule
+\endhead
+1 & Unión de DB02 al clúster & \ok{} Copia completa recibida; \texttt{Synced}, \texttt{Primary}, 2 nodos \\
+2 & Árbitro en SRV-WEB & \ok{} El clúster pasa a 3 miembros (2 nodos + árbitro) \\
+3 & Aplicación por la VIP & \ok{} \cmd{conectar-cluster} en OK; la API responde consultando la base \\
+4 & Caída de MariaDB en DB01 & \ok{} La aplicación sigue respondiendo (atiende DB02); el clúster queda con 2 miembros \\
+5 & Recuperación de DB01 & \ok{} Vuelve solo al clúster y otra vez son 3 miembros \\
+\bottomrule
+\end{longtable}
+
+\pendiente{la aplicación funcionando con DB01 apagado y, como prueba extra, apagar la VM de DB01 para ver la VIP
+pasar a DB02 (\cmd{ip -br a} en DB02).}
+
+\subsection{Manual de uso del clúster}
+
+\begin{itemize}
+  \item \textbf{Arranque en frío}, prendiendo de a una VM: primero \textbf{DB01} y en él
+        \cmd{sudo galera\_new\_cluster}; después \textbf{DB02}, que se une sola; por último \textbf{SRV-WEB}, que
+        arranca el árbitro. \texttt{galera\_new\_cluster} se ejecuta solo en el nodo que se apagó último (en el archivo
+        \archivo{grastate.dat} de la carpeta \archivo{/var/lib/mariadb/} figura \texttt{safe\_to\_bootstrap: 1}); si se ejecuta con el otro
+        nodo prendido se arman dos clústeres separados.
+  \item \textbf{Apagado}: SRV-WEB, después DB02 y \textbf{DB01 último}, así el próximo arranque empieza por él.
+  \item \textbf{Estado}: \cmd{sudo mariadb -e "SHOW STATUS LIKE 'wsrep\%'"} (claves: \texttt{wsrep\_cluster\_size},
+        \texttt{wsrep\_cluster\_status} = \texttt{Primary}, \texttt{wsrep\_local\_state\_comment} =
+        \texttt{Synced}). La VIP se ve con \cmd{ip -br a} en el nodo que la tiene.
+  \item \textbf{Nodo caído}: con \cmd{sudo systemctl start mariadb} vuelve solo; si estuvo poco tiempo afuera recibe
+        solo lo que le falta (IST) y si no, una copia completa (SST).
+  \item \textbf{Volver a un solo servidor}: en SRV-WEB, \cmd{sudo volver-a-srv-db} deja la aplicación usando
+        \ip{192.168.20.17} y apaga el árbitro.
+  \item \textbf{Respaldo}: en cualquier nodo sincronizado,
+        \cmd{sudo mariadb-dump --single-transaction --databases firulais > respaldo.sql}.
+\end{itemize}
 
 \section{Comandos útiles}
 
@@ -253,4 +478,7 @@ sudo mysql -e "SHOW DATABASES;"
 sudo mysql firulais -e "SHOW TABLES;"
 sudo mysql -e "SELECT user, host FROM mysql.user;"
 sudo mysqldump firulais > firulais-$(date +%F).sql   # copia de seguridad
+sudo mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_size';"   # miembros del clúster
+ip -br a | grep 192.168.20.25                   # ¿este nodo tiene la VIP?
+sudo galera_new_cluster                         # SOLO arranque en frío, en el último nodo apagado
 \end{lstlisting}

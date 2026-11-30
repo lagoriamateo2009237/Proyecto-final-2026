@@ -35,7 +35,7 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 - [x] Reemplazar si quedó algún recuadro naranja con las capturas que manden → no queda ninguno (30/11)
 
 ### Temprano (lo antes posible) — Thiago
-- [ ] Ejecutar el clúster de BD + balanceador (guía lista, §2 a §8) o confirmar que se presenta como diseño
+- [x] Ejecutar el clúster de BD + balanceador (guía lista, §2 a §8) → armado y probado el 30/11; la app usa la VIP `.25`
 - [ ] Captura de `smbstatus` si faltara algo del punto 14
 
 ### Media tarde (14:00 - 16:00) — Todos
