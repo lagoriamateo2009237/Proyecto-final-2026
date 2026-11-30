@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 17:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 18:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1460,7 +1460,7 @@ Package hyperref Info: Link coloring OFF on input line 13.
 \openout5 = `main.out'.
 
  (./secciones/00-portada.tex
-<img/escuela-logo.png, id=939, 1027.84pt x 1027.84pt>
+<img/escuela-logo.png, id=955, 1027.84pt x 1027.84pt>
 File: img/escuela-logo.png Graphic file (type png)
 <use img/escuela-logo.png>
 Package pdftex.def Info: img/escuela-logo.png  used on input line 12.
@@ -1571,10 +1571,10 @@ LaTeX Info: Redefining \. on input line 95.
 LaTeX Info: Redefining \% on input line 95.
 Package cleveref Info: loaded `spanish' language definitions on input line 95.
  [3]
-LaTeX Info: Redefining \sptext on input line 128.
-LaTeX Info: Redefining \. on input line 128.
-LaTeX Info: Redefining \% on input line 128.
-Package cleveref Info: loaded `spanish' language definitions on input line 128.
+LaTeX Info: Redefining \sptext on input line 127.
+LaTeX Info: Redefining \. on input line 127.
+LaTeX Info: Redefining \% on input line 127.
+Package cleveref Info: loaded `spanish' language definitions on input line 127.
 
  [4]
 LaTeX Info: Redefining \sptext on input line 161.
@@ -1590,12 +1590,12 @@ Package cleveref Info: loaded `spanish' language definitions on input line 194.
 
 
 [6]
-Overfull \hbox (2.79823pt too wide) detected at line 199
+Overfull \hbox (2.79823pt too wide) detected at line 203
 \T1/lmr/m/n/10.95 20.10. 
  []
 
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-15.
+19.
 (/usr/share/texlive/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1603,10 +1603,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Info: Redefining \sptext on input line 224.
-LaTeX Info: Redefining \. on input line 224.
-LaTeX Info: Redefining \% on input line 224.
-Package cleveref Info: loaded `spanish' language definitions on input line 224.
+LaTeX Info: Redefining \sptext on input line 225.
+LaTeX Info: Redefining \. on input line 225.
+LaTeX Info: Redefining \% on input line 225.
+Package cleveref Info: loaded `spanish' language definitions on input line 225.
 
  [7])
 \tf@toc=\write6
@@ -1624,70 +1624,70 @@ Package cleveref Info: loaded `spanish' language definitions on input line 1.
 [9
 
 ]
-Overfull \hbox (2.79823pt too wide) detected at line 46
+Overfull \hbox (2.79823pt too wide) detected at line 47
 \T1/lmr/m/n/10.95 14.10. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 47
+Overfull \hbox (2.79823pt too wide) detected at line 48
 \T1/lmr/m/n/10.95 14.11. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 48
+Overfull \hbox (2.79823pt too wide) detected at line 49
 \T1/lmr/m/n/10.95 14.12. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 49
+Overfull \hbox (2.79823pt too wide) detected at line 50
 \T1/lmr/m/n/10.95 14.13. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 50
+Overfull \hbox (2.79823pt too wide) detected at line 51
 \T1/lmr/m/n/10.95 14.14. 
  []
 
-LaTeX Info: Redefining \sptext on input line 56.
-LaTeX Info: Redefining \. on input line 56.
-LaTeX Info: Redefining \% on input line 56.
-Package cleveref Info: loaded `spanish' language definitions on input line 56.
+LaTeX Info: Redefining \sptext on input line 57.
+LaTeX Info: Redefining \. on input line 57.
+LaTeX Info: Redefining \% on input line 57.
+Package cleveref Info: loaded `spanish' language definitions on input line 57.
 [10]
-Overfull \hbox (2.79823pt too wide) detected at line 61
+Overfull \hbox (2.79823pt too wide) detected at line 62
 \T1/lmr/m/n/10.95 15.10. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 62
+Overfull \hbox (2.79823pt too wide) detected at line 63
 \T1/lmr/m/n/10.95 15.11. 
  []
 
-LaTeX Info: Redefining \sptext on input line 83.
-LaTeX Info: Redefining \. on input line 83.
-LaTeX Info: Redefining \% on input line 83.
-Package cleveref Info: loaded `spanish' language definitions on input line 83.
+LaTeX Info: Redefining \sptext on input line 84.
+LaTeX Info: Redefining \. on input line 84.
+LaTeX Info: Redefining \% on input line 84.
+Package cleveref Info: loaded `spanish' language definitions on input line 84.
 [11{/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
-Overfull \hbox (2.79823pt too wide) detected at line 86
+Overfull \hbox (2.79823pt too wide) detected at line 87
 \T1/lmr/m/n/10.95 19.10. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 87
+Overfull \hbox (2.79823pt too wide) detected at line 88
 \T1/lmr/m/n/10.95 19.11. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 88
+Overfull \hbox (2.79823pt too wide) detected at line 89
 \T1/lmr/m/n/10.95 19.12. 
  []
 
 
-Overfull \hbox (2.79823pt too wide) detected at line 89
+Overfull \hbox (2.79823pt too wide) detected at line 90
 \T1/lmr/m/n/10.95 19.13. 
  []
 
 
-Overfull \hbox (0.93552pt too wide) in paragraph at lines 94--94
+Overfull \hbox (0.93552pt too wide) in paragraph at lines 95--95
  [][] [][]\T1/lmr/m/n/10.95 (-20) El sis-te-ma FI-RU-LAIS fun-cio-nan-do en XAM
 PP (\T1/lmtt/m/n/10.95 localhost/firulais/public\T1/lmr/m/n/10.95 (-20) ), 
  []
@@ -1707,10 +1707,10 @@ Package cleveref Info: loaded `spanish' language definitions on input line 1.
  [13
 
 ]
-LaTeX Info: Redefining \sptext on input line 82.
-LaTeX Info: Redefining \. on input line 82.
-LaTeX Info: Redefining \% on input line 82.
-Package cleveref Info: loaded `spanish' language definitions on input line 82.
+LaTeX Info: Redefining \sptext on input line 79.
+LaTeX Info: Redefining \. on input line 79.
+LaTeX Info: Redefining \% on input line 79.
+Package cleveref Info: loaded `spanish' language definitions on input line 79.
  [14])
 \tf@lot=\write8
 \openout8 = `main.lot'.
@@ -1743,7 +1743,7 @@ LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
  [5]
 Cap\'{\i }tulo 2.
-<img/gantt-openproject.png, id=1643, 1195.1049pt x 845.0772pt>
+<img/gantt-openproject.png, id=1669, 1195.1049pt x 845.0772pt>
 File: img/gantt-openproject.png Graphic file (type png)
 <use img/gantt-openproject.png>
 Package pdftex.def Info: img/gantt-openproject.png  used on input line 45.
@@ -2005,7 +2005,7 @@ Overfull \hbox (36.48753pt too wide) in paragraph at lines 50--51
 [25
 
 ]
-<img/pt-01-topologia.png, id=1763, 496.85625pt x 248.42813pt>
+<img/pt-01-topologia.png, id=1789, 496.85625pt x 248.42813pt>
 File: img/pt-01-topologia.png Graphic file (type png)
 <use img/pt-01-topologia.png>
 Package pdftex.def Info: img/pt-01-topologia.png  used on input line 55.
@@ -2066,19 +2066,19 @@ LaTeX Info: Redefining \% on input line 236.
 Package cleveref Info: loaded `spanish' language definitions on input line 236.
 
 [30]
-<img/pt-02-prueba-ipconfig-ping.png, id=1832, 481.8pt x 432.86719pt>
+<img/pt-02-prueba-ipconfig-ping.png, id=1858, 481.8pt x 432.86719pt>
 File: img/pt-02-prueba-ipconfig-ping.png Graphic file (type png)
 <use img/pt-02-prueba-ipconfig-ping.png>
 Package pdftex.def Info: img/pt-02-prueba-ipconfig-ping.png  used on input line
  239.
 (pdftex.def)             Requested size: 308.71106pt x 277.36429pt.
-<img/pt-03-prueba-ping-vlan27.png, id=1833, 481.8pt x 135.50626pt>
+<img/pt-03-prueba-ping-vlan27.png, id=1859, 481.8pt x 135.50626pt>
 File: img/pt-03-prueba-ping-vlan27.png Graphic file (type png)
 <use img/pt-03-prueba-ping-vlan27.png>
 Package pdftex.def Info: img/pt-03-prueba-ping-vlan27.png  used on input line 2
 41.
 (pdftex.def)             Requested size: 308.71106pt x 86.82707pt.
-<img/pt-04-prueba-navegador.png, id=1834, 617.30624pt x 180.675pt>
+<img/pt-04-prueba-navegador.png, id=1860, 617.30624pt x 180.675pt>
 File: img/pt-04-prueba-navegador.png Graphic file (type png)
 <use img/pt-04-prueba-navegador.png>
 Package pdftex.def Info: img/pt-04-prueba-navegador.png  used on input line 243
@@ -2089,25 +2089,25 @@ LaTeX Info: Redefining \% on input line 243.
 Package cleveref Info: loaded `spanish' language definitions on input line 243.
 
  [31 <./img/pt-02-prueba-ipconfig-ping.png>]
-<img/pt-05-show-vlan-brief.png, id=1839, 481.8pt x 222.07968pt>
+<img/pt-05-show-vlan-brief.png, id=1866, 481.8pt x 222.07968pt>
 File: img/pt-05-show-vlan-brief.png Graphic file (type png)
 <use img/pt-05-show-vlan-brief.png>
 Package pdftex.def Info: img/pt-05-show-vlan-brief.png  used on input line 245.
 
 (pdftex.def)             Requested size: 308.71106pt x 142.29993pt.
-<img/pt-06-show-interfaces-trunk.png, id=1840, 481.8pt x 131.74219pt>
+<img/pt-06-show-interfaces-trunk.png, id=1867, 481.8pt x 131.74219pt>
 File: img/pt-06-show-interfaces-trunk.png Graphic file (type png)
 <use img/pt-06-show-interfaces-trunk.png>
 Package pdftex.def Info: img/pt-06-show-interfaces-trunk.png  used on input lin
 e 247.
 (pdftex.def)             Requested size: 308.71106pt x 84.4152pt.
-<img/pt-07-tablet-ipconfig.png, id=1841, 481.8pt x 112.92188pt>
+<img/pt-07-tablet-ipconfig.png, id=1868, 481.8pt x 112.92188pt>
 File: img/pt-07-tablet-ipconfig.png Graphic file (type png)
 <use img/pt-07-tablet-ipconfig.png>
 Package pdftex.def Info: img/pt-07-tablet-ipconfig.png  used on input line 248.
 
 (pdftex.def)             Requested size: 308.71106pt x 72.3559pt.
-<img/pt-08-tablet-ping.png, id=1842, 481.8pt x 101.62968pt>
+<img/pt-08-tablet-ping.png, id=1869, 481.8pt x 101.62968pt>
 File: img/pt-08-tablet-ping.png Graphic file (type png)
 <use img/pt-08-tablet-ping.png>
 Package pdftex.def Info: img/pt-08-tablet-ping.png  used on input line 249.
@@ -2187,10 +2187,14 @@ Overfull \hbox (5.32082pt too wide) in alignment at lines 21--33
 [42
 
 ]
-LaTeX Info: Redefining \. on input line 76.
-LaTeX Info: Redefining \% on input line 76.
-Package cleveref Info: loaded `spanish' language definitions on input line 76.
- [43] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+LaTeX Info: Redefining \. on input line 70.
+LaTeX Info: Redefining \% on input line 70.
+Package cleveref Info: loaded `spanish' language definitions on input line 70.
+ [43]
+LaTeX Info: Redefining \. on input line 83.
+LaTeX Info: Redefining \% on input line 83.
+Package cleveref Info: loaded `spanish' language definitions on input line 83.
+ [44] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
@@ -2198,38 +2202,35 @@ File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 96.
-LaTeX Info: Redefining \. on input line 114.
-LaTeX Info: Redefining \% on input line 114.
-Package cleveref Info: loaded `spanish' language definitions on input line 114.
-
- [44]
-<img/putty-01-02-configuracion-huella.png, id=1941, 807.7678pt x 332.74312pt>
+<img/putty-01-02-configuracion-huella.png, id=1952, 807.7678pt x 332.74312pt>
 File: img/putty-01-02-configuracion-huella.png Graphic file (type png)
 <use img/putty-01-02-configuracion-huella.png>
 Package pdftex.def Info: img/putty-01-02-configuracion-huella.png  used on inpu
 t line 118.
 (pdftex.def)             Requested size: 396.91325pt x 163.5025pt.
-<img/putty-04-sesiones-servidores.png, id=1944, 573.64313pt x 543.53062pt>
+LaTeX Info: Redefining \. on input line 119.
+LaTeX Info: Redefining \% on input line 119.
+Package cleveref Info: loaded `spanish' language definitions on input line 119.
+
+ [45]
+<img/putty-04-sesiones-servidores.png, id=1978, 573.64313pt x 543.53062pt>
 File: img/putty-04-sesiones-servidores.png Graphic file (type png)
 <use img/putty-04-sesiones-servidores.png>
 Package pdftex.def Info: img/putty-04-sesiones-servidores.png  used on input li
 ne 125.
 (pdftex.def)             Requested size: 374.86775pt x 355.19824pt.
-LaTeX Info: Redefining \. on input line 126.
-LaTeX Info: Redefining \% on input line 126.
-Package cleveref Info: loaded `spanish' language definitions on input line 126.
+LaTeX Info: Redefining \. on input line 132.
+LaTeX Info: Redefining \% on input line 132.
+Package cleveref Info: loaded `spanish' language definitions on input line 132.
 
- [45 <./img/putty-01-02-configuracion-huella.png>]
-Overfull \hbox (64.82701pt too wide) in paragraph at lines 140--157
+ [46 <./img/putty-01-02-configuracion-huella.png> <./img/putty-04-sesiones-serv
+idores.png>]
+Overfull \hbox (181.9327pt too wide) in paragraph at lines 140--159
  [][] 
  []
 
-LaTeX Info: Redefining \. on input line 158.
-LaTeX Info: Redefining \% on input line 158.
-Package cleveref Info: loaded `spanish' language definitions on input line 158.
 
-[46 <./img/putty-04-sesiones-servidores.png>]
-Overfull \hbox (13.50278pt too wide) in paragraph at lines 159--162
+Overfull \hbox (13.50278pt too wide) in paragraph at lines 161--164
 []\T1/lmr/m/n/10.95 (-20) Para lle-var los ser-vi-do-res a la red de-fi-ni-ti-v
 a de FI-RU-LAIS (la sa-la de ser-vi-do-res, 192.168.10.0/24
  []
@@ -2247,7 +2248,7 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 ]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <9> on input line 61.
-<img/ad-unidades.png, id=1993, 1027.84pt x 770.88pt>
+<img/ad-unidades.png, id=2019, 1027.84pt x 770.88pt>
 File: img/ad-unidades.png Graphic file (type png)
 <use img/ad-unidades.png>
 Package pdftex.def Info: img/ad-unidades.png  used on input line 72.
@@ -2267,7 +2268,7 @@ Overfull \hbox (4.70218pt too wide) in paragraph at lines 14--23
  [][] 
  []
 
-<img/cluster-arquitectura.png, id=2006, 481.8pt x 325.215pt>
+<img/cluster-arquitectura.png, id=2032, 481.8pt x 325.215pt>
 File: img/cluster-arquitectura.png Graphic file (type png)
 <use img/cluster-arquitectura.png>
 Package pdftex.def Info: img/cluster-arquitectura.png  used on input line 30.
@@ -2279,12 +2280,12 @@ LaTeX Info: Redefining \. on input line 59.
 LaTeX Info: Redefining \% on input line 59.
 Package cleveref Info: loaded `spanish' language definitions on input line 59.
  [52 <./img/cluster-arquitectura.png (PNG copy)>]
-<img/cluster-csv.png, id=2029, 1027.84pt x 770.88pt>
+<img/cluster-csv.png, id=2055, 1027.84pt x 770.88pt>
 File: img/cluster-csv.png Graphic file (type png)
 <use img/cluster-csv.png>
 Package pdftex.def Info: img/cluster-csv.png  used on input line 84.
 (pdftex.def)             Requested size: 374.86775pt x 281.15126pt.
-<img/cluster-failover.png, id=2030, 1027.84pt x 770.88pt>
+<img/cluster-failover.png, id=2056, 1027.84pt x 770.88pt>
 File: img/cluster-failover.png Graphic file (type png)
 <use img/cluster-failover.png>
 Package pdftex.def Info: img/cluster-failover.png  used on input line 86.
@@ -2308,7 +2309,7 @@ LaTeX Info: Redefining \% on input line 109.
 Package cleveref Info: loaded `spanish' language definitions on input line 109.
 
  [56]
-<img/01-srv-db-estado.png, id=2082, 1284.8pt x 803.0pt>
+<img/01-srv-db-estado.png, id=2108, 1284.8pt x 803.0pt>
 File: img/01-srv-db-estado.png Graphic file (type png)
 <use img/01-srv-db-estado.png>
 Package pdftex.def Info: img/01-srv-db-estado.png  used on input line 121.
@@ -2349,40 +2350,100 @@ Overfull \hbox (1.68385pt too wide) in paragraph at lines 218--220
 10.95 firulais@192.168.20.18
  []
 
-LaTeX Info: Redefining \. on input line 245.
-LaTeX Info: Redefining \% on input line 245.
-Package cleveref Info: loaded `spanish' language definitions on input line 245.
+LaTeX Info: Redefining \. on input line 247.
+LaTeX Info: Redefining \% on input line 247.
+Package cleveref Info: loaded `spanish' language definitions on input line 247.
 
-[59]) (./secciones/07-voip.tex
+[59]
+Overfull \hbox (2.77544pt too wide) in paragraph at lines 255--255
+[]|\T1/lmr/bx/n/10.95 (-20) Componente|  
+ []
+
+
+Overfull \hbox (7.54721pt too wide) in paragraph at lines 253--262
+ [][] 
+ []
+
+LaTeX Info: Redefining \. on input line 301.
+LaTeX Info: Redefining \% on input line 301.
+Package cleveref Info: loaded `spanish' language definitions on input line 301.
+
+[60]
+Overfull \hbox (10.2917pt too wide) in paragraph at lines 326--329
+[]\T1/lmr/bx/n/10.95 (-20) Arranque\T1/lmr/m/n/10.95 (-20) : en DB01 \T1/lmtt/m
+/n/10.95 sudo galera_new_cluster \T1/lmr/m/n/10.95 (-20) crea el clús-ter; en D
+B02 \T1/lmtt/m/n/10.95 sudo systemctl
+ []
+
+LaTeX Info: Redefining \. on input line 350.
+LaTeX Info: Redefining \% on input line 350.
+Package cleveref Info: loaded `spanish' language definitions on input line 350.
+
+[61]
+Overfull \hbox (65.28864pt too wide) in paragraph at lines 395--400
+\T1/lmr/m/n/10.95 (-20) cer-lo sin erro-res ar-ma-mos el co-man-do \T1/lmtt/m/n
+/10.95 conectar-cluster \T1/lmr/m/n/10.95 (-20) (\T1/lmtt/m/n/10.95 Informe/scr
+ipts/conectar-cluster.sh\T1/lmr/m/n/10.95 (-20) ),
+ []
+
+LaTeX Info: Redefining \. on input line 415.
+LaTeX Info: Redefining \% on input line 415.
+Package cleveref Info: loaded `spanish' language definitions on input line 415.
+
+[62]
+Overfull \hbox (34.59677pt too wide) in paragraph at lines 448--453
+[]\T1/lmr/bx/n/10.95 (-20) Arranque en frío\T1/lmr/m/n/10.95 (-20) , pren-dien-
+do de a una VM: pri-me-ro \T1/lmr/bx/n/10.95 (-20) DB01 \T1/lmr/m/n/10.95 (-20)
+ y en él \T1/lmtt/m/n/10.95 sudo galera_new_cluster\T1/lmr/m/n/10.95 (-20) ;
+ []
+
+
+Overfull \hbox (21.72858pt too wide) in paragraph at lines 454--457
+[]\T1/lmr/bx/n/10.95 (-20) Estado\T1/lmr/m/n/10.95 (-20) : \T1/lmtt/m/n/10.95 s
+udo mariadb -e "SHOW STATUS LIKE 'wsrep$ $%'" \T1/lmr/m/n/10.95 (-20) (cla-ves:
+ \T1/lmtt/m/n/10.95 wsrep_cluster_size\T1/lmr/m/n/10.95 (-20) ,
+ []
+
+LaTeX Info: Redefining \. on input line 461.
+LaTeX Info: Redefining \% on input line 461.
+Package cleveref Info: loaded `spanish' language definitions on input line 461.
+
+[63]
+Overfull \hbox (0.54463pt too wide) in paragraph at lines 461--463
+[]\T1/lmr/bx/n/10.95 (-20) Respaldo\T1/lmr/m/n/10.95 (-20) : en cual-quier no-d
+o sin-cro-ni-za-do, \T1/lmtt/m/n/10.95 sudo mariadb-dump --single-transaction
+ []
+
+) (./secciones/07-voip.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [60]
+ [64]
 Cap\'{\i }tulo 14.
 
 Overfull \hbox (113.82904pt too wide) in paragraph at lines 48--59
  [][] 
  []
 
-[61
+[65
 
 ]
 LaTeX Info: Redefining \. on input line 102.
 LaTeX Info: Redefining \% on input line 102.
 Package cleveref Info: loaded `spanish' language definitions on input line 102.
 
- [62]
+ [66]
 LaTeX Info: Redefining \. on input line 154.
 LaTeX Info: Redefining \% on input line 154.
 Package cleveref Info: loaded `spanish' language definitions on input line 154.
 
- [63]
-<img/voip-01-red-y-ping.png, id=2223, 1284.8pt x 803.0pt>
+ [67]
+<img/voip-01-red-y-ping.png, id=2341, 1284.8pt x 803.0pt>
 File: img/voip-01-red-y-ping.png Graphic file (type png)
 <use img/voip-01-red-y-ping.png>
 Package pdftex.def Info: img/voip-01-red-y-ping.png  used on input line 205.
 (pdftex.def)             Requested size: 374.86775pt x 234.28535pt.
-<img/voip-02-asterisk.png, id=2224, 1284.8pt x 803.0pt>
+<img/voip-02-asterisk.png, id=2342, 1284.8pt x 803.0pt>
 File: img/voip-02-asterisk.png Graphic file (type png)
 <use img/voip-02-asterisk.png>
 Package pdftex.def Info: img/voip-02-asterisk.png  used on input line 207.
@@ -2391,13 +2452,13 @@ LaTeX Info: Redefining \. on input line 207.
 LaTeX Info: Redefining \% on input line 207.
 Package cleveref Info: loaded `spanish' language definitions on input line 207.
 
- [64]
-<img/voip-03-plan-marcado.png, id=2250, 1284.8pt x 803.0pt>
+ [68]
+<img/voip-03-plan-marcado.png, id=2368, 1284.8pt x 803.0pt>
 File: img/voip-03-plan-marcado.png Graphic file (type png)
 <use img/voip-03-plan-marcado.png>
 Package pdftex.def Info: img/voip-03-plan-marcado.png  used on input line 208.
 (pdftex.def)             Requested size: 418.96548pt x 261.85411pt.
-<img/voip-04-ufw-fail2ban.png, id=2251, 1284.8pt x 803.0pt>
+<img/voip-04-ufw-fail2ban.png, id=2369, 1284.8pt x 803.0pt>
 File: img/voip-04-ufw-fail2ban.png Graphic file (type png)
 <use img/voip-04-ufw-fail2ban.png>
 Package pdftex.def Info: img/voip-04-ufw-fail2ban.png  used on input line 210.
@@ -2406,21 +2467,21 @@ LaTeX Info: Redefining \. on input line 210.
 LaTeX Info: Redefining \% on input line 210.
 Package cleveref Info: loaded `spanish' language definitions on input line 210.
 
- [65 <./img/voip-01-red-y-ping.png (PNG copy)> <./img/voip-02-asterisk.png (PNG
+ [69 <./img/voip-01-red-y-ping.png (PNG copy)> <./img/voip-02-asterisk.png (PNG
  copy)>]
 LaTeX Info: Redefining \. on input line 221.
 LaTeX Info: Redefining \% on input line 221.
 Package cleveref Info: loaded `spanish' language definitions on input line 221.
 
- [66 <./img/voip-03-plan-marcado.png (PNG copy)> <./img/voip-04-ufw-fail2ban.pn
+ [70 <./img/voip-03-plan-marcado.png (PNG copy)> <./img/voip-04-ufw-fail2ban.pn
 g (PNG copy)>]
-<img/voip-05-llamada-en-curso.png, id=2261, 1284.8pt x 803.0pt>
+<img/voip-05-llamada-en-curso.png, id=2380, 1284.8pt x 803.0pt>
 File: img/voip-05-llamada-en-curso.png Graphic file (type png)
 <use img/voip-05-llamada-en-curso.png>
 Package pdftex.def Info: img/voip-05-llamada-en-curso.png  used on input line 2
 65.
 (pdftex.def)             Requested size: 418.96548pt x 261.85411pt.
-<img/voip-06-cdr-y-buzon.png, id=2262, 1284.8pt x 803.0pt>
+<img/voip-06-cdr-y-buzon.png, id=2381, 1284.8pt x 803.0pt>
 File: img/voip-06-cdr-y-buzon.png Graphic file (type png)
 <use img/voip-06-cdr-y-buzon.png>
 Package pdftex.def Info: img/voip-06-cdr-y-buzon.png  used on input line 267.
@@ -2429,26 +2490,26 @@ LaTeX Info: Redefining \. on input line 267.
 LaTeX Info: Redefining \% on input line 267.
 Package cleveref Info: loaded `spanish' language definitions on input line 267.
 
- [67]
+ [71]
 LaTeX Info: Redefining \. on input line 276.
 LaTeX Info: Redefining \% on input line 276.
 Package cleveref Info: loaded `spanish' language definitions on input line 276.
 
- [68 <./img/voip-05-llamada-en-curso.png (PNG copy)> <./img/voip-06-cdr-y-buzon
+ [72 <./img/voip-05-llamada-en-curso.png (PNG copy)> <./img/voip-06-cdr-y-buzon
 .png (PNG copy)>]
-<img/voip-10-linphone-cuenta.png, id=2296, 1023.07219pt x 233.37187pt>
+<img/voip-10-linphone-cuenta.png, id=2415, 1023.07219pt x 233.37187pt>
 File: img/voip-10-linphone-cuenta.png Graphic file (type png)
 <use img/voip-10-linphone-cuenta.png>
 Package pdftex.def Info: img/voip-10-linphone-cuenta.png  used on input line 28
 7.
 (pdftex.def)             Requested size: 396.91325pt x 90.53749pt.
-<img/voip-11-linphone-llamada.png, id=2297, 1023.07219pt x 542.025pt>
+<img/voip-11-linphone-llamada.png, id=2416, 1023.07219pt x 542.025pt>
 File: img/voip-11-linphone-llamada.png Graphic file (type png)
 <use img/voip-11-linphone-llamada.png>
 Package pdftex.def Info: img/voip-11-linphone-llamada.png  used on input line 2
 89.
 (pdftex.def)             Requested size: 308.71106pt x 163.5516pt.
-<img/voip-13-celular-102.png, id=2298, 1475.5125pt x 803.0pt>
+<img/voip-13-celular-102.png, id=2417, 1475.5125pt x 803.0pt>
 File: img/voip-13-celular-102.png Graphic file (type png)
 <use img/voip-13-celular-102.png>
 Package pdftex.def Info: img/voip-13-celular-102.png  used on input line 292.
@@ -2457,8 +2518,8 @@ LaTeX Info: Redefining \. on input line 293.
 LaTeX Info: Redefining \% on input line 293.
 Package cleveref Info: loaded `spanish' language definitions on input line 293.
 
- [69 <./img/voip-10-linphone-cuenta.png> <./img/voip-11-linphone-llamada.png>]
-<img/voip-12-servidor-prueba-linphone.png, id=2309, 752.8125pt x 366.36874pt>
+ [73 <./img/voip-10-linphone-cuenta.png> <./img/voip-11-linphone-llamada.png>]
+<img/voip-12-servidor-prueba-linphone.png, id=2427, 752.8125pt x 366.36874pt>
 File: img/voip-12-servidor-prueba-linphone.png Graphic file (type png)
 <use img/voip-12-servidor-prueba-linphone.png>
 Package pdftex.def Info: img/voip-12-servidor-prueba-linphone.png  used on inpu
@@ -2468,26 +2529,26 @@ LaTeX Info: Redefining \. on input line 314.
 LaTeX Info: Redefining \% on input line 314.
 Package cleveref Info: loaded `spanish' language definitions on input line 314.
 
- [70 <./img/voip-13-celular-102.png> <./img/voip-12-servidor-prueba-linphone.pn
+ [74 <./img/voip-13-celular-102.png> <./img/voip-12-servidor-prueba-linphone.pn
 g>]
 LaTeX Info: Redefining \. on input line 366.
 LaTeX Info: Redefining \% on input line 366.
 Package cleveref Info: loaded `spanish' language definitions on input line 366.
 
- [71]
-<img/voip-07-troncal-registrada.png, id=2355, 1284.8pt x 572.1375pt>
+ [75]
+<img/voip-07-troncal-registrada.png, id=2474, 1284.8pt x 572.1375pt>
 File: img/voip-07-troncal-registrada.png Graphic file (type png)
 <use img/voip-07-troncal-registrada.png>
 Package pdftex.def Info: img/voip-07-troncal-registrada.png  used on input line
  395.
 (pdftex.def)             Requested size: 418.96548pt x 186.57104pt.
-<img/voip-08-llamada-por-troncal.png, id=2356, 1284.8pt x 326.21875pt>
+<img/voip-08-llamada-por-troncal.png, id=2475, 1284.8pt x 326.21875pt>
 File: img/voip-08-llamada-por-troncal.png Graphic file (type png)
 <use img/voip-08-llamada-por-troncal.png>
 Package pdftex.def Info: img/voip-08-llamada-por-troncal.png  used on input lin
 e 397.
 (pdftex.def)             Requested size: 418.96548pt x 106.37822pt.
-<img/voip-09-cdr-troncal.png, id=2357, 1284.8pt x 120.45pt>
+<img/voip-09-cdr-troncal.png, id=2476, 1284.8pt x 120.45pt>
 File: img/voip-09-cdr-troncal.png Graphic file (type png)
 <use img/voip-09-cdr-troncal.png>
 Package pdftex.def Info: img/voip-09-cdr-troncal.png  used on input line 399.
@@ -2496,21 +2557,21 @@ LaTeX Info: Redefining \. on input line 399.
 LaTeX Info: Redefining \% on input line 399.
 Package cleveref Info: loaded `spanish' language definitions on input line 399.
 
- [72 <./img/voip-07-troncal-registrada.png>]) (./secciones/08-firewall.tex
+ [76 <./img/voip-07-troncal-registrada.png>]) (./secciones/08-firewall.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [73 <./img/voip-08-llamada-por-troncal.png> <./img/voip-09-cdr-troncal.png>]
+ [77 <./img/voip-08-llamada-por-troncal.png> <./img/voip-09-cdr-troncal.png>]
 Cap\'{\i }tulo 15.
 
 Overfull \hbox (198.50873pt too wide) in paragraph at lines 37--48
  [][] 
  []
 
-[74
+[78
 
 ]
-<img/fw-02-consola-interfaces.png, id=2395, 722.7pt x 401.5pt>
+<img/fw-02-consola-interfaces.png, id=2514, 722.7pt x 401.5pt>
 File: img/fw-02-consola-interfaces.png Graphic file (type png)
 <use img/fw-02-consola-interfaces.png>
 Package pdftex.def Info: img/fw-02-consola-interfaces.png  used on input line 8
@@ -2519,7 +2580,7 @@ Package pdftex.def Info: img/fw-02-consola-interfaces.png  used on input line 8
 LaTeX Info: Redefining \. on input line 89.
 LaTeX Info: Redefining \% on input line 89.
 Package cleveref Info: loaded `spanish' language definitions on input line 89.
- [75]
+ [79]
 Overfull \hbox (2.14381pt too wide) in paragraph at lines 105--105
 []|\T1/lmr/bx/n/10.95 (-20) Interfaz|  
  []
@@ -2533,13 +2594,13 @@ LaTeX Info: Redefining \. on input line 118.
 LaTeX Info: Redefining \% on input line 118.
 Package cleveref Info: loaded `spanish' language definitions on input line 118.
 
-[76 <./img/fw-02-consola-interfaces.png (PNG copy)>]
-<img/fw-03-reglas.png, id=2421, 722.7pt x 401.5pt>
+[80 <./img/fw-02-consola-interfaces.png (PNG copy)>]
+<img/fw-03-reglas.png, id=2539, 722.7pt x 401.5pt>
 File: img/fw-03-reglas.png Graphic file (type png)
 <use img/fw-03-reglas.png>
 Package pdftex.def Info: img/fw-03-reglas.png  used on input line 121.
 (pdftex.def)             Requested size: 352.81552pt x 196.00768pt.
-<img/fw-01-cliente-dhcp.png, id=2422, 1284.8pt x 803.0pt>
+<img/fw-01-cliente-dhcp.png, id=2540, 1284.8pt x 803.0pt>
 File: img/fw-01-cliente-dhcp.png Graphic file (type png)
 <use img/fw-01-cliente-dhcp.png>
 Package pdftex.def Info: img/fw-01-cliente-dhcp.png  used on input line 142.
@@ -2548,18 +2609,18 @@ LaTeX Info: Redefining \. on input line 143.
 LaTeX Info: Redefining \% on input line 143.
 Package cleveref Info: loaded `spanish' language definitions on input line 143.
 
- [77 <./img/fw-03-reglas.png (PNG copy)>]
+ [81 <./img/fw-03-reglas.png (PNG copy)>]
 LaTeX Info: Redefining \. on input line 164.
 LaTeX Info: Redefining \% on input line 164.
 Package cleveref Info: loaded `spanish' language definitions on input line 164.
 
- [78 <./img/fw-01-cliente-dhcp.png (PNG copy)>]
-<img/fw-04-nat-y-dhcp.png, id=2431, 722.7pt x 401.5pt>
+ [82 <./img/fw-01-cliente-dhcp.png (PNG copy)>]
+<img/fw-04-nat-y-dhcp.png, id=2551, 722.7pt x 401.5pt>
 File: img/fw-04-nat-y-dhcp.png Graphic file (type png)
 <use img/fw-04-nat-y-dhcp.png>
 Package pdftex.def Info: img/fw-04-nat-y-dhcp.png  used on input line 167.
 (pdftex.def)             Requested size: 352.81552pt x 196.00768pt.
-<img/fw-05-registro-bloqueos.png, id=2432, 722.7pt x 401.5pt>
+<img/fw-05-registro-bloqueos.png, id=2552, 722.7pt x 401.5pt>
 File: img/fw-05-registro-bloqueos.png Graphic file (type png)
 <use img/fw-05-registro-bloqueos.png>
 Package pdftex.def Info: img/fw-05-registro-bloqueos.png  used on input line 16
@@ -2569,21 +2630,21 @@ LaTeX Info: Redefining \. on input line 178.
 LaTeX Info: Redefining \% on input line 178.
 Package cleveref Info: loaded `spanish' language definitions on input line 178.
 
- [79 <./img/fw-04-nat-y-dhcp.png (PNG copy)> <./img/fw-05-registro-bloqueos.png
+ [83 <./img/fw-04-nat-y-dhcp.png (PNG copy)> <./img/fw-05-registro-bloqueos.png
  (PNG copy)>]
-<img/fw-06-panel-dashboard.png, id=2440, 978.65625pt x 549.55313pt>
+<img/fw-06-panel-dashboard.png, id=2559, 978.65625pt x 549.55313pt>
 File: img/fw-06-panel-dashboard.png Graphic file (type png)
 <use img/fw-06-panel-dashboard.png>
 Package pdftex.def Info: img/fw-06-panel-dashboard.png  used on input line 186.
 
 (pdftex.def)             Requested size: 418.96548pt x 235.27182pt.
-<img/fw-07-panel-reglas-wan.png, id=2441, 978.65625pt x 391.4625pt>
+<img/fw-07-panel-reglas-wan.png, id=2560, 978.65625pt x 391.4625pt>
 File: img/fw-07-panel-reglas-wan.png Graphic file (type png)
 <use img/fw-07-panel-reglas-wan.png>
 Package pdftex.def Info: img/fw-07-panel-reglas-wan.png  used on input line 188
 .
 (pdftex.def)             Requested size: 418.96548pt x 167.59088pt.
-<img/fw-08-panel-reglas-lan.png, id=2442, 978.65625pt x 391.4625pt>
+<img/fw-08-panel-reglas-lan.png, id=2561, 978.65625pt x 391.4625pt>
 File: img/fw-08-panel-reglas-lan.png Graphic file (type png)
 <use img/fw-08-panel-reglas-lan.png>
 Package pdftex.def Info: img/fw-08-panel-reglas-lan.png  used on input line 190
@@ -2594,13 +2655,13 @@ LaTeX Info: Redefining \% on input line 190.
 Package cleveref Info: loaded `spanish' language definitions on input line 190.
 
 
-[80 <./img/fw-06-panel-dashboard.png>]
-<img/fw-09-panel-nat.png, id=2447, 978.65625pt x 391.4625pt>
+[84 <./img/fw-06-panel-dashboard.png>]
+<img/fw-09-panel-nat.png, id=2566, 978.65625pt x 391.4625pt>
 File: img/fw-09-panel-nat.png Graphic file (type png)
 <use img/fw-09-panel-nat.png>
 Package pdftex.def Info: img/fw-09-panel-nat.png  used on input line 192.
 (pdftex.def)             Requested size: 418.96548pt x 167.59088pt.
-<img/fw-10-panel-registro.png, id=2448, 978.65625pt x 466.74374pt>
+<img/fw-10-panel-registro.png, id=2567, 978.65625pt x 466.74374pt>
 File: img/fw-10-panel-registro.png Graphic file (type png)
 <use img/fw-10-panel-registro.png>
 Package pdftex.def Info: img/fw-10-panel-registro.png  used on input line 194.
@@ -2609,33 +2670,33 @@ LaTeX Info: Redefining \. on input line 195.
 LaTeX Info: Redefining \% on input line 195.
 Package cleveref Info: loaded `spanish' language definitions on input line 195.
 
- [81 <./img/fw-07-panel-reglas-wan.png> <./img/fw-08-panel-reglas-lan.png> <./i
+ [85 <./img/fw-07-panel-reglas-wan.png> <./img/fw-08-panel-reglas-lan.png> <./i
 mg/fw-09-panel-nat.png>])
 (./secciones/08b-correo.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [82 <./img/fw-10-panel-registro.png>]
+ [86 <./img/fw-10-panel-registro.png>]
 Cap\'{\i }tulo 16.
 
 Overfull \hbox (113.82904pt too wide) in paragraph at lines 52--63
  [][] 
  []
 
-[83
+[87
 
 ]
 LaTeX Info: Redefining \. on input line 103.
 LaTeX Info: Redefining \% on input line 103.
 Package cleveref Info: loaded `spanish' language definitions on input line 103.
 
- [84]
-<img/mail-01-red-y-traza.png, id=2508, 1284.8pt x 803.0pt>
+ [88]
+<img/mail-01-red-y-traza.png, id=2627, 1284.8pt x 803.0pt>
 File: img/mail-01-red-y-traza.png Graphic file (type png)
 <use img/mail-01-red-y-traza.png>
 Package pdftex.def Info: img/mail-01-red-y-traza.png  used on input line 105.
 (pdftex.def)             Requested size: 374.86775pt x 234.28535pt.
-<img/mail-02-root-consola.png, id=2509, 1284.8pt x 803.0pt>
+<img/mail-02-root-consola.png, id=2628, 1284.8pt x 803.0pt>
 File: img/mail-02-root-consola.png Graphic file (type png)
 <use img/mail-02-root-consola.png>
 Package pdftex.def Info: img/mail-02-root-consola.png  used on input line 113.
@@ -2651,7 +2712,7 @@ LaTeX Info: Redefining \. on input line 119.
 LaTeX Info: Redefining \% on input line 119.
 Package cleveref Info: loaded `spanish' language definitions on input line 119.
 
-[85 <./img/mail-01-red-y-traza.png (PNG copy)> <./img/mail-02-root-consola.png 
+[89 <./img/mail-01-red-y-traza.png (PNG copy)> <./img/mail-02-root-consola.png 
 (PNG copy)>]
 Overfull \hbox (24.03317pt too wide) in paragraph at lines 131--134
 \T1/lmr/m/n/10.95 (-20) los men-sa-jes se guar-dan en for-ma-to \T1/lmr/m/it/10
@@ -2663,8 +2724,8 @@ LaTeX Info: Redefining \. on input line 164.
 LaTeX Info: Redefining \% on input line 164.
 Package cleveref Info: loaded `spanish' language definitions on input line 164.
 
-[86]
-<img/mail-03-servicios.png, id=2544, 1284.8pt x 803.0pt>
+[90]
+<img/mail-03-servicios.png, id=2663, 1284.8pt x 803.0pt>
 File: img/mail-03-servicios.png Graphic file (type png)
 <use img/mail-03-servicios.png>
 Package pdftex.def Info: img/mail-03-servicios.png  used on input line 188.
@@ -2673,8 +2734,8 @@ LaTeX Info: Redefining \. on input line 198.
 LaTeX Info: Redefining \% on input line 198.
 Package cleveref Info: loaded `spanish' language definitions on input line 198.
 
- [87 <./img/mail-03-servicios.png (PNG copy)>]
-<img/mail-04-intercambio.png, id=2569, 1284.8pt x 803.0pt>
+ [91 <./img/mail-03-servicios.png (PNG copy)>]
+<img/mail-04-intercambio.png, id=2687, 1284.8pt x 803.0pt>
 File: img/mail-04-intercambio.png Graphic file (type png)
 <use img/mail-04-intercambio.png>
 Package pdftex.def Info: img/mail-04-intercambio.png  used on input line 222.
@@ -2683,11 +2744,11 @@ LaTeX Info: Redefining \. on input line 228.
 LaTeX Info: Redefining \% on input line 228.
 Package cleveref Info: loaded `spanish' language definitions on input line 228.
 
- [88 <./img/mail-04-intercambio.png (PNG copy)>]) (./secciones/08c-samba.tex
+ [92 <./img/mail-04-intercambio.png (PNG copy)>]) (./secciones/08c-samba.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [89]
+ [93]
 Cap\'{\i }tulo 17.
 
 Overfull \hbox (22.72678pt too wide) in paragraph at lines 42--47
@@ -2697,7 +2758,7 @@ T1/lmr/m/it/10.95 (-20) Pu-bli-cos\T1/lmr/m/n/10.95 (-20) . En SE-Li-nux se ha-
 bi-li-tó \T1/lmtt/m/n/10.95 samba_export_all_rw
  []
 
-[90
+[94
 
 ]
 Overfull \hbox (60.56396pt too wide) in paragraph at lines 50--55
@@ -2705,7 +2766,7 @@ Overfull \hbox (60.56396pt too wide) in paragraph at lines 50--55
 ows: en CLI-W10 se abrió \T1/lmtt/m/n/10.95 \\192.168.10.40\Publicos
  []
 
-<img/samba-smbstatus.png, id=2594, 929.4725pt x 817.0525pt>
+<img/samba-smbstatus.png, id=2713, 929.4725pt x 817.0525pt>
 File: img/samba-smbstatus.png Graphic file (type png)
 <use img/samba-smbstatus.png>
 Package pdftex.def Info: img/samba-smbstatus.png  used on input line 75.
@@ -2714,29 +2775,29 @@ Package pdftex.def Info: img/samba-smbstatus.png  used on input line 75.
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [91]
+ [95]
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [92 <./img/samba-smbstatus.png>]
+ [96 <./img/samba-smbstatus.png>]
 Cap\'{\i }tulo 18.
 
 Overfull \hbox (56.39874pt too wide) in paragraph at lines 15--27
  [][] 
  []
 
-<img/web-root-consola.png, id=2618, 1284.8pt x 190.7125pt>
+<img/web-root-consola.png, id=2737, 1284.8pt x 190.7125pt>
 File: img/web-root-consola.png Graphic file (type png)
 <use img/web-root-consola.png>
 Package pdftex.def Info: img/web-root-consola.png  used on input line 42.
 (pdftex.def)             Requested size: 374.86775pt x 55.64276pt.
-[93
+[97
 
 ]
 LaTeX Info: Redefining \. on input line 90.
 LaTeX Info: Redefining \% on input line 90.
 Package cleveref Info: loaded `spanish' language definitions on input line 90.
- [94 <./img/web-root-consola.png>]
+ [98 <./img/web-root-consola.png>]
 (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
@@ -2747,17 +2808,17 @@ LaTeX Info: Redefining \. on input line 139.
 LaTeX Info: Redefining \% on input line 139.
 Package cleveref Info: loaded `spanish' language definitions on input line 139.
 
- [95]
+ [99]
 Overfull \hbox (43.26439pt too wide) in paragraph at lines 164--171
  [][] 
  []
 
-<img/03-app-login.png, id=2690, 1371.1225pt x 770.88pt>
+<img/03-app-login.png, id=2809, 1371.1225pt x 770.88pt>
 File: img/03-app-login.png Graphic file (type png)
 <use img/03-app-login.png>
 Package pdftex.def Info: img/03-app-login.png  used on input line 180.
 (pdftex.def)             Requested size: 374.86775pt x 210.76346pt.
-<img/04-app-panel.png, id=2691, 1371.1225pt x 770.88pt>
+<img/04-app-panel.png, id=2810, 1371.1225pt x 770.88pt>
 File: img/04-app-panel.png Graphic file (type png)
 <use img/04-app-panel.png>
 Package pdftex.def Info: img/04-app-panel.png  used on input line 181.
@@ -2766,8 +2827,8 @@ LaTeX Info: Redefining \. on input line 181.
 LaTeX Info: Redefining \% on input line 181.
 Package cleveref Info: loaded `spanish' language definitions on input line 181.
 
-[96]
-<img/05-app-equipos.png, id=2708, 1371.1225pt x 770.88pt>
+[100]
+<img/05-app-equipos.png, id=2827, 1371.1225pt x 770.88pt>
 File: img/05-app-equipos.png Graphic file (type png)
 <use img/05-app-equipos.png>
 Package pdftex.def Info: img/05-app-equipos.png  used on input line 182.
@@ -2776,22 +2837,22 @@ LaTeX Info: Redefining \. on input line 183.
 LaTeX Info: Redefining \% on input line 183.
 Package cleveref Info: loaded `spanish' language definitions on input line 183.
 
- [97 <./img/03-app-login.png> <./img/04-app-panel.png>])
+ [101 <./img/03-app-login.png> <./img/04-app-panel.png>])
 (./secciones/10-srv-ftp.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [98 <./img/05-app-equipos.png>]
+ [102 <./img/05-app-equipos.png>]
 Cap\'{\i }tulo 19.
 
 Overfull \hbox (2.04462pt too wide) in paragraph at lines 33--33
  \T1/lmtt/m/n/10 /srv/ftp/ftpfirulais 
  []
 
-[99
+[103
 
 ]
-<img/ftp-01-red-y-ping.png, id=2737, 1284.8pt x 803.0pt>
+<img/ftp-01-red-y-ping.png, id=2855, 1284.8pt x 803.0pt>
 File: img/ftp-01-red-y-ping.png Graphic file (type png)
 <use img/ftp-01-red-y-ping.png>
 Package pdftex.def Info: img/ftp-01-red-y-ping.png  used on input line 105.
@@ -2800,8 +2861,8 @@ LaTeX Info: Redefining \. on input line 106.
 LaTeX Info: Redefining \% on input line 106.
 Package cleveref Info: loaded `spanish' language definitions on input line 106.
 
- [100]
-<img/ftp-06-traza.png, id=2759, 1284.8pt x 803.0pt>
+ [104]
+<img/ftp-06-traza.png, id=2877, 1284.8pt x 803.0pt>
 File: img/ftp-06-traza.png Graphic file (type png)
 <use img/ftp-06-traza.png>
 Package pdftex.def Info: img/ftp-06-traza.png  used on input line 108.
@@ -2810,14 +2871,14 @@ LaTeX Info: Redefining \. on input line 119.
 LaTeX Info: Redefining \% on input line 119.
 Package cleveref Info: loaded `spanish' language definitions on input line 119.
 
- [101 <./img/ftp-01-red-y-ping.png (PNG copy)> <./img/ftp-06-traza.png (PNG cop
+ [105 <./img/ftp-01-red-y-ping.png (PNG copy)> <./img/ftp-06-traza.png (PNG cop
 y)>]
-<img/ftp-07-root-consola.png, id=2770, 1284.8pt x 803.0pt>
+<img/ftp-07-root-consola.png, id=2889, 1284.8pt x 803.0pt>
 File: img/ftp-07-root-consola.png Graphic file (type png)
 <use img/ftp-07-root-consola.png>
 Package pdftex.def Info: img/ftp-07-root-consola.png  used on input line 140.
 (pdftex.def)             Requested size: 352.81552pt x 220.50098pt.
-<img/putty-03-srv-ftp.png, id=2771, 573.64313pt x 259.7203pt>
+<img/putty-03-srv-ftp.png, id=2890, 573.64313pt x 259.7203pt>
 File: img/putty-03-srv-ftp.png Graphic file (type png)
 <use img/putty-03-srv-ftp.png>
 Package pdftex.def Info: img/putty-03-srv-ftp.png  used on input line 143.
@@ -2826,12 +2887,12 @@ LaTeX Info: Redefining \. on input line 144.
 LaTeX Info: Redefining \% on input line 144.
 Package cleveref Info: loaded `spanish' language definitions on input line 144.
 
- [102 <./img/ftp-07-root-consola.png (PNG copy)>]
+ [106 <./img/ftp-07-root-consola.png (PNG copy)>]
 LaTeX Info: Redefining \. on input line 180.
 LaTeX Info: Redefining \% on input line 180.
 Package cleveref Info: loaded `spanish' language definitions on input line 180.
 
- [103 <./img/putty-03-srv-ftp.png>]
+ [107 <./img/putty-03-srv-ftp.png>]
 Overfull \hbox (23.2928pt too wide) in paragraph at lines 214--214
 \T1/lmtt/m/n/10.95 /var/log/vsftpd.log|  
  []
@@ -2840,8 +2901,8 @@ LaTeX Info: Redefining \. on input line 217.
 LaTeX Info: Redefining \% on input line 217.
 Package cleveref Info: loaded `spanish' language definitions on input line 217.
 
-[104]
-<img/ftp-03-vsftpd-conf.png, id=2813, 1284.8pt x 803.0pt>
+[108]
+<img/ftp-03-vsftpd-conf.png, id=2932, 1284.8pt x 803.0pt>
 File: img/ftp-03-vsftpd-conf.png Graphic file (type png)
 <use img/ftp-03-vsftpd-conf.png>
 Package pdftex.def Info: img/ftp-03-vsftpd-conf.png  used on input line 224.
@@ -2850,13 +2911,13 @@ LaTeX Info: Redefining \. on input line 249.
 LaTeX Info: Redefining \% on input line 249.
 Package cleveref Info: loaded `spanish' language definitions on input line 249.
 
- [105 <./img/ftp-03-vsftpd-conf.png (PNG copy)>]
-<img/ftp-02-servicios.png, id=2838, 1284.8pt x 803.0pt>
+ [109 <./img/ftp-03-vsftpd-conf.png (PNG copy)>]
+<img/ftp-02-servicios.png, id=2956, 1284.8pt x 803.0pt>
 File: img/ftp-02-servicios.png Graphic file (type png)
 <use img/ftp-02-servicios.png>
 Package pdftex.def Info: img/ftp-02-servicios.png  used on input line 255.
 (pdftex.def)             Requested size: 418.96548pt x 261.85411pt.
-<img/ftp-04-ufw-fail2ban.png, id=2839, 1284.8pt x 803.0pt>
+<img/ftp-04-ufw-fail2ban.png, id=2957, 1284.8pt x 803.0pt>
 File: img/ftp-04-ufw-fail2ban.png Graphic file (type png)
 <use img/ftp-04-ufw-fail2ban.png>
 Package pdftex.def Info: img/ftp-04-ufw-fail2ban.png  used on input line 256.
@@ -2865,7 +2926,7 @@ LaTeX Info: Redefining \. on input line 258.
 LaTeX Info: Redefining \% on input line 258.
 Package cleveref Info: loaded `spanish' language definitions on input line 258.
 
- [106 <./img/ftp-02-servicios.png (PNG copy)> <./img/ftp-04-ufw-fail2ban.png (P
+ [110 <./img/ftp-02-servicios.png (PNG copy)> <./img/ftp-04-ufw-fail2ban.png (P
 NG copy)>]
 Overfull \hbox (1.85674pt too wide) in alignment at lines 263--267
  [] [] [] [] 
@@ -2881,7 +2942,7 @@ Overfull \hbox (1.85674pt too wide) in alignment at lines 270--282
  [] [] [] [] 
  []
 
-<img/ftp-05-jaula-y-log.png, id=2850, 1284.8pt x 803.0pt>
+<img/ftp-05-jaula-y-log.png, id=2968, 1284.8pt x 803.0pt>
 File: img/ftp-05-jaula-y-log.png Graphic file (type png)
 <use img/ftp-05-jaula-y-log.png>
 Package pdftex.def Info: img/ftp-05-jaula-y-log.png  used on input line 298.
@@ -2890,8 +2951,8 @@ LaTeX Info: Redefining \. on input line 299.
 LaTeX Info: Redefining \% on input line 299.
 Package cleveref Info: loaded `spanish' language definitions on input line 299.
 
-[107]
-<img/ftp-08-filezilla-sitio.png, id=2865, 633.11531pt x 377.15906pt>
+[111]
+<img/ftp-08-filezilla-sitio.png, id=2984, 633.11531pt x 377.15906pt>
 File: img/ftp-08-filezilla-sitio.png Graphic file (type png)
 <use img/ftp-08-filezilla-sitio.png>
 Package pdftex.def Info: img/ftp-08-filezilla-sitio.png  used on input line 322
@@ -2901,14 +2962,14 @@ LaTeX Info: Redefining \. on input line 323.
 LaTeX Info: Redefining \% on input line 323.
 Package cleveref Info: loaded `spanish' language definitions on input line 323.
 
- [108 <./img/ftp-05-jaula-y-log.png (PNG copy)>]
-<img/ftp-09-filezilla-certificado.png, id=2876, 479.54156pt x 482.55281pt>
+ [112 <./img/ftp-05-jaula-y-log.png (PNG copy)>]
+<img/ftp-09-filezilla-certificado.png, id=2995, 479.54156pt x 482.55281pt>
 File: img/ftp-09-filezilla-certificado.png Graphic file (type png)
 <use img/ftp-09-filezilla-certificado.png>
 Package pdftex.def Info: img/ftp-09-filezilla-certificado.png  used on input li
 ne 325.
 (pdftex.def)             Requested size: 264.61333pt x 266.27371pt.
-<img/ftp-10-filezilla-subida.png, id=2877, 1028.34187pt x 542.025pt>
+<img/ftp-10-filezilla-subida.png, id=2996, 1028.34187pt x 542.025pt>
 File: img/ftp-10-filezilla-subida.png Graphic file (type png)
 <use img/ftp-10-filezilla-subida.png>
 Package pdftex.def Info: img/ftp-10-filezilla-subida.png  used on input line 32
@@ -2918,9 +2979,9 @@ LaTeX Info: Redefining \. on input line 329.
 LaTeX Info: Redefining \% on input line 329.
 Package cleveref Info: loaded `spanish' language definitions on input line 329.
 
- [109 <./img/ftp-08-filezilla-sitio.png> <./img/ftp-09-filezilla-certificado.pn
+ [113 <./img/ftp-08-filezilla-sitio.png> <./img/ftp-09-filezilla-certificado.pn
 g>]
-<img/ftp-11-filezilla-bajada.png, id=2884, 1028.34187pt x 542.025pt>
+<img/ftp-11-filezilla-bajada.png, id=3003, 1028.34187pt x 542.025pt>
 File: img/ftp-11-filezilla-bajada.png Graphic file (type png)
 <use img/ftp-11-filezilla-bajada.png>
 Package pdftex.def Info: img/ftp-11-filezilla-bajada.png  used on input line 33
@@ -2930,15 +2991,15 @@ LaTeX Info: Redefining \. on input line 344.
 LaTeX Info: Redefining \% on input line 344.
 Package cleveref Info: loaded `spanish' language definitions on input line 344.
 
- [110 <./img/ftp-10-filezilla-subida.png> <./img/ftp-11-filezilla-bajada.png>])
+ [114 <./img/ftp-10-filezilla-subida.png> <./img/ftp-11-filezilla-bajada.png>])
 
 (./secciones/11-sistema-web.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [111]
+ [115]
 Cap\'{\i }tulo 20.
-[112
+[116
 
 ]
 Overfull \hbox (1.70894pt too wide) in paragraph at lines 60--60
@@ -2953,17 +3014,17 @@ Overfull \hbox (1.70894pt too wide) in paragraph at lines 63--63
 LaTeX Info: Redefining \. on input line 73.
 LaTeX Info: Redefining \% on input line 73.
 Package cleveref Info: loaded `spanish' language definitions on input line 73.
-[113]
+[117]
 LaTeX Info: Redefining \. on input line 120.
 LaTeX Info: Redefining \% on input line 120.
 Package cleveref Info: loaded `spanish' language definitions on input line 120.
 
- [114]
+ [118]
 LaTeX Info: Redefining \. on input line 163.
 LaTeX Info: Redefining \% on input line 163.
 Package cleveref Info: loaded `spanish' language definitions on input line 163.
 
- [115]
+ [119]
 Overfull \hbox (1.04712pt too wide) in paragraph at lines 176--176
 []|\T1/lmtt/m/n/10.95 incidencia_eventos|  
  []
@@ -2977,19 +3038,19 @@ LaTeX Info: Redefining \. on input line 183.
 LaTeX Info: Redefining \% on input line 183.
 Package cleveref Info: loaded `spanish' language definitions on input line 183.
 
-[116]
+[120]
 Overfull \hbox (33.8201pt too wide) in paragraph at lines 195--198
 []\T1/lmr/m/n/10.95 (-20) Entrar a []$http : / / localhost / phpmyadmin$[] $\OM
 S/lmsy/m/n/10.95 !$ \T1/lmr/bx/n/10.95 (-20) Im-por-tar\T1/lmr/m/n/10.95 (-20) 
 : pri-me-ro \T1/lmtt/m/n/10.95 backend/database/schema.sql
  []
 
-<img/xampp-01-panel.png, id=2956, 502.87875pt x 325.96782pt>
+<img/xampp-01-panel.png, id=3075, 502.87875pt x 325.96782pt>
 File: img/xampp-01-panel.png Graphic file (type png)
 <use img/xampp-01-panel.png>
 Package pdftex.def Info: img/xampp-01-panel.png  used on input line 208.
 (pdftex.def)             Requested size: 286.65883pt x 185.81352pt.
-<img/xampp-02-phpmyadmin.png, id=2957, 1028.34187pt x 510.40688pt>
+<img/xampp-02-phpmyadmin.png, id=3076, 1028.34187pt x 510.40688pt>
 File: img/xampp-02-phpmyadmin.png Graphic file (type png)
 <use img/xampp-02-phpmyadmin.png>
 Package pdftex.def Info: img/xampp-02-phpmyadmin.png  used on input line 211.
@@ -2998,73 +3059,73 @@ LaTeX Info: Redefining \. on input line 212.
 LaTeX Info: Redefining \% on input line 212.
 Package cleveref Info: loaded `spanish' language definitions on input line 212.
 
-[117 <./img/xampp-01-panel.png>]
-<img/xampp-03-sistema.png, id=2971, 1028.34187pt x 510.40688pt>
+[121 <./img/xampp-01-panel.png>]
+<img/xampp-03-sistema.png, id=3089, 1028.34187pt x 510.40688pt>
 File: img/xampp-03-sistema.png Graphic file (type png)
 <use img/xampp-03-sistema.png>
 Package pdftex.def Info: img/xampp-03-sistema.png  used on input line 214.
 (pdftex.def)             Requested size: 418.96548pt x 207.95197pt.
-LaTeX Info: Redefining \. on input line 229.
-LaTeX Info: Redefining \% on input line 229.
-Package cleveref Info: loaded `spanish' language definitions on input line 229.
+LaTeX Info: Redefining \. on input line 231.
+LaTeX Info: Redefining \% on input line 231.
+Package cleveref Info: loaded `spanish' language definitions on input line 231.
 
- [118 <./img/xampp-02-phpmyadmin.png> <./img/xampp-03-sistema.png>]
-Overfull \hbox (2.80838pt too wide) in paragraph at lines 238--238
+ [122 <./img/xampp-02-phpmyadmin.png> <./img/xampp-03-sistema.png>]
+Overfull \hbox (2.80838pt too wide) in paragraph at lines 240--240
  [][]\T1/lmtt/m/n/10 api/index.php 
  []
 
 
-Overfull \hbox (1.85674pt too wide) in alignment at lines 272--276
+Overfull \hbox (1.85674pt too wide) in alignment at lines 274--278
  [] [] [] [] 
  []
 
 
-Overfull \hbox (1.85674pt too wide) in alignment at lines 276--279
+Overfull \hbox (1.85674pt too wide) in alignment at lines 278--281
  [] [] [] [] 
  []
 
 
-Overfull \hbox (5.19215pt too wide) in paragraph at lines 284--284
+Overfull \hbox (5.19215pt too wide) in paragraph at lines 286--286
 []|\T1/lmr/m/n/10.95 (-20) Mantenimiento|  
  []
 
 
-Overfull \hbox (19.88487pt too wide) in paragraph at lines 284--284
+Overfull \hbox (19.88487pt too wide) in paragraph at lines 286--286
 []|\T1/lmr/m/n/10.95 (-20) MantenimientosController|  
  []
 
 
-Overfull \hbox (3.11295pt too wide) in paragraph at lines 284--284
+Overfull \hbox (3.11295pt too wide) in paragraph at lines 286--286
 []|\T1/lmr/m/n/10.95 (-20) MantenimientoModel|  
  []
 
 
-Overfull \hbox (1.85674pt too wide) in alignment at lines 279--290
+Overfull \hbox (1.85674pt too wide) in alignment at lines 281--292
  [] [] [] [] 
  []
 
-LaTeX Info: Redefining \. on input line 290.
-LaTeX Info: Redefining \% on input line 290.
-Package cleveref Info: loaded `spanish' language definitions on input line 290.
+LaTeX Info: Redefining \. on input line 292.
+LaTeX Info: Redefining \% on input line 292.
+Package cleveref Info: loaded `spanish' language definitions on input line 292.
 
-[119]
-LaTeX Info: Redefining \. on input line 320.
-LaTeX Info: Redefining \% on input line 320.
-Package cleveref Info: loaded `spanish' language definitions on input line 320.
+[123]
+LaTeX Info: Redefining \. on input line 321.
+LaTeX Info: Redefining \% on input line 321.
+Package cleveref Info: loaded `spanish' language definitions on input line 321.
 
- [120]) (./secciones/12-hermes.tex
+ [124]) (./secciones/12-hermes.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [121]
+ [125]
 Cap\'{\i }tulo 21.
-[122
+[126
 
 ]
 LaTeX Info: Redefining \. on input line 93.
 LaTeX Info: Redefining \% on input line 93.
 Package cleveref Info: loaded `spanish' language definitions on input line 93.
- [123] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+ [127] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2025/11/14 1.11b listings language file
 )
 LaTeX Info: Redefining \. on input line 149.
@@ -3072,8 +3133,8 @@ LaTeX Info: Redefining \% on input line 149.
 Package cleveref Info: loaded `spanish' language definitions on input line 149.
 
 
-[124]
-<img/hermes-01-registro.png, id=3048, 1284.8pt x 803.0pt>
+[128]
+<img/hermes-01-registro.png, id=3167, 1284.8pt x 803.0pt>
 File: img/hermes-01-registro.png Graphic file (type png)
 <use img/hermes-01-registro.png>
 Package pdftex.def Info: img/hermes-01-registro.png  used on input line 152.
@@ -3082,14 +3143,14 @@ LaTeX Info: Redefining \. on input line 159.
 LaTeX Info: Redefining \% on input line 159.
 Package cleveref Info: loaded `spanish' language definitions on input line 159.
 
- [125 <./img/hermes-01-registro.png (PNG copy)>]
-<img/hermes-03-registro-discord.png, id=3053, 1284.8pt x 178.6675pt>
+ [129 <./img/hermes-01-registro.png (PNG copy)>]
+<img/hermes-03-registro-discord.png, id=3173, 1284.8pt x 178.6675pt>
 File: img/hermes-03-registro-discord.png Graphic file (type png)
 <use img/hermes-03-registro-discord.png>
 Package pdftex.def Info: img/hermes-03-registro-discord.png  used on input line
  175.
 (pdftex.def)             Requested size: 418.96548pt x 58.26253pt.
-<img/hermes-02-discord.png, id=3054, 602.25pt x 295.1025pt>
+<img/hermes-02-discord.png, id=3174, 602.25pt x 295.1025pt>
 File: img/hermes-02-discord.png Graphic file (type png)
 <use img/hermes-02-discord.png>
 Package pdftex.def Info: img/hermes-02-discord.png  used on input line 176.
@@ -3098,7 +3159,7 @@ LaTeX Info: Redefining \. on input line 184.
 LaTeX Info: Redefining \% on input line 184.
 Package cleveref Info: loaded `spanish' language definitions on input line 184.
 
- [126 <./img/hermes-03-registro-discord.png> <./img/hermes-02-discord.png>]
+ [130 <./img/hermes-03-registro-discord.png> <./img/hermes-02-discord.png>]
 Overfull \hbox (0.92969pt too wide) in paragraph at lines 186--188
 []\T1/lmr/bx/n/10.95 (-20) Permisos mí-ni-mos\T1/lmr/m/n/10.95 (-20) : co-rre c
 o-mo un usua-rio sin con-so-la y sin \T1/lmtt/m/n/10.95 sudo\T1/lmr/m/n/10.95 (
@@ -3109,7 +3170,7 @@ o-mo un usua-rio sin con-so-la y sin \T1/lmtt/m/n/10.95 sudo\T1/lmr/m/n/10.95 (
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [127]
+ [131]
 Cap\'{\i }tulo 22.
 
 Overfull \hbox (30.0308pt too wide) in paragraph at lines 31--32
@@ -3121,222 +3182,222 @@ Overfull \hbox (1.86201pt too wide) in paragraph at lines 61--62
 \T1/lmtt/m/n/10.95 innodb-flush-log-at-trx-commit=2|  
  []
 
-[128
+[132
 
 ]
 LaTeX Info: Redefining \. on input line 63.
 LaTeX Info: Redefining \% on input line 63.
 Package cleveref Info: loaded `spanish' language definitions on input line 63.
- [129]
+ [133]
 LaTeX Info: Redefining \. on input line 63.
 LaTeX Info: Redefining \% on input line 63.
 Package cleveref Info: loaded `spanish' language definitions on input line 63.
- [130]
+ [134]
 LaTeX Info: Redefining \. on input line 63.
 LaTeX Info: Redefining \% on input line 63.
 Package cleveref Info: loaded `spanish' language definitions on input line 63.
- [131]) (./secciones/14-conclusion.tex
+ [135]) (./secciones/14-conclusion.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [132]
+ [136]
 Cap\'{\i }tulo 23.
-[133
+[137
 
 ]) (./secciones/15-glosario.tex
 LaTeX Info: Redefining \. on input line 2.
 LaTeX Info: Redefining \% on input line 2.
 Package cleveref Info: loaded `spanish' language definitions on input line 2.
- [134]
+ [138]
 Cap\'{\i }tulo 24.
-[135
+[139
 
 ]
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
-Package cleveref Info: loaded `spanish' language definitions on input line 110.
+LaTeX Info: Redefining \. on input line 116.
+LaTeX Info: Redefining \% on input line 116.
+Package cleveref Info: loaded `spanish' language definitions on input line 116.
 
- [136]
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
-Package cleveref Info: loaded `spanish' language definitions on input line 110.
+ [140]
+LaTeX Info: Redefining \. on input line 116.
+LaTeX Info: Redefining \% on input line 116.
+Package cleveref Info: loaded `spanish' language definitions on input line 116.
 
- [137]
-LaTeX Info: Redefining \. on input line 110.
-LaTeX Info: Redefining \% on input line 110.
-Package cleveref Info: loaded `spanish' language definitions on input line 110.
+ [141]
+LaTeX Info: Redefining \. on input line 116.
+LaTeX Info: Redefining \% on input line 116.
+Package cleveref Info: loaded `spanish' language definitions on input line 116.
 
- [138])
+ [142])
 LaTeX Info: Redefining \. on input line 50.
 LaTeX Info: Redefining \% on input line 50.
 Package cleveref Info: loaded `spanish' language definitions on input line 50.
- [139] [140
+ [143] [144
 
 ]
 LaTeX Info: Redefining \. on input line 50.
 LaTeX Info: Redefining \% on input line 50.
 Package cleveref Info: loaded `spanish' language definitions on input line 50.
- [141] (./secciones/16-anexos.tex
+ [145] (./secciones/16-anexos.tex
 LaTeX Info: Redefining \. on input line 5.
 LaTeX Info: Redefining \% on input line 5.
 Package cleveref Info: loaded `spanish' language definitions on input line 5.
- [142]
+ [146]
 Ap\'{e}ndice A.
-<img/plano-pb.png, id=3191, 1355.0625pt x 649.42625pt>
+<img/plano-pb.png, id=3312, 1355.0625pt x 649.42625pt>
 File: img/plano-pb.png Graphic file (type png)
 <use img/plano-pb.png>
 Package pdftex.def Info: img/plano-pb.png  used on input line 10.
 (pdftex.def)             Requested size: 405.7355pt x 194.45282pt.
-<img/plano-1ra.png, id=3192, 1309.89375pt x 492.84125pt>
+<img/plano-1ra.png, id=3313, 1309.89375pt x 492.84125pt>
 File: img/plano-1ra.png Graphic file (type png)
 <use img/plano-1ra.png>
 Package pdftex.def Info: img/plano-1ra.png  used on input line 11.
 (pdftex.def)             Requested size: 405.7355pt x 152.65135pt.
-<img/plano-2da.png, id=3193, 1703.36375pt x 492.84125pt>
+<img/plano-2da.png, id=3314, 1703.36375pt x 492.84125pt>
 File: img/plano-2da.png Graphic file (type png)
 <use img/plano-2da.png>
 Package pdftex.def Info: img/plano-2da.png  used on input line 12.
 (pdftex.def)             Requested size: 405.7355pt x 117.3894pt.
-<img/plano-3ra.png, id=3194, 1703.36375pt x 649.42625pt>
+<img/plano-3ra.png, id=3315, 1703.36375pt x 649.42625pt>
 File: img/plano-3ra.png Graphic file (type png)
 <use img/plano-3ra.png>
 Package pdftex.def Info: img/plano-3ra.png  used on input line 13.
 (pdftex.def)             Requested size: 405.7355pt x 154.68626pt.
-[143
+[147
 
  <./img/plano-pb.png (PNG copy)> <./img/plano-1ra.png (PNG copy)>]
 LaTeX Info: Redefining \. on input line 15.
 LaTeX Info: Redefining \% on input line 15.
 Package cleveref Info: loaded `spanish' language definitions on input line 15.
- [144 <./img/plano-2da.png (PNG copy)> <./img/plano-3ra.png (PNG copy)>]
+ [148 <./img/plano-2da.png (PNG copy)> <./img/plano-3ra.png (PNG copy)>]
 Ap\'{e}ndice B.
 LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <14.4> not available
 (Font)              Font shape `T1/lmtt/b/n' tried instead on input line 20.
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
 nput line 21.
-(./scripts/setup-ftp.sh [145
+(./scripts/setup-ftp.sh [149
 
 ]
 LaTeX Info: Redefining \. on input line 81.
 LaTeX Info: Redefining \% on input line 81.
 Package cleveref Info: loaded `spanish' language definitions on input line 81.
- [146]
+ [150]
 LaTeX Info: Redefining \. on input line 133.
 LaTeX Info: Redefining \% on input line 133.
 Package cleveref Info: loaded `spanish' language definitions on input line 133.
 
- [147]) (./scripts/setup-voip.sh
+ [151]) (./scripts/setup-voip.sh
 LaTeX Info: Redefining \. on input line 12.
 LaTeX Info: Redefining \% on input line 12.
 Package cleveref Info: loaded `spanish' language definitions on input line 12.
- [148]
+ [152]
 LaTeX Info: Redefining \. on input line 63.
 LaTeX Info: Redefining \% on input line 63.
 Package cleveref Info: loaded `spanish' language definitions on input line 63.
 
-[149]
+[153]
 LaTeX Info: Redefining \. on input line 116.
 LaTeX Info: Redefining \% on input line 116.
 Package cleveref Info: loaded `spanish' language definitions on input line 116.
 
- [150]
+ [154]
 LaTeX Info: Redefining \. on input line 166.
 LaTeX Info: Redefining \% on input line 166.
 Package cleveref Info: loaded `spanish' language definitions on input line 166.
 
- [151]) (./scripts/setup-mail.sh
+ [155]) (./scripts/setup-mail.sh
 LaTeX Info: Redefining \. on input line 13.
 LaTeX Info: Redefining \% on input line 13.
 Package cleveref Info: loaded `spanish' language definitions on input line 13.
- [152]
+ [156]
 LaTeX Info: Redefining \. on input line 60.
 LaTeX Info: Redefining \% on input line 60.
 Package cleveref Info: loaded `spanish' language definitions on input line 60.
- [153]
+ [157]
 LaTeX Info: Redefining \. on input line 111.
 LaTeX Info: Redefining \% on input line 111.
 Package cleveref Info: loaded `spanish' language definitions on input line 111.
 
- [154])
+ [158])
 (./scripts/setup-hermes.sh
 LaTeX Info: Redefining \. on input line 9.
 LaTeX Info: Redefining \% on input line 9.
 Package cleveref Info: loaded `spanish' language definitions on input line 9.
- [155]
+ [159]
 LaTeX Info: Redefining \. on input line 58.
 LaTeX Info: Redefining \% on input line 58.
 Package cleveref Info: loaded `spanish' language definitions on input line 58.
- [156]) (./scripts/hermes_mail.py
+ [160]) (./scripts/hermes_mail.py
 LaTeX Info: Redefining \. on input line 31.
 LaTeX Info: Redefining \% on input line 31.
 Package cleveref Info: loaded `spanish' language definitions on input line 31.
- [157]
+ [161]
 LaTeX Info: Redefining \. on input line 78.
 LaTeX Info: Redefining \% on input line 78.
 Package cleveref Info: loaded `spanish' language definitions on input line 78.
 
-[158]
+[162]
 LaTeX Info: Redefining \. on input line 126.
 LaTeX Info: Redefining \% on input line 126.
 Package cleveref Info: loaded `spanish' language definitions on input line 126.
 
- [159]) (./scripts/firulais-fw.php
+ [163]) (./scripts/firulais-fw.php
 LaTeX Info: Redefining \. on input line 5.
 LaTeX Info: Redefining \% on input line 5.
 Package cleveref Info: loaded `spanish' language definitions on input line 5.
- [160]
+ [164]
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 Package cleveref Info: loaded `spanish' language definitions on input line 55.
- [161]) (./scripts/prueba_sip.py
+ [165]) (./scripts/prueba_sip.py
 LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
 Package cleveref Info: loaded `spanish' language definitions on input line 22.
 
-[162]
+[166]
 LaTeX Info: Redefining \. on input line 73.
 LaTeX Info: Redefining \% on input line 73.
 Package cleveref Info: loaded `spanish' language definitions on input line 73.
- [163]
+ [167]
 LaTeX Info: Redefining \. on input line 124.
 LaTeX Info: Redefining \% on input line 124.
 Package cleveref Info: loaded `spanish' language definitions on input line 124.
 
- [164]
+ [168]
 LaTeX Info: Redefining \. on input line 169.
 LaTeX Info: Redefining \% on input line 169.
 Package cleveref Info: loaded `spanish' language definitions on input line 169.
 
- [165]
+ [169]
 LaTeX Info: Redefining \. on input line 213.
 LaTeX Info: Redefining \% on input line 213.
 Package cleveref Info: loaded `spanish' language definitions on input line 213.
 
- [166]
+ [170]
 LaTeX Info: Redefining \. on input line 262.
 LaTeX Info: Redefining \% on input line 262.
 Package cleveref Info: loaded `spanish' language definitions on input line 262.
 
- [167]) (./scripts/setup-troncal.sh
+ [171]) (./scripts/setup-troncal.sh
 LaTeX Info: Redefining \. on input line 4.
 LaTeX Info: Redefining \% on input line 4.
 Package cleveref Info: loaded `spanish' language definitions on input line 4.
- [168]
+ [172]
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 Package cleveref Info: loaded `spanish' language definitions on input line 55.
- [169])
+ [173])
 (./scripts/prueba_troncal.py
 LaTeX Info: Redefining \. on input line 13.
 LaTeX Info: Redefining \% on input line 13.
 Package cleveref Info: loaded `spanish' language definitions on input line 13.
- [170])
+ [174])
 LaTeX Info: Redefining \. on input line 47.
 LaTeX Info: Redefining \% on input line 47.
 Package cleveref Info: loaded `spanish' language definitions on input line 47.
- [171]
+ [175]
 Ap\'{e}ndice C.
-[172
+[176
 
 ]
 Ap\'{e}ndice D.
@@ -3344,7 +3405,7 @@ File: img/gantt-openproject.png Graphic file (type png)
 <use img/gantt-openproject.png>
 Package pdftex.def Info: img/gantt-openproject.png  used on input line 84.
 (pdftex.def)             Requested size: 317.5333pt x 224.52466pt.
-[173
+[177
 
 ]
 Ap\'{e}ndice E.
@@ -3355,21 +3416,21 @@ Overfull \hbox (70.0636pt too wide) in paragraph at lines 100--101
 /lmr/m/n/10.95 (-20) ,
  []
 
-[174
+[178
 
 ]
 Ap\'{e}ndice F.
-(./scripts/srv-smb-setup.sh [175
+(./scripts/srv-smb-setup.sh [179
 
 ]
 LaTeX Info: Redefining \. on input line 94.
 LaTeX Info: Redefining \% on input line 94.
 Package cleveref Info: loaded `spanish' language definitions on input line 94.
- [176]))
+ [180]))
 LaTeX Info: Redefining \. on input line 55.
 LaTeX Info: Redefining \% on input line 55.
 Package cleveref Info: loaded `spanish' language definitions on input line 55.
- [177] (./main.aux
+ [181] (./main.aux
 LaTeX Info: Redefining \sptext on input line 8.
 LaTeX Info: Redefining \. on input line 8.
 LaTeX Info: Redefining \% on input line 8.
@@ -3384,17 +3445,17 @@ L3 programming layer <2026-03-20>
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 18DF52B72F1F36455110FB4D376C0427;52394.
+(rerunfilecheck)             Checksum: 6A051C2D66A10EF1E8A87CC09934033E;53087.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 51052 strings out of 468489
- 967498 string characters out of 5440513
- 2705873 words of memory out of 6000000
- 75991 multiletter control sequences out of 15000+600000
- 799549 words of font info for 415 fonts, out of 8000000 for 9000
+ 51286 strings out of 468489
+ 970946 string characters out of 5440513
+ 2707138 words of memory out of 6000000
+ 76137 multiletter control sequences out of 15000+600000
+ 799638 words of font info for 416 fonts, out of 8000000 for 9000
  430 hyphenation exceptions out of 8191
  89i,15n,97p,1197b,4423s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/share/t
@@ -3419,10 +3480,10 @@ exmf-dist/fonts/type1/public/lm/lmtt8.pfb></usr/share/texlive/texmf-dist/fonts/
 type1/public/lm/lmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/
 lmtti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/
 msam10.pfb>
-Output written on main.pdf (193 pages, 6668252 bytes).
+Output written on main.pdf (197 pages, 6692577 bytes).
 PDF statistics:
- 5405 PDF objects out of 6186 (max. 8388607)
- 4993 compressed objects within 50 object streams
- 2622 named destinations out of 2984 (max. 500000)
- 118496 words of extra memory for PDF output out of 128383 (max. 10000000)
+ 5544 PDF objects out of 6186 (max. 8388607)
+ 5126 compressed objects within 52 object streams
+ 2708 named destinations out of 2984 (max. 500000)
+ 118528 words of extra memory for PDF output out of 128383 (max. 10000000)
 

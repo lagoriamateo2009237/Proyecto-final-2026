@@ -21,8 +21,8 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {10.1}{\ignorespaces Arquitectura de los servidores implementados}}{43}{figure.caption.26}%
-\contentsline {figure}{\numberline {10.2}{\ignorespaces PuTTY en la PC con Windows: sesiones guardadas (izquierda) y aviso de la huella del servidor en la primera conexión a SRV-VOIP (derecha)}}{45}{figure.caption.27}%
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Arquitectura de los servidores implementados}}{44}{figure.caption.26}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces PuTTY en la PC con Windows: sesiones guardadas (izquierda) y aviso de la huella del servidor en la primera conexión a SRV-VOIP (derecha)}}{46}{figure.caption.27}%
 \contentsline {figure}{\numberline {10.3}{\ignorespaces Sesiones de PuTTY desde Windows en SRV-VOIP (Asterisk), SRV-MAIL (Postfix), SRV-DB (MariaDB) y SRV-WEB (NGINX)}}{46}{figure.caption.28}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {11.1}{\ignorespaces Cliente del dominio: unidades H: y P: mapeadas automáticamente al iniciar sesión}}{50}{figure.caption.30}%
@@ -33,82 +33,83 @@
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {13.1}{\ignorespaces Solo el servidor web puede conectarse a la base de datos}}{55}{figure.caption.35}%
 \contentsline {figure}{\numberline {13.2}{\ignorespaces SRV-DB: nombre del equipo, versión de Ubuntu, IP fija, servicios \texttt {ssh} y \texttt {mariadb} activos, \texttt {bind-address} y puertos en escucha (22 y 3306)}}{57}{figure.caption.37}%
+\contentsline {figure}{\numberline {13.3}{\ignorespaces Clúster de base de datos: la aplicación entra siempre por la IP virtual}}{60}{figure.caption.40}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {14.1}{\ignorespaces Señalización SIP y audio RTP entre dos internos}}{61}{figure.caption.39}%
-\contentsline {figure}{\numberline {14.2}{\ignorespaces SRV-VOIP: nombre del equipo, IP fija 10.0.0.20, ruta por defecto y \texttt {ping} exitoso a la PC de administración}}{65}{figure.caption.43}%
-\contentsline {figure}{\numberline {14.3}{\ignorespaces Servicio \texttt {asterisk} activo, versión 22.5.2, los tres internos definidos (sin teléfonos conectados en ese momento: \emph {Unavailable}) y el puerto 5060/UDP en escucha}}{65}{figure.caption.44}%
-\contentsline {figure}{\numberline {14.4}{\ignorespaces Plan de marcado cargado en Asterisk (\texttt {dialplan show internos})}}{66}{figure.caption.45}%
-\contentsline {figure}{\numberline {14.5}{\ignorespaces Firewall: SIP y RTP solo desde la red interna; cárcel \texttt {asterisk} de fail2ban activa}}{66}{figure.caption.46}%
-\contentsline {figure}{\numberline {14.6}{\ignorespaces Internos 101 y 102 registrados (\emph {Avail}) y una llamada activa del 101 a la prueba de eco}}{68}{figure.caption.47}%
-\contentsline {figure}{\numberline {14.7}{\ignorespaces Registro de llamadas (CDR) con las llamadas atendidas y el mensaje grabado en el buzón del interno 103}}{68}{figure.caption.48}%
-\contentsline {figure}{\numberline {14.8}{\ignorespaces Linphone en la PC con Windows: cuenta \texttt {sip:101@10.0.0.20} conectada (punto verde)}}{69}{figure.caption.49}%
-\contentsline {figure}{\numberline {14.9}{\ignorespaces Llamada en curso del 101 (Windows) al 102 (celular)}}{69}{figure.caption.50}%
-\contentsline {figure}{\numberline {14.10}{\ignorespaces El celular como interno 102: llamada de «Gerencia» (101) en curso y consulta del buzón con \texttt {*97}}}{70}{figure.caption.51}%
-\contentsline {figure}{\numberline {14.11}{\ignorespaces En el servidor: los dos softphones registrados (101 en la PC 10.0.0.58 y 102 en el celular 10.0.0.66), el registro de llamadas de la prueba y el mensaje que dejó el 101 en el buzón del 102}}{70}{figure.caption.52}%
-\contentsline {figure}{\numberline {14.12}{\ignorespaces La troncal registrada en el proveedor (\emph {Registered}), la identificación por IP y puerto y las rutas de salida y de entrada cargadas}}{72}{figure.caption.53}%
-\contentsline {figure}{\numberline {14.13}{\ignorespaces Llamada en curso del 101 al 5551000 por la troncal: los dos canales en el mismo puente, códec G.711 \emph {ulaw} y ningún paquete perdido}}{73}{figure.caption.54}%
-\contentsline {figure}{\numberline {14.14}{\ignorespaces Registro de llamadas (CDR): salientes del 2966400100 al 05551000 y la entrante del 2966123456 al número público, todas atendidas}}{73}{figure.caption.55}%
+\contentsline {figure}{\numberline {14.1}{\ignorespaces Señalización SIP y audio RTP entre dos internos}}{65}{figure.caption.41}%
+\contentsline {figure}{\numberline {14.2}{\ignorespaces SRV-VOIP: nombre del equipo, IP fija 10.0.0.20, ruta por defecto y \texttt {ping} exitoso a la PC de administración}}{69}{figure.caption.45}%
+\contentsline {figure}{\numberline {14.3}{\ignorespaces Servicio \texttt {asterisk} activo, versión 22.5.2, los tres internos definidos (sin teléfonos conectados en ese momento: \emph {Unavailable}) y el puerto 5060/UDP en escucha}}{69}{figure.caption.46}%
+\contentsline {figure}{\numberline {14.4}{\ignorespaces Plan de marcado cargado en Asterisk (\texttt {dialplan show internos})}}{70}{figure.caption.47}%
+\contentsline {figure}{\numberline {14.5}{\ignorespaces Firewall: SIP y RTP solo desde la red interna; cárcel \texttt {asterisk} de fail2ban activa}}{70}{figure.caption.48}%
+\contentsline {figure}{\numberline {14.6}{\ignorespaces Internos 101 y 102 registrados (\emph {Avail}) y una llamada activa del 101 a la prueba de eco}}{72}{figure.caption.49}%
+\contentsline {figure}{\numberline {14.7}{\ignorespaces Registro de llamadas (CDR) con las llamadas atendidas y el mensaje grabado en el buzón del interno 103}}{72}{figure.caption.50}%
+\contentsline {figure}{\numberline {14.8}{\ignorespaces Linphone en la PC con Windows: cuenta \texttt {sip:101@10.0.0.20} conectada (punto verde)}}{73}{figure.caption.51}%
+\contentsline {figure}{\numberline {14.9}{\ignorespaces Llamada en curso del 101 (Windows) al 102 (celular)}}{73}{figure.caption.52}%
+\contentsline {figure}{\numberline {14.10}{\ignorespaces El celular como interno 102: llamada de «Gerencia» (101) en curso y consulta del buzón con \texttt {*97}}}{74}{figure.caption.53}%
+\contentsline {figure}{\numberline {14.11}{\ignorespaces En el servidor: los dos softphones registrados (101 en la PC 10.0.0.58 y 102 en el celular 10.0.0.66), el registro de llamadas de la prueba y el mensaje que dejó el 101 en el buzón del 102}}{74}{figure.caption.54}%
+\contentsline {figure}{\numberline {14.12}{\ignorespaces La troncal registrada en el proveedor (\emph {Registered}), la identificación por IP y puerto y las rutas de salida y de entrada cargadas}}{76}{figure.caption.55}%
+\contentsline {figure}{\numberline {14.13}{\ignorespaces Llamada en curso del 101 al 5551000 por la troncal: los dos canales en el mismo puente, códec G.711 \emph {ulaw} y ningún paquete perdido}}{77}{figure.caption.56}%
+\contentsline {figure}{\numberline {14.14}{\ignorespaces Registro de llamadas (CDR): salientes del 2966400100 al 05551000 y la entrante del 2966123456 al número público, todas atendidas}}{77}{figure.caption.57}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {15.1}{\ignorespaces Ubicación del firewall entre la red externa y la red interna}}{74}{figure.caption.56}%
-\contentsline {figure}{\numberline {15.2}{\ignorespaces Consola de pfSense: WAN \texttt {em0} por DHCP y LAN \texttt {em1} con 192.168.30.1/24}}{76}{figure.caption.58}%
-\contentsline {figure}{\numberline {15.3}{\ignorespaces Reglas cargadas en el filtro de paquetes (\texttt {pfctl -sr}): el bloqueo de prueba, el permiso por defecto de la LAN, los accesos de administración y la política por defecto que bloquea todo lo demás}}{77}{figure.caption.59}%
-\contentsline {figure}{\numberline {15.4}{\ignorespaces El cliente de la LAN recibió por DHCP la dirección 192.168.30.100 y la ruta por defecto hacia el firewall (192.168.30.1)}}{78}{figure.caption.60}%
-\contentsline {figure}{\numberline {15.5}{\ignorespaces Reenvío de puertos, NAT de salida de la LAN, concesión DHCP del cliente y sus conexiones activas}}{79}{figure.caption.61}%
-\contentsline {figure}{\numberline {15.6}{\ignorespaces Registro del firewall: los pings bloqueados a 1.1.1.1 desde la LAN y los intentos de conexión al puerto 80 bloqueados en la WAN}}{79}{figure.caption.62}%
-\contentsline {figure}{\numberline {15.7}{\ignorespaces Panel de pfSense (\emph {Status $\rightarrow $ Dashboard}): equipo \texttt {srv-fw.firulais.local}, versión 2.7.2 y sesión del usuario \texttt {admin} desde la PC de administración}}{80}{figure.caption.63}%
-\contentsline {figure}{\numberline {15.8}{\ignorespaces \emph {Firewall $\rightarrow $ Rules $\rightarrow $ WAN}: bloqueo de redes reservadas, panel web desde la WAN (solo laboratorio) y SSH desde la PC de administración}}{81}{figure.caption.64}%
-\contentsline {figure}{\numberline {15.9}{\ignorespaces \emph {Firewall $\rightarrow $ Rules $\rightarrow $ LAN}: regla anti-bloqueo, el bloqueo de prueba del ping a 1.1.1.1 (con registro) y la salida permitida de la LAN}}{81}{figure.caption.65}%
-\contentsline {figure}{\numberline {15.10}{\ignorespaces \emph {Firewall $\rightarrow $ NAT $\rightarrow $ Port Forward}: el puerto 2222 de la WAN reenviado al SSH del cliente interno 192.168.30.100}}{81}{figure.caption.66}%
-\contentsline {figure}{\numberline {15.11}{\ignorespaces \emph {Status $\rightarrow $ System Logs $\rightarrow $ Firewall}: paquetes rechazados por la política por defecto de la WAN}}{82}{figure.caption.67}%
+\contentsline {figure}{\numberline {15.1}{\ignorespaces Ubicación del firewall entre la red externa y la red interna}}{78}{figure.caption.58}%
+\contentsline {figure}{\numberline {15.2}{\ignorespaces Consola de pfSense: WAN \texttt {em0} por DHCP y LAN \texttt {em1} con 192.168.30.1/24}}{80}{figure.caption.60}%
+\contentsline {figure}{\numberline {15.3}{\ignorespaces Reglas cargadas en el filtro de paquetes (\texttt {pfctl -sr}): el bloqueo de prueba, el permiso por defecto de la LAN, los accesos de administración y la política por defecto que bloquea todo lo demás}}{81}{figure.caption.61}%
+\contentsline {figure}{\numberline {15.4}{\ignorespaces El cliente de la LAN recibió por DHCP la dirección 192.168.30.100 y la ruta por defecto hacia el firewall (192.168.30.1)}}{82}{figure.caption.62}%
+\contentsline {figure}{\numberline {15.5}{\ignorespaces Reenvío de puertos, NAT de salida de la LAN, concesión DHCP del cliente y sus conexiones activas}}{83}{figure.caption.63}%
+\contentsline {figure}{\numberline {15.6}{\ignorespaces Registro del firewall: los pings bloqueados a 1.1.1.1 desde la LAN y los intentos de conexión al puerto 80 bloqueados en la WAN}}{83}{figure.caption.64}%
+\contentsline {figure}{\numberline {15.7}{\ignorespaces Panel de pfSense (\emph {Status $\rightarrow $ Dashboard}): equipo \texttt {srv-fw.firulais.local}, versión 2.7.2 y sesión del usuario \texttt {admin} desde la PC de administración}}{84}{figure.caption.65}%
+\contentsline {figure}{\numberline {15.8}{\ignorespaces \emph {Firewall $\rightarrow $ Rules $\rightarrow $ WAN}: bloqueo de redes reservadas, panel web desde la WAN (solo laboratorio) y SSH desde la PC de administración}}{85}{figure.caption.66}%
+\contentsline {figure}{\numberline {15.9}{\ignorespaces \emph {Firewall $\rightarrow $ Rules $\rightarrow $ LAN}: regla anti-bloqueo, el bloqueo de prueba del ping a 1.1.1.1 (con registro) y la salida permitida de la LAN}}{85}{figure.caption.67}%
+\contentsline {figure}{\numberline {15.10}{\ignorespaces \emph {Firewall $\rightarrow $ NAT $\rightarrow $ Port Forward}: el puerto 2222 de la WAN reenviado al SSH del cliente interno 192.168.30.100}}{85}{figure.caption.68}%
+\contentsline {figure}{\numberline {15.11}{\ignorespaces \emph {Status $\rightarrow $ System Logs $\rightarrow $ Firewall}: paquetes rechazados por la política por defecto de la WAN}}{86}{figure.caption.69}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {16.1}{\ignorespaces Recorrido de un correo dentro de SRV-MAIL}}{83}{figure.caption.68}%
-\contentsline {figure}{\numberline {16.2}{\ignorespaces IP fija, ping y trazado de IP desde SRV-MAIL}}{85}{figure.caption.70}%
-\contentsline {figure}{\numberline {16.3}{\ignorespaces Contraseña nueva de root desde la consola de SRV-MAIL}}{85}{figure.caption.71}%
-\contentsline {figure}{\numberline {16.4}{\ignorespaces Postfix, Dovecot y fail2ban activos, y los puertos 25, 587 y 993 escuchando}}{87}{figure.caption.72}%
-\contentsline {figure}{\numberline {16.5}{\ignorespaces Envío de ventas a soporte y lectura de la casilla por IMAPS}}{88}{figure.caption.73}%
+\contentsline {figure}{\numberline {16.1}{\ignorespaces Recorrido de un correo dentro de SRV-MAIL}}{87}{figure.caption.70}%
+\contentsline {figure}{\numberline {16.2}{\ignorespaces IP fija, ping y trazado de IP desde SRV-MAIL}}{89}{figure.caption.72}%
+\contentsline {figure}{\numberline {16.3}{\ignorespaces Contraseña nueva de root desde la consola de SRV-MAIL}}{89}{figure.caption.73}%
+\contentsline {figure}{\numberline {16.4}{\ignorespaces Postfix, Dovecot y fail2ban activos, y los puertos 25, 587 y 993 escuchando}}{91}{figure.caption.74}%
+\contentsline {figure}{\numberline {16.5}{\ignorespaces Envío de ventas a soporte y lectura de la casilla por IMAPS}}{92}{figure.caption.75}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {17.1}{\ignorespaces PuTTY desde CLI-W10: archivo creado desde Windows, dueño mgomez en Linux y sesión activa en smbstatus}}{92}{figure.caption.75}%
+\contentsline {figure}{\numberline {17.1}{\ignorespaces PuTTY desde CLI-W10: archivo creado desde Windows, dueño mgomez en Linux y sesión activa en smbstatus}}{96}{figure.caption.77}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {18.1}{\ignorespaces Contraseña nueva de root desde la consola de SRV-WEB y prueba con \texttt {su -}}}{94}{figure.caption.77}%
-\contentsline {figure}{\numberline {18.2}{\ignorespaces Inicio de sesión del sistema publicado en SRV-WEB}}{97}{figure.caption.79}%
-\contentsline {figure}{\numberline {18.3}{\ignorespaces Panel de Sistemas con los datos traídos desde SRV-DB}}{97}{figure.caption.80}%
-\contentsline {figure}{\numberline {18.4}{\ignorespaces Inventario de equipos (112 registros) leído desde SRV-DB}}{98}{figure.caption.81}%
+\contentsline {figure}{\numberline {18.1}{\ignorespaces Contraseña nueva de root desde la consola de SRV-WEB y prueba con \texttt {su -}}}{98}{figure.caption.79}%
+\contentsline {figure}{\numberline {18.2}{\ignorespaces Inicio de sesión del sistema publicado en SRV-WEB}}{101}{figure.caption.81}%
+\contentsline {figure}{\numberline {18.3}{\ignorespaces Panel de Sistemas con los datos traídos desde SRV-DB}}{101}{figure.caption.82}%
+\contentsline {figure}{\numberline {18.4}{\ignorespaces Inventario de equipos (112 registros) leído desde SRV-DB}}{102}{figure.caption.83}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {19.1}{\ignorespaces Conexiones del servidor FTP}}{99}{figure.caption.82}%
-\contentsline {figure}{\numberline {19.2}{\ignorespaces SRV-FTP: nombre del equipo, IP fija, ruta por defecto y \texttt {ping} exitoso a la PC de administración (10.0.0.79)}}{101}{figure.caption.85}%
-\contentsline {figure}{\numberline {19.3}{\ignorespaces Trazado de IP desde SRV-FTP hacia 8.8.8.8: el primer salto es la puerta de enlace 10.0.0.1 y el segundo, el módem del proveedor}}{101}{figure.caption.86}%
-\contentsline {figure}{\numberline {19.4}{\ignorespaces Contraseña nueva de root desde la consola de SRV-FTP y prueba con \texttt {su -}}}{102}{figure.caption.87}%
-\contentsline {figure}{\numberline {19.5}{\ignorespaces Sesión de PuTTY desde la PC con Windows en SRV-FTP: nombre del equipo, IP 10.0.0.19 y \texttt {vsftpd} activo}}{103}{figure.caption.88}%
-\contentsline {figure}{\numberline {19.6}{\ignorespaces Configuración activa de vsftpd (sin comentarios)}}{105}{figure.caption.89}%
-\contentsline {figure}{\numberline {19.7}{\ignorespaces Servicios activos (vsftpd, ssh, fail2ban, ufw) y puertos 21 y 22 en escucha}}{106}{figure.caption.90}%
-\contentsline {figure}{\numberline {19.8}{\ignorespaces Reglas del firewall UFW y estado de la cárcel \texttt {vsftpd} de fail2ban}}{106}{figure.caption.91}%
-\contentsline {figure}{\numberline {19.9}{\ignorespaces Jaula del usuario con los archivos subidos y registro de vsftpd (\texttt {OK LOGIN} y \texttt {FAIL LOGIN})}}{108}{figure.caption.92}%
-\contentsline {figure}{\numberline {19.10}{\ignorespaces Gestor de sitios de FileZilla: \emph {SRV-FTP FIRULAIS} con FTP explícito sobre TLS y el usuario \texttt {ftpfirulais}}}{109}{figure.caption.93}%
-\contentsline {figure}{\numberline {19.11}{\ignorespaces Certificado autofirmado del servidor (FIRULAIS SRL, srv-ftp) en la primera conexión: la sesión usa TLS~1.3 con AES-256-GCM}}{109}{figure.caption.94}%
-\contentsline {figure}{\numberline {19.12}{\ignorespaces Subida desde Windows: \emph {Apuntes DAI.md} queda en \texttt {/archivos} y el registro muestra \emph {Transferencia correcta}}}{110}{figure.caption.95}%
-\contentsline {figure}{\numberline {19.13}{\ignorespaces Bajada de \texttt {inventario.txt} a la PC, con \emph {Conexión TLS establecida} en el registro de mensajes}}{110}{figure.caption.96}%
+\contentsline {figure}{\numberline {19.1}{\ignorespaces Conexiones del servidor FTP}}{103}{figure.caption.84}%
+\contentsline {figure}{\numberline {19.2}{\ignorespaces SRV-FTP: nombre del equipo, IP fija, ruta por defecto y \texttt {ping} exitoso a la PC de administración (10.0.0.79)}}{105}{figure.caption.87}%
+\contentsline {figure}{\numberline {19.3}{\ignorespaces Trazado de IP desde SRV-FTP hacia 8.8.8.8: el primer salto es la puerta de enlace 10.0.0.1 y el segundo, el módem del proveedor}}{105}{figure.caption.88}%
+\contentsline {figure}{\numberline {19.4}{\ignorespaces Contraseña nueva de root desde la consola de SRV-FTP y prueba con \texttt {su -}}}{106}{figure.caption.89}%
+\contentsline {figure}{\numberline {19.5}{\ignorespaces Sesión de PuTTY desde la PC con Windows en SRV-FTP: nombre del equipo, IP 10.0.0.19 y \texttt {vsftpd} activo}}{107}{figure.caption.90}%
+\contentsline {figure}{\numberline {19.6}{\ignorespaces Configuración activa de vsftpd (sin comentarios)}}{109}{figure.caption.91}%
+\contentsline {figure}{\numberline {19.7}{\ignorespaces Servicios activos (vsftpd, ssh, fail2ban, ufw) y puertos 21 y 22 en escucha}}{110}{figure.caption.92}%
+\contentsline {figure}{\numberline {19.8}{\ignorespaces Reglas del firewall UFW y estado de la cárcel \texttt {vsftpd} de fail2ban}}{110}{figure.caption.93}%
+\contentsline {figure}{\numberline {19.9}{\ignorespaces Jaula del usuario con los archivos subidos y registro de vsftpd (\texttt {OK LOGIN} y \texttt {FAIL LOGIN})}}{112}{figure.caption.94}%
+\contentsline {figure}{\numberline {19.10}{\ignorespaces Gestor de sitios de FileZilla: \emph {SRV-FTP FIRULAIS} con FTP explícito sobre TLS y el usuario \texttt {ftpfirulais}}}{113}{figure.caption.95}%
+\contentsline {figure}{\numberline {19.11}{\ignorespaces Certificado autofirmado del servidor (FIRULAIS SRL, srv-ftp) en la primera conexión: la sesión usa TLS~1.3 con AES-256-GCM}}{113}{figure.caption.96}%
+\contentsline {figure}{\numberline {19.12}{\ignorespaces Subida desde Windows: \emph {Apuntes DAI.md} queda en \texttt {/archivos} y el registro muestra \emph {Transferencia correcta}}}{114}{figure.caption.97}%
+\contentsline {figure}{\numberline {19.13}{\ignorespaces Bajada de \texttt {inventario.txt} a la PC, con \emph {Conexión TLS establecida} en el registro de mensajes}}{114}{figure.caption.98}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {20.1}{\ignorespaces Diagrama entidad-relación de la base \texttt {firulais} (claves foráneas en cursiva)}}{116}{figure.caption.98}%
-\contentsline {figure}{\numberline {20.2}{\ignorespaces XAMPP Control Panel con Apache (puertos 80 y 443) y MySQL (puerto 3306) en marcha}}{117}{figure.caption.99}%
-\contentsline {figure}{\numberline {20.3}{\ignorespaces phpMyAdmin: importación de \texttt {seed.sql} sobre la base \texttt {firulais} (creada antes con \texttt {schema.sql}), con las diez tablas a la izquierda}}{118}{figure.caption.100}%
-\contentsline {figure}{\numberline {20.4}{\ignorespaces El sistema FIRULAIS funcionando en XAMPP (\texttt {localhost/firulais/public}), con la sesión del administrador}}{118}{figure.caption.101}%
-\contentsline {figure}{\numberline {20.5}{\ignorespaces Recorrido de un pedido por las capas del sistema}}{119}{figure.caption.102}%
+\contentsline {figure}{\numberline {20.1}{\ignorespaces Diagrama entidad-relación de la base \texttt {firulais} (claves foráneas en cursiva)}}{120}{figure.caption.100}%
+\contentsline {figure}{\numberline {20.2}{\ignorespaces XAMPP Control Panel con Apache (puertos 80 y 443) y MySQL (puerto 3306) en marcha}}{121}{figure.caption.101}%
+\contentsline {figure}{\numberline {20.3}{\ignorespaces phpMyAdmin: importación de \texttt {seed.sql} sobre la base \texttt {firulais} (creada antes con \texttt {schema.sql}), con las diez tablas a la izquierda}}{122}{figure.caption.102}%
+\contentsline {figure}{\numberline {20.4}{\ignorespaces El sistema FIRULAIS funcionando en XAMPP (\texttt {localhost/firulais/public}), con la sesión del administrador}}{122}{figure.caption.103}%
+\contentsline {figure}{\numberline {20.5}{\ignorespaces Recorrido de un pedido por las capas del sistema}}{123}{figure.caption.104}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {21.1}{\ignorespaces Flujo del agente: del correo al mensaje con el resumen}}{123}{figure.caption.104}%
-\contentsline {figure}{\numberline {21.2}{\ignorespaces Registro del servicio \texttt {hermes-mail}: correo recibido, resumen generado, Discord rechazado y acuse con el resumen enviado}}{125}{figure.caption.105}%
-\contentsline {figure}{\numberline {21.3}{\ignorespaces Registro del servicio después de cargar el token nuevo: correo recibido, resumen generado, enviado por Discord y acuse de recibo}}{126}{figure.caption.106}%
-\contentsline {figure}{\numberline {21.4}{\ignorespaces Mensaje directo del bot en Discord con el resumen del PDF y el archivo adjunto}}{126}{figure.caption.107}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\addvspace {10\p@ }
-\contentsline {figure}{\numberline {A.1}{\ignorespaces Planta baja: recorridos de cable (azul) y cotas (verde)}}{143}{figure.caption.109}%
-\contentsline {figure}{\numberline {A.2}{\ignorespaces 1.ª planta: recorridos de cable y cotas}}{143}{figure.caption.110}%
-\contentsline {figure}{\numberline {A.3}{\ignorespaces 2.ª planta: recorridos de cable y cotas}}{144}{figure.caption.111}%
-\contentsline {figure}{\numberline {A.4}{\ignorespaces 3.ª planta: recorridos de cable y cotas}}{144}{figure.caption.112}%
+\contentsline {figure}{\numberline {21.1}{\ignorespaces Flujo del agente: del correo al mensaje con el resumen}}{127}{figure.caption.106}%
+\contentsline {figure}{\numberline {21.2}{\ignorespaces Registro del servicio \texttt {hermes-mail}: correo recibido, resumen generado, Discord rechazado y acuse con el resumen enviado}}{129}{figure.caption.107}%
+\contentsline {figure}{\numberline {21.3}{\ignorespaces Registro del servicio después de cargar el token nuevo: correo recibido, resumen generado, enviado por Discord y acuse de recibo}}{130}{figure.caption.108}%
+\contentsline {figure}{\numberline {21.4}{\ignorespaces Mensaje directo del bot en Discord con el resumen del PDF y el archivo adjunto}}{130}{figure.caption.109}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {D.1}{\ignorespaces Gantt del proyecto (peor caso con ruta crítica en rojo)}}{173}{figure.caption.113}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Planta baja: recorridos de cable (azul) y cotas (verde)}}{147}{figure.caption.111}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces 1.ª planta: recorridos de cable y cotas}}{147}{figure.caption.112}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces 2.ª planta: recorridos de cable y cotas}}{148}{figure.caption.113}%
+\contentsline {figure}{\numberline {A.4}{\ignorespaces 3.ª planta: recorridos de cable y cotas}}{148}{figure.caption.114}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Gantt del proyecto (peor caso con ruta crítica en rojo)}}{177}{figure.caption.115}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
