@@ -39,8 +39,8 @@ También aprendimos de los problemas: la falta de memoria de la PC con varias m�
 mitad del proyecto y las descargas lentas nos obligaron a planificar mejor el orden de las tareas y a dejar todo
 documentado para poder retomarlo.
 
-Como próximo paso para completar la infraestructura de FIRULAIS queda el \textbf{clúster de base de datos con
-balanceador de carga} (Galera, HAProxy y Keepalived con una IP virtual), que ya está diseñado y en implementación:
-cuando esté listo, el sistema web va a apuntar a la IP virtual en lugar de a SRV-DB, y si se cae un nodo de la base
-el servicio va a seguir funcionando. Los planes de mantenimiento y de copias de seguridad se pueden apoyar en el
+También quedó implementado el \textbf{clúster de base de datos con balanceador de carga} (Galera, HAProxy y
+Keepalived con una IP virtual): el sistema web ya apunta a la IP virtual en lugar de a SRV-DB, y en la prueba de
+falla siguió funcionando con un nodo de la base apagado (\cref{sec:cluster-bd}). Como mejora queda reemplazar la
+desactivación del perfil de AppArmor de MariaDB por reglas que permitan solo la copia entre nodos. Los planes de mantenimiento y de copias de seguridad se pueden apoyar en el
 sistema web, que ya registra los equipos, las incidencias, los repuestos y los mantenimientos.
