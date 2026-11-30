@@ -142,7 +142,7 @@ PDF adjunto (un informe de soporte de una página). El resultado:
 3 & Extracción del texto y resumen con Hermes & \ok{} Resumen de 782 caracteres en unos 3 minutos, fiel al
 documento (incidencias, tiempos, mantenimiento, servidores y pedidos) \\
 4 & Envío por Discord & El bot respondió \emph{401 Unauthorized}: el token guardado había sido revocado. El programa
-lo detectó y usó el respaldo \\
+lo detectó y usó el respaldo (con el token nuevo, \ok{} en la segunda prueba) \\
 5 & Acuse de recibo con el resumen por correo & \ok{} Llegó a la casilla de \texttt{ventas} con el resumen completo \\
 6 & Correo movido a \emph{Procesados} & \ok{} La bandeja del agente queda vacía \\
 \bottomrule
@@ -156,7 +156,24 @@ pierde, sino que le llega al remitente por correo. Para que vuelva a salir por D
 nuevo en el portal de desarrolladores, cargarlo en \archivo{/etc/hermes-mail.env} y reiniciar el servicio
 (\cmd{sudo systemctl restart hermes-mail}).}
 
-\pendiente{mensaje directo de Discord con el resumen y el PDF, después de cargar el token nuevo del bot.}
+\subsection{Segunda prueba, con el token nuevo del bot}
+
+Generamos un token nuevo en el portal de desarrolladores de Discord (\emph{Bot $\rightarrow$ Reset Token}), lo
+verificamos contra la API (\texttt{GET /users/@me} respondió con el bot \texttt{NeuroAI}) y lo cargamos en
+\archivo{/etc/hermes-mail.env} sin que aparezca en la línea de comandos ni en el historial: el archivo sigue con
+permisos \texttt{600} y dueño \texttt{hermes}, y se guardó una copia del anterior en \archivo{/root}. Después de
+\cmd{sudo systemctl restart hermes-mail}, la casilla \texttt{ventas} le mandó a \texttt{hermes@firulais.local} el PDF del
+presupuesto de licencias:
+
+\begin{itemize}
+  \item El agente tomó el correo a los 18 segundos y Hermes generó un resumen de 1.119 caracteres en unos 4 minutos.
+  \item \textbf{El resumen y el PDF llegaron por mensaje directo de Discord} desde el bot.
+  \item El remitente recibió el acuse de recibo avisando que el resumen ya estaba en Discord.
+\end{itemize}
+
+\figura[0.95]{hermes-03-registro-discord}{Registro del servicio después de cargar el token nuevo: correo recibido,
+resumen generado, enviado por Discord y acuse de recibo}
+\figura[0.85]{hermes-02-discord}{Mensaje directo del bot en Discord con el resumen del PDF y el archivo adjunto}
 
 \section{Consideraciones de seguridad}
 

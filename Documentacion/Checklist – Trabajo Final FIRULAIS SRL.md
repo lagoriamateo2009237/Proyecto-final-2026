@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), capturas desde Windows **en espera** (PuTTY, FileZilla, XAMPP, Linphone), captura de Discord de Hermes (falta token nuevo del bot) y revisión final.
+> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), capturas desde Windows **en espera** (PuTTY, FileZilla, XAMPP, Linphone), revisión final.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -269,11 +269,11 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] Configurar la **recepción de correos** con adjuntos de texto/PDF (IMAP o similar) → webhook de Make.com / Brevo a través de ngrok
 - [x] Hacer que el agente **extraiga el contenido** de los adjuntos → PyMuPDF en `hermes_bridge.py`
 - [x] Generar el **resumen automático** con el LLM
-- [x] **Enviar el resumen** por la API de WhatsApp o Telegram → por **Discord** (mensaje directo), que también es válido
+- [x] **Enviar el resumen** por la API de WhatsApp o Telegram → por **Discord** (mensaje directo), que también es válido. Token nuevo del bot cargado el 30/11: el resumen y el PDF llegan por DM (captura en el cap. 12)
 - [x] Documentar los **pasos técnicos y la arquitectura** (diagrama del flujo completo) → cap. 12
 - [x] Documentar las **consideraciones de seguridad** (manejo de API keys, validación de adjuntos, permisos mínimos, firewall, etc.)
 - [x] Documentar las **consideraciones de rendimiento** (tamaño del modelo, recursos de la VM, colas, límites de la API)
-- [x] Probar el flujo completo de punta a punta con capturas
+- [x] Probar el flujo completo de punta a punta con capturas → 26/11 (respaldo por correo) y 30/11 con Discord funcionando (registro del servicio + DM del bot)
 
 ## Fase 17: Armado del documento final y control de calidad
 
@@ -282,7 +282,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] **Portada**: logo, nombre del proyecto, integrantes, fecha de entrega → `preambulo.tex` completo (29/11): empresa CTM IT Service, 3 integrantes, Lic. Hugo Omar Arias, ciclo 2026, escuela y fecha 13/12
 - [x] **Índice** con numeración jerárquica y paginación exacta → lo genera LaTeX al compilar
 - [x] **Introducción técnica**: los criterios técnicos que va a aplicar la empresa de servicios → cap. 1
-- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Quedan 6 recuadros naranjas: PuTTY (cap. 5 y 10), Linphone (7), FileZilla (10), XAMPP (11) y Discord (12)
+- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Quedan 5 recuadros naranjas, todos de capturas desde Windows: PuTTY (cap. 5 y 10), Linphone (7), FileZilla (10) y XAMPP (11)
 - [x] **Conclusión final** → cap. 14 del informe
 - [x] **Glosario** (punto 19) → cap. 15 del informe
 - [x] **Bibliografía** en normas APA 7.ª edición (punto 20) → biblatex-apa (`referencias.bib`)
