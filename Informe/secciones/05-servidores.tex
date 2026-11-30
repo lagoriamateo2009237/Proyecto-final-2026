@@ -114,8 +114,20 @@ Por seguridad, root solo puede iniciar sesión \textbf{en la consola}: por SSH e
   \item Verificar con \cmd{hostname}, \cmd{ip -br a} y \cmd{systemctl status} del servicio.
 \end{enumerate}
 
-\pendiente{desde la PC con Windows: configuración de la sesión en PuTTY, aviso de la huella y sesión iniciada en
-cada servidor (SRV-DB, SRV-WEB, SRV-FTP, SRV-VOIP y SRV-MAIL).}
+\figura[0.9]{putty-01-02-configuracion-huella}{PuTTY en la PC con Windows: sesiones guardadas (izquierda) y aviso de
+la huella del servidor en la primera conexión a SRV-VOIP (derecha)}
+
+Con la sesión abierta, cada servidor se verificó con \cmd{hostname}, \cmd{ip -br a} y el estado de su servicio
+principal. La sesión en SRV-FTP está en la \cref{fig:putty-03-srv-ftp} y las otras cuatro en la
+\cref{fig:putty-04-sesiones-servidores}.
+
+\figura[0.85]{putty-04-sesiones-servidores}{Sesiones de PuTTY desde Windows en SRV-VOIP (Asterisk), SRV-MAIL
+(Postfix), SRV-DB (MariaDB) y SRV-WEB (NGINX)}
+
+\nota{Las capturas se sacaron en la red de pruebas 10.0.0.0/24. SRV-DB y SRV-WEB tienen su IP fija en la red
+192.168.20.0/24 (\cref{sec:direccionamiento}); para alcanzarlos desde la PC con Windows se les agregó una segunda IP
+temporal, 10.0.0.17 y 10.0.0.18, con \cmd{sudo ip addr add 10.0.0.17/24 dev enp0s3}. Esa IP no queda guardada en
+netplan: se borra al reiniciar el servidor.}
 
 \section{Plan de direccionamiento}\label{sec:direccionamiento}
 

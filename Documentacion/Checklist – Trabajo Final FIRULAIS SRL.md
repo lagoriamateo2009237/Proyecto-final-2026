@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), capturas desde Windows **en espera** (PuTTY, FileZilla, XAMPP, Linphone), revisión final.
+> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), revisión final. **30/11:** capturas desde Windows hechas (PuTTY en los 5 servidores, FileZilla, Linphone y XAMPP): el informe ya no tiene recuadros naranjas.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -191,7 +191,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Asterisk, Elastix** u otra alternativa de software → SRV-VOIP 10.0.0.20, Asterisk 22.5.2 (instalación desatendida)
 - [x] Configurar extensiones y troncales → internos 101–103, buzón (`*97`) y eco (600); **troncal SIP** (29/11) con un proveedor simulado (Asterisk en Podman): registro, salida con 0 + número y entrada por el DID 2966400100 → 101. `Informe/scripts/setup-troncal.sh`, prueba `prueba_troncal.py` (saliente 157/157 paquetes de eco, entrante atendida) y 3 capturas en el cap. 7
 - [x] Hacer una **guía detallada** de instalación, configuración y puesta en marcha → cap. 7 e `informe_voip.md` (en la PC de Thiago)
-- [x] Hacer **pruebas de funcionamiento** (llamadas entre extensiones) con capturas → 5 pruebas automáticas OK y llamada real 101 → celular con Linphone (102) atendida el 24/11 (15 s en el CDR); faltan las capturas desde Linphone
+- [x] Hacer **pruebas de funcionamiento** (llamadas entre extensiones) con capturas → 5 pruebas automáticas OK y llamada real 101 → celular con Linphone (102) atendida el 24/11 (15 s en el CDR); el 30/11 se repitió con capturas: Linphone en Windows (101) y celular (102), eco, llamada atendida y buzón con `*97`
 
 ## Fase 10: Firewall (punto 12)
 
@@ -207,7 +207,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Configurar la placa de red y documentar la IP → 10.0.0.21/24
 - [x] Pruebas de conectividad y **trazado de IP** (traceroute) → captura `mail-01-red-y-traza`
 - [x] Instalar y configurar SSH → por clave, con firewalld y fail2ban
-- [ ] Hacer todo **desde Windows con PuTTY** → se administró por SSH desde la PC de administración (Linux); la captura de PuTTY desde Windows queda **en espera**
+- [x] Hacer todo **desde Windows con PuTTY** → se administró por SSH desde la PC de administración (Linux); el 30/11 se agregaron las capturas de PuTTY desde una PC con Windows en los 5 servidores (cap. 5 y 10)
 - [x] Habilitar el usuario **root** con nueva contraseña (por consola) → captura `mail-02-root-consola`
 - [x] Instalar, configurar y poner en funcionamiento el **servicio de correo** → Postfix 3.8 + Dovecot 2.3, casillas ventas/soporte/hermes
 - [x] **Probar el intercambio de correos** entre clientes → de ventas a soporte y lectura por IMAPS (captura `mail-04-intercambio`)
@@ -226,7 +226,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** → SRV-WEB 192.168.20.18, Ubuntu 26.04.1
 - [x] Configurar la IP, pruebas de conectividad y trazado → netplan con IP fija; ping y trazado hacia SRV-DB e Internet
 - [x] Habilitar root con nueva contraseña (por consola) → hecho el 29/11 en la consola de SRV-WEB, probado con `su -` (captura `web-root-consola`, cap. 9)
-- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH con clave; faltan las capturas de PuTTY desde Windows
+- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH con clave; capturas de PuTTY desde Windows hechas (30/11, con IP temporal 10.0.0.17/.18)
 - [x] Instalar **NGINX** → 1.28.3
 - [x] Instalar **PHP** → 8.5-FPM
 - [x] **Probar el servidor** con la aplicación web del punto 17 → app desplegada, conectada a SRV-DB y con capturas en `img-servidores/`
@@ -236,10 +236,10 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** → SRV-FTP 10.0.0.19
 - [x] Configurar la IP, pruebas de conectividad y trazado → con captura del trazado
 - [x] Habilitar root con nueva contraseña (por consola) → hecho (captura `ftp-07-root-consola`, cap. 10)
-- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH reforzado (`PermitRootLogin no`, `AllowUsers`); faltan las capturas de PuTTY desde Windows
+- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH reforzado (`PermitRootLogin no`, `AllowUsers`); capturas de PuTTY desde Windows hechas (30/11)
 - [x] Instalar, configurar y poner en funcionamiento el **servidor FTP** → vsftpd con FTPS obligatorio, chroot, modo pasivo, UFW y fail2ban
-- [ ] Instalar y configurar un **cliente FTP en Windows** → la guía de FileZilla está escrita; captura desde Windows **en espera**
-- [x] **Probar la subida y bajada** de archivos → 10 pruebas OK desde la PC de administración; falta repetirlas con FileZilla
+- [x] Instalar y configurar un **cliente FTP en Windows** → FileZilla en una PC con Windows (30/11): gestor de sitios, certificado, FTPS con TLS 1.3 (4 capturas)
+- [x] **Probar la subida y bajada** de archivos → 10 pruebas OK desde la PC de administración y, el 30/11, subida y bajada con FileZilla desde Windows (`OK UPLOAD` / `OK DOWNLOAD` en el log)
 
 Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutilizarlas como base, pero rehacé las capturas con los datos de este proyecto.
 
@@ -258,7 +258,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] Identificar los **actores** del sistema → admin, técnico y empleado
 - [x] Elegir el **motor de base de datos** (será el del servidor del punto 10) → MariaDB
 - [x] Hacer el **diagrama entidad-relación**
-- [x] Instalar y configurar **XAMPP** y especificar la versión de PHP (la misma que en el servidor web) → explicado en el informe; faltan las capturas de XAMPP
+- [x] Instalar y configurar **XAMPP** y especificar la versión de PHP (la misma que en el servidor web) → explicado en el informe; probado el 30/11 en Windows con 3 capturas (panel, phpMyAdmin y el sistema en localhost)
 - [x] Desarrollar el sistema y **documentar todo el proceso** (tiempos, actividades, recursos) → `~/app-dai` con tests (API, end-to-end y accesibilidad), en GitHub, con README, arquitectura, manual y guía de despliegue
 
 ## Fase 16: Agente de IA con Hermes (punto 18)
@@ -282,7 +282,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] **Portada**: logo, nombre del proyecto, integrantes, fecha de entrega → `preambulo.tex` completo (29/11): empresa CTM IT Service, 3 integrantes, Lic. Hugo Omar Arias, ciclo 2026, escuela y fecha 13/12
 - [x] **Índice** con numeración jerárquica y paginación exacta → lo genera LaTeX al compilar
 - [x] **Introducción técnica**: los criterios técnicos que va a aplicar la empresa de servicios → cap. 1
-- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Quedan 5 recuadros naranjas, todos de capturas desde Windows: PuTTY (cap. 5 y 10), Linphone (7), FileZilla (10) y XAMPP (11)
+- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Los 5 recuadros naranjas de capturas desde Windows quedaron resueltos el 30/11 (PuTTY, Linphone, FileZilla y XAMPP)
 - [x] **Conclusión final** → cap. 14 del informe
 - [x] **Glosario** (punto 19) → cap. 15 del informe
 - [x] **Bibliografía** en normas APA 7.ª edición (punto 20) → biblatex-apa (`referencias.bib`)

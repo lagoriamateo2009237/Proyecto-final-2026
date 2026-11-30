@@ -14,7 +14,7 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 
 ### Thiago
 - [x] Mandar por Discord los `informe_*.md` que falten → están en la carpeta `Thiago-20261129…` y todo ya está integrado al LaTeX (29/11)
-- [ ] Mandar sus capturas pendientes → **subidas al LaTeX en la rama `thiago/cierre`**: root de SRV-WEB, panel de pfSense y troncal VoIP. Root de FTP ya estaba. Packet Tracer: AP + 8 capturas hechas (30/11). FileZilla, Linphone, XAMPP y PuTTY: **en espera** (hace falta una PC con Windows)
+- [x] Mandar sus capturas pendientes → **subidas al LaTeX en la rama `thiago/cierre`**: root de SRV-WEB, panel de pfSense y troncal VoIP. Root de FTP ya estaba. Packet Tracer: AP + 8 capturas hechas (30/11). FileZilla, Linphone, XAMPP y PuTTY: hechas el 30/11 desde una PC con Windows
 - [x] Confirmar el clúster BD → **lo arma Mateo**; Thiago conecta la app (SRV-WEB → VIP) cuando esté
 
 ### Camila
@@ -32,7 +32,7 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 ### Mañana (10:00 - 14:00) — Mateo
 - [ ] Integrar al LaTeX lo último de Thiago y Camila y **compilar en Overleaf** (pdfLaTeX + Biber)
 - [ ] Revisar el PDF: paginación del índice, imágenes legibles, que cada punto tenga sus ítems
-- [ ] Reemplazar si quedó algún recuadro naranja con las capturas que manden
+- [x] Reemplazar si quedó algún recuadro naranja con las capturas que manden → no queda ninguno (30/11)
 
 ### Temprano (lo antes posible) — Thiago
 - [ ] Ejecutar el clúster de BD + balanceador (guía lista, §2 a §8) o confirmar que se presenta como diseño
@@ -52,11 +52,11 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 
 - [x] Firmar los PDF de presupuesto → ✅ 29/11: firmados digitalmente (garabato) y con los datos completos; las cotizaciones ya estaban. En `Presupuestos/` con los nombres originales
 - [x] Correo (punto 13) → implementado (SRV-MAIL, CentOS Stream 10, Postfix + Dovecot, cap. 08b); tildado en el checklist general
-- [x] Troncal VoIP → hecha el 29/11 (proveedor simulado, salida 0 + número y entrada por DID, 3 capturas). Capturas de Linphone: en espera
+- [x] Troncal VoIP → hecha el 29/11 (proveedor simulado, salida 0 + número y entrada por DID, 3 capturas). Capturas de Linphone: hechas (30/11)
 - [ ] Captura `02-traceroute` de SRV-SMB con `traceroute -I 192.168.10.10`
 - [x] Contraseña del admin de pfSense → cambiada (29/11, en KeePassXC)
 - [x] Root por consola de SRV-WEB y SRV-FTP (con captura)
-- [ ] Cliente FileZilla en CLI-W10 (con captura) → en espera
+- [x] Cliente FileZilla en Windows (con captura) → hecho el 30/11 en una PC con Windows
 - [ ] Diagrama de arquitectura del clúster Windows (Draw.io)
 - [ ] Importar el CSV a OpenProject si se quiere mostrar la herramienta real
 - [x] Repositorio central creado (GitHub: `nievesthiago24108/firulais-gestion-it`) — queda subir ahí el resto de los archivos finales (PDF del informe, presupuestos, manuales)

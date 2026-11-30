@@ -279,8 +279,21 @@ buzón del interno 103}
         \texttt{*97} para escucharlo.
 \end{enumerate}
 
-\pendiente{desde los softphones: cuenta registrada en Linphone, llamada en curso entre el 101 y el 102 y el buzón de
-voz.}
+La prueba se hizo con la PC con Windows como interno 101 y un celular Android como interno 102, los dos en la
+Wi-Fi 10.0.0.0/24: eco al 600, llamada 101 $\rightarrow$ 102 atendida (59~s), llamada sin atender que pasó al buzón
+(mensaje de 5~s) y consulta del buzón con \texttt{*97} desde el celular.
+
+\figura[0.9]{voip-10-linphone-cuenta}{Linphone en la PC con Windows: cuenta \texttt{sip:101@10.0.0.20} conectada
+(punto verde)}
+
+\figura[0.7]{voip-11-linphone-llamada}{Llamada en curso del 101 (Windows) al 102 (celular)}
+
+\figura[0.7]{voip-13-celular-102}{El celular como interno 102: llamada de «Gerencia» (101) en curso y consulta del
+buzón con \texttt{*97}}
+
+\figura[0.75]{voip-12-servidor-prueba-linphone}{En el servidor: los dos softphones registrados (101 en la PC
+10.0.0.58 y 102 en el celular 10.0.0.66), el registro de llamadas de la prueba y el mensaje que dejó el 101 en el
+buzón del 102}
 
 \section{Troncal SIP hacia el proveedor (punto 11.a)}\label{sec:troncal}
 
