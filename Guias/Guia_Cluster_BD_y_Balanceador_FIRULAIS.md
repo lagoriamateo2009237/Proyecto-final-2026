@@ -162,7 +162,7 @@ MariaDB 11.8 usa Galera 4, así que el árbitro tiene que ser el de la versión 
 sudo apt install galera-arbitrator-4
 ```
 
-En `/etc/default/garbd`:
+En Ubuntu el servicio se llama **`garb`** (`garbd` es solo un alias) y se configura en **`/etc/default/garb`** (nodos separados por espacios, con el puerto):
 
 ```bash
 GALERA_NODES="192.168.20.17:4567 192.168.20.22:4567"
@@ -170,8 +170,12 @@ GALERA_GROUP="FIRULAIS_DB"
 ```
 
 ```bash
-sudo systemctl enable --now garbd
+sudo ufw allow proto tcp from 192.168.20.0/24 to any port 4567
+sudo systemctl enable --now garb
+sudo journalctl -u garb -n 20        # si no queda activo: revisar GALERA_GROUP (= wsrep_cluster_name) y las IPs
 ```
+
+> En SRV-WEB ya está instalado y apagado; el comando `sudo ARBITRO=si conectar-cluster` escribe este archivo y lo prende (ver `Conectar_SRV-WEB_al_cluster_FIRULAIS.md`).
 
 Verificar en cualquier nodo: `wsrep_cluster_size` pasa a **3**. Capturar el servicio activo y el estado.
 
@@ -282,6 +286,8 @@ Capturar: `haproxy.cfg`, `keepalived.conf`, `ip -br a` con la VIP y la página d
 
 ## 7. Conectar la app (SRV-WEB) y probar la sincronización
 
+> **Atajo:** en SRV-WEB está instalado `sudo conectar-cluster` (y `sudo volver-a-srv-db` para deshacer), que hace los pasos 1 y 2 con verificaciones. Paso a paso para el día de la presentación: `Conectar_SRV-WEB_al_cluster_FIRULAIS.md`. Antes, en el clúster hay que cargar la base `firulais` y el usuario de la app (sección 6.1).
+
 1. En **SRV-WEB**, la app recibe los datos de la base desde NGINX (`fastcgi_param`). Cambiar la IP de la base por la VIP:
 
 ```bash
@@ -372,7 +378,7 @@ SHOW STATUS LIKE 'wsrep%';
 
 - SRV-WEB es `192.168.20.18`, no `.30` (garbd, `wsrep_cluster_address` y backend web de HAProxy).
 - La VM de SRV-DB se llama `SRV-DATABASE` y su netplan es `60-firulais.yaml`; el clon arranca con la IP `.17` y se prende solo hasta cambiarla.
-- Faltaba instalar `galera-4` y `mariadb-backup` en los nodos; el árbitro es `galera-arbitrator-4` (con `GALERA_NODES`/`GALERA_GROUP`).
+- Faltaba instalar `galera-4` y `mariadb-backup` en los nodos; el árbitro es `galera-arbitrator-4`, servicio `garb` con `/etc/default/garb` (`GALERA_NODES`/`GALERA_GROUP`).
 - `net.ipv4.ip_nonlocal_bind=1` para que HAProxy arranque en el nodo BACKUP, y regla VRRP en UFW para Keepalived.
 - Usuarios `firulais` para `.17` y `.22`: por la VIP, MariaDB ve la conexión desde el nodo con HAProxy.
 - La app se cambia en NGINX (`fastcgi_param DB_HOST`), no en `~/app-dai`; y `server_name` suma la VIP para el balanceo web.
