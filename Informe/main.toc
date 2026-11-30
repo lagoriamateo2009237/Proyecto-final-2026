@@ -1,0 +1,227 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {chapter}{\numberline {1}Introducción técnica}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}El encargo}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Alcance de este documento}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Criterios técnicos de nuestra empresa}{3}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Red física}{3}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Red lógica}{4}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Servidores}{4}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Seguridad}{4}{subsection.1.3.4}%
+\contentsline {subsection}{\numberline {1.3.5}Desarrollo de software}{4}{subsection.1.3.5}%
+\contentsline {subsection}{\numberline {1.3.6}Documentación}{5}{subsection.1.3.6}%
+\contentsline {section}{\numberline {1.4}Herramientas utilizadas}{5}{section.1.4}%
+\contentsline {chapter}{\numberline {2}Planificación y gestión del proyecto}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Metodología y herramientas}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Estimación en dos escenarios}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Diagrama de Gantt y ruta crítica}{6}{section.2.3}%
+\contentsline {chapter}{\numberline {3}Red corporativa: plano y cableado estructurado}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Qué es el cableado estructurado}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Verificación del plano}{8}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Criterios de diseño}{9}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Requerimientos por área}{9}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Planta Baja}{11}{section.3.5}%
+\contentsline {section}{\numberline {3.6}1.ª Planta}{12}{section.3.6}%
+\contentsline {section}{\numberline {3.7}2.ª Planta}{13}{section.3.7}%
+\contentsline {section}{\numberline {3.8}3.ª Planta}{14}{section.3.8}%
+\contentsline {section}{\numberline {3.9}Resumen del edificio}{15}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}Del metraje en planta al metraje de compra}{16}{subsection.3.9.1}%
+\contentsline {section}{\numberline {3.10}Fase física y fase lógica}{16}{section.3.10}%
+\contentsline {chapter}{\numberline {4}Presupuesto de infraestructura tecnológica}{17}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Resumen general}{17}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Computadoras: cinco niveles según el uso}{18}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Servidores}{19}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Materiales de red y periféricos}{20}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}De dónde salen las cantidades}{21}{subsection.4.4.1}%
+\contentsline {section}{\numberline {4.5}Otros costos: licencias, mano de obra y logística}{21}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Cotizaciones de tres proveedores}{23}{section.4.6}%
+\contentsline {section}{\numberline {4.7}Fórmulas de la consigna aplicadas}{24}{section.4.7}%
+\contentsline {chapter}{\numberline {5}Simulación de la red en Cisco Packet Tracer}{25}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Qué simulamos}{25}{section.5.1}%
+\contentsline {section}{\numberline {5.2}VLANs y direccionamiento}{26}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Puertos del switch}{27}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Configuración}{28}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Router de núcleo (extracto, se repite para cada VLAN)}{28}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Switch de la planta (extracto)}{29}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Servidor}{29}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Cómo funciona}{29}{section.5.5}%
+\contentsline {section}{\numberline {5.6}Cómo se armó}{30}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Pruebas}{30}{section.5.7}%
+\contentsline {chapter}{\numberline {6}Mantenimiento preventivo}{34}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Objetivo y metas}{34}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Metodología de trabajo}{34}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Registro de las computadoras}{34}{section.6.3}%
+\contentsline {chapter}{\numberline {7}Plan de copias de seguridad}{36}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Objetivo y metas}{36}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Política de copias y registro por equipo}{36}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Herramienta de backup en clientes}{36}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Herramienta de backup de servidores}{37}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Mantenimiento correctivo}{38}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Objetivo y metodología}{38}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Registro de piezas y repuestos}{38}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Procedimientos de reparación o cambio}{38}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Procedimientos de diagnóstico de fallas}{39}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Aplicaciones de los puestos de trabajo}{40}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Aplicaciones instaladas en los puestos}{40}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Cómo se documentó cada instalación}{41}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Infraestructura de servidores}{42}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Servidores implementados}{42}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Arquitectura general}{43}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Criterios comunes a todos los servidores Linux}{44}{section.10.3}%
+\contentsline {subsection}{\numberline {10.3.1}Habilitar el usuario root}{44}{subsection.10.3.1}%
+\contentsline {subsection}{\numberline {10.3.2}Conexión desde Windows con PuTTY}{44}{subsection.10.3.2}%
+\contentsline {section}{\numberline {10.4}Plan de direccionamiento}{46}{section.10.4}%
+\contentsline {chapter}{\numberline {11}Windows Server y Active Directory}{48}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Servidor y sistema operativo}{48}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Active Directory y DNS}{48}{section.11.2}%
+\contentsline {section}{\numberline {11.3}OUs, grupos y usuarios}{48}{section.11.3}%
+\contentsline {section}{\numberline {11.4}Carpetas compartidas y permisos}{49}{section.11.4}%
+\contentsline {section}{\numberline {11.5}Unidades de red automáticas (GPO + script)}{49}{section.11.5}%
+\contentsline {section}{\numberline {11.6}Cliente y pruebas}{49}{section.11.6}%
+\contentsline {chapter}{\numberline {12}Clúster de Windows Server}{51}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Arquitectura del clúster}{51}{section.12.1}%
+\contentsline {section}{\numberline {12.2}Almacenamiento compartido: iSCSI con reservas SCSI-3}{52}{section.12.2}%
+\contentsline {section}{\numberline {12.3}Rol, validación y creación del clúster}{52}{section.12.3}%
+\contentsline {section}{\numberline {12.4}Disco de clúster, CSV y réplica DFS}{53}{section.12.4}%
+\contentsline {section}{\numberline {12.5}Prueba de failover}{53}{section.12.5}%
+\contentsline {chapter}{\numberline {13}Servidor de base de datos: SRV-DB}{55}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Objetivo}{55}{section.13.1}%
+\contentsline {section}{\numberline {13.2}Instalación del sistema operativo (punto 10.a)}{55}{section.13.2}%
+\contentsline {subsection}{\numberline {13.2.1}IP fija}{56}{subsection.13.2.1}%
+\contentsline {section}{\numberline {13.3}SSH (punto 10.b)}{56}{section.13.3}%
+\contentsline {section}{\numberline {13.4}Instalación y configuración de MariaDB (punto 10.c)}{56}{section.13.4}%
+\contentsline {subsection}{\numberline {13.4.1}Escuchar en la red}{56}{subsection.13.4.1}%
+\contentsline {subsection}{\numberline {13.4.2}Firewall}{57}{subsection.13.4.2}%
+\contentsline {section}{\numberline {13.5}Migración de la base desde el servidor web}{57}{section.13.5}%
+\contentsline {subsection}{\numberline {13.5.1}Volcado en SRV-WEB}{57}{subsection.13.5.1}%
+\contentsline {subsection}{\numberline {13.5.2}Importación en SRV-DB}{58}{subsection.13.5.2}%
+\contentsline {subsection}{\numberline {13.5.3}Usuario de la aplicación}{58}{subsection.13.5.3}%
+\contentsline {subsection}{\numberline {13.5.4}Verificación}{58}{subsection.13.5.4}%
+\contentsline {section}{\numberline {13.6}Pruebas}{59}{section.13.6}%
+\contentsline {subsection}{\numberline {13.6.1}La base del servidor web está apagada}{59}{subsection.13.6.1}%
+\contentsline {subsection}{\numberline {13.6.2}Conexión desde SRV-WEB a SRV-DB}{59}{subsection.13.6.2}%
+\contentsline {subsection}{\numberline {13.6.3}Consultas en vivo}{59}{subsection.13.6.3}%
+\contentsline {section}{\numberline {13.7}Clúster de base de datos y balanceo (punto 10.d)}{59}{section.13.7}%
+\contentsline {section}{\numberline {13.8}Comandos útiles}{60}{section.13.8}%
+\contentsline {chapter}{\numberline {14}Telefonía IP: SRV-VOIP con Asterisk}{61}{chapter.14}%
+\contentsline {section}{\numberline {14.1}Objetivo}{61}{section.14.1}%
+\contentsline {subsection}{\numberline {14.1.1}Cómo funciona una llamada IP}{61}{subsection.14.1.1}%
+\contentsline {section}{\numberline {14.2}Instalación del servidor}{62}{section.14.2}%
+\contentsline {subsection}{\numberline {14.2.1}Instalación desatendida}{62}{subsection.14.2.1}%
+\contentsline {section}{\numberline {14.3}Configuración de Asterisk}{63}{section.14.3}%
+\contentsline {subsection}{\numberline {14.3.1}Internos}{63}{subsection.14.3.1}%
+\contentsline {subsection}{\numberline {14.3.2}Plan de marcado}{64}{subsection.14.3.2}%
+\contentsline {subsection}{\numberline {14.3.3}Seguridad}{64}{subsection.14.3.3}%
+\contentsline {section}{\numberline {14.4}Funcionamiento del servidor}{65}{section.14.4}%
+\contentsline {section}{\numberline {14.5}Pruebas de funcionamiento (punto 11.b)}{66}{section.14.5}%
+\contentsline {subsection}{\numberline {14.5.1}Pruebas automáticas desde la PC de administración}{66}{subsection.14.5.1}%
+\contentsline {subsection}{\numberline {14.5.2}Prueba con softphones reales}{68}{subsection.14.5.2}%
+\contentsline {section}{\numberline {14.6}Troncal SIP hacia el proveedor (punto 11.a)}{70}{section.14.6}%
+\contentsline {subsection}{\numberline {14.6.1}Proveedor simulado}{70}{subsection.14.6.1}%
+\contentsline {subsection}{\numberline {14.6.2}Configuración en SRV-VOIP}{71}{subsection.14.6.2}%
+\contentsline {subsection}{\numberline {14.6.3}Pruebas de la troncal}{72}{subsection.14.6.3}%
+\contentsline {section}{\numberline {14.7}Comandos útiles}{73}{section.14.7}%
+\contentsline {chapter}{\numberline {15}Firewall perimetral: SRV-FW con pfSense}{74}{chapter.15}%
+\contentsline {section}{\numberline {15.1}Objetivo}{74}{section.15.1}%
+\contentsline {section}{\numberline {15.2}Diseño}{74}{section.15.2}%
+\contentsline {section}{\numberline {15.3}Instalación}{75}{section.15.3}%
+\contentsline {section}{\numberline {15.4}Configuración}{75}{section.15.4}%
+\contentsline {subsection}{\numberline {15.4.1}Interfaces y DHCP de la LAN (consola, opción 2)}{75}{subsection.15.4.1}%
+\contentsline {subsection}{\numberline {15.4.2}Administración remota}{76}{subsection.15.4.2}%
+\contentsline {subsection}{\numberline {15.4.3}Reglas y NAT}{76}{subsection.15.4.3}%
+\contentsline {subsection}{\numberline {15.4.4}Resolución de nombres}{77}{subsection.15.4.4}%
+\contentsline {section}{\numberline {15.5}Pruebas de funcionamiento (punto 12.b)}{77}{section.15.5}%
+\contentsline {subsection}{\numberline {15.5.1}El panel web}{80}{subsection.15.5.1}%
+\contentsline {section}{\numberline {15.6}Seguridad del propio firewall}{82}{section.15.6}%
+\contentsline {section}{\numberline {15.7}Comandos útiles (consola, opción 8)}{82}{section.15.7}%
+\contentsline {chapter}{\numberline {16}Servidor de correo: SRV-MAIL con Postfix y Dovecot}{83}{chapter.16}%
+\contentsline {section}{\numberline {16.1}Objetivo}{83}{section.16.1}%
+\contentsline {section}{\numberline {16.2}Instalación del sistema operativo (puntos 13.a y 13.b)}{84}{section.16.2}%
+\contentsline {section}{\numberline {16.3}Conectividad y trazado de IP (punto 13.c)}{84}{section.16.3}%
+\contentsline {section}{\numberline {16.4}Usuario root (punto 13.f) y SSH (puntos 13.d y 13.e)}{85}{section.16.4}%
+\contentsline {section}{\numberline {16.5}Instalación y configuración del correo (punto 13.g)}{86}{section.16.5}%
+\contentsline {subsection}{\numberline {16.5.1}Paquetes}{86}{subsection.16.5.1}%
+\contentsline {subsection}{\numberline {16.5.2}Casillas}{86}{subsection.16.5.2}%
+\contentsline {subsection}{\numberline {16.5.3}Postfix}{86}{subsection.16.5.3}%
+\contentsline {subsection}{\numberline {16.5.4}Dovecot}{86}{subsection.16.5.4}%
+\contentsline {subsection}{\numberline {16.5.5}Firewall y fail2ban}{87}{subsection.16.5.5}%
+\contentsline {section}{\numberline {16.6}Pruebas de intercambio de correos (punto 13.h)}{87}{section.16.6}%
+\contentsline {section}{\numberline {16.7}Comandos útiles}{89}{section.16.7}%
+\contentsline {chapter}{\numberline {17}Servidor de archivos Samba: SRV-SMB}{90}{chapter.17}%
+\contentsline {section}{\numberline {17.1}Servidor y sistema operativo}{90}{section.17.1}%
+\contentsline {section}{\numberline {17.2}SSH y usuario root}{90}{section.17.2}%
+\contentsline {section}{\numberline {17.3}Samba: recursos compartidos}{90}{section.17.3}%
+\contentsline {section}{\numberline {17.4}Intercambio de archivos entre varios clientes}{91}{section.17.4}%
+\contentsline {section}{\numberline {17.5}Problema encontrado y solución}{91}{section.17.5}%
+\contentsline {chapter}{\numberline {18}Servidor web: SRV-WEB}{93}{chapter.18}%
+\contentsline {section}{\numberline {18.1}Objetivo}{93}{section.18.1}%
+\contentsline {section}{\numberline {18.2}Instalación del sistema operativo y red (puntos 15.a a 15.c)}{93}{section.18.2}%
+\contentsline {section}{\numberline {18.3}Usuario root y SSH (puntos 15.d a 15.f)}{93}{section.18.3}%
+\contentsline {section}{\numberline {18.4}Instalación de NGINX y PHP (puntos 15.g y 15.h)}{94}{section.18.4}%
+\contentsline {section}{\numberline {18.5}Publicación del sistema web}{94}{section.18.5}%
+\contentsline {subsection}{\numberline {18.5.1}Configuración del sitio en NGINX}{94}{subsection.18.5.1}%
+\contentsline {section}{\numberline {18.6}Cómo viaja un pedido entre los dos servidores}{95}{section.18.6}%
+\contentsline {subsection}{\numberline {18.6.1}Dónde está la conexión en el código}{95}{subsection.18.6.1}%
+\contentsline {subsection}{\numberline {18.6.2}El mismo código en XAMPP y en el servidor}{96}{subsection.18.6.2}%
+\contentsline {section}{\numberline {18.7}Pruebas con la aplicación (punto 15.i)}{96}{section.18.7}%
+\contentsline {section}{\numberline {18.8}Comandos útiles}{98}{section.18.8}%
+\contentsline {chapter}{\numberline {19}Servidor FTP: SRV-FTP}{99}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Objetivo}{99}{section.19.1}%
+\contentsline {section}{\numberline {19.2}Instalación del sistema operativo (punto 16.a)}{100}{section.19.2}%
+\contentsline {section}{\numberline {19.3}Configuración de red (punto 16.b)}{100}{section.19.3}%
+\contentsline {section}{\numberline {19.4}Pruebas de conectividad y trazado de IP (punto 16.c)}{101}{section.19.4}%
+\contentsline {section}{\numberline {19.5}Usuario root (punto 16.d) y SSH (puntos 16.e y 16.f)}{102}{section.19.5}%
+\contentsline {section}{\numberline {19.6}Instalación y configuración del servidor FTP (punto 16.g)}{103}{section.19.6}%
+\contentsline {subsection}{\numberline {19.6.1}Paquetes}{103}{subsection.19.6.1}%
+\contentsline {subsection}{\numberline {19.6.2}Usuario solo para FTP}{103}{subsection.19.6.2}%
+\contentsline {subsection}{\numberline {19.6.3}Jaula (chroot)}{103}{subsection.19.6.3}%
+\contentsline {subsection}{\numberline {19.6.4}Certificado TLS}{104}{subsection.19.6.4}%
+\contentsline {subsection}{\numberline {19.6.5}Archivo de configuración de vsftpd}{104}{subsection.19.6.5}%
+\contentsline {subsection}{\numberline {19.6.6}Firewall UFW}{105}{subsection.19.6.6}%
+\contentsline {subsection}{\numberline {19.6.7}fail2ban}{105}{subsection.19.6.7}%
+\contentsline {section}{\numberline {19.7}Pruebas de intercambio de archivos (punto 16.i)}{107}{section.19.7}%
+\contentsline {section}{\numberline {19.8}Cliente FTP en Windows: FileZilla (puntos 16.h y 16.i)}{108}{section.19.8}%
+\contentsline {section}{\numberline {19.9}Comandos útiles}{111}{section.19.9}%
+\contentsline {chapter}{\numberline {20}Sistema informático web: FIRULAIS · Gestión IT}{112}{chapter.20}%
+\contentsline {section}{\numberline {20.1}Definiciones (punto 17.a)}{112}{section.20.1}%
+\contentsline {section}{\numberline {20.2}Definición del producto (punto 17.b)}{113}{section.20.2}%
+\contentsline {section}{\numberline {20.3}Metodología de desarrollo (puntos 17.c y 17.g)}{113}{section.20.3}%
+\contentsline {subsection}{\numberline {20.3.1}Metodologías investigadas}{113}{subsection.20.3.1}%
+\contentsline {subsection}{\numberline {20.3.2}Metodología elegida: prototipado + desarrollo incremental}{114}{subsection.20.3.2}%
+\contentsline {section}{\numberline {20.4}Actores y base de datos (punto 17.e)}{114}{section.20.4}%
+\contentsline {subsection}{\numberline {20.4.1}Actores}{115}{subsection.20.4.1}%
+\contentsline {subsection}{\numberline {20.4.2}Motor de base de datos}{115}{subsection.20.4.2}%
+\contentsline {subsection}{\numberline {20.4.3}Diagrama entidad-relación}{116}{subsection.20.4.3}%
+\contentsline {section}{\numberline {20.5}XAMPP y versión de PHP (punto 17.f)}{117}{section.20.5}%
+\contentsline {section}{\numberline {20.6}Conexión a producción y despliegue}{118}{section.20.6}%
+\contentsline {section}{\numberline {20.7}Arquitectura del sistema}{119}{section.20.7}%
+\contentsline {section}{\numberline {20.8}Reglas de negocio}{120}{section.20.8}%
+\contentsline {section}{\numberline {20.9}Seguridad}{120}{section.20.9}%
+\contentsline {section}{\numberline {20.10}Pruebas}{121}{section.20.10}%
+\contentsline {chapter}{\numberline {21}Agente de inteligencia artificial con Hermes}{122}{chapter.21}%
+\contentsline {section}{\numberline {21.1}El problema planteado}{122}{section.21.1}%
+\contentsline {section}{\numberline {21.2}Arquitectura implementada}{122}{section.21.2}%
+\contentsline {subsection}{\numberline {21.2.1}Primera versión: correo externo y túnel}{124}{subsection.21.2.1}%
+\contentsline {section}{\numberline {21.3}Pasos técnicos que seguimos}{124}{section.21.3}%
+\contentsline {section}{\numberline {21.4}Prueba de punta a punta}{125}{section.21.4}%
+\contentsline {subsection}{\numberline {21.4.1}Segunda prueba, con el token nuevo del bot}{126}{subsection.21.4.1}%
+\contentsline {section}{\numberline {21.5}Consideraciones de seguridad}{127}{section.21.5}%
+\contentsline {section}{\numberline {21.6}Consideraciones de rendimiento}{127}{section.21.6}%
+\contentsline {chapter}{\numberline {22}Problemas encontrados y soluciones aplicadas}{128}{chapter.22}%
+\contentsline {chapter}{\numberline {23}Conclusión}{133}{chapter.23}%
+\contentsline {chapter}{\numberline {24}Glosario}{135}{chapter.24}%
+\contentsline {chapter}{Bibliografía}{140}{chapter*.108}%
+\contentsline {chapter}{\numberline {A}Planos del edificio con el cableado}{143}{chapter.A}%
+\contentsline {chapter}{\numberline {B}Scripts de instalación de los servidores}{145}{chapter.B}%
+\contentsline {section}{\numberline {B.1}SRV-FTP: \texttt {setup-ftp.sh}}{145}{section.B.1}%
+\contentsline {section}{\numberline {B.2}SRV-VOIP: \texttt {setup-voip.sh}}{148}{section.B.2}%
+\contentsline {section}{\numberline {B.3}SRV-MAIL: \texttt {setup-mail.sh}}{152}{section.B.3}%
+\contentsline {section}{\numberline {B.4}SRV-MAIL: \texttt {setup-hermes.sh}}{155}{section.B.4}%
+\contentsline {section}{\numberline {B.5}Agente de IA: \texttt {hermes\_mail.py}}{157}{section.B.5}%
+\contentsline {section}{\numberline {B.6}SRV-FW: \texttt {firulais-fw.php}}{160}{section.B.6}%
+\contentsline {section}{\numberline {B.7}Prueba automática de la central: \texttt {prueba\_sip.py}}{162}{section.B.7}%
+\contentsline {section}{\numberline {B.8}SRV-VOIP: troncal SIP, \texttt {setup-troncal.sh}}{168}{section.B.8}%
+\contentsline {section}{\numberline {B.9}Prueba de la troncal: \texttt {prueba\_troncal.py}}{170}{section.B.9}%
+\contentsline {chapter}{\numberline {C}Archivos entregados}{172}{chapter.C}%
+\contentsline {chapter}{\numberline {D}Planificación del proyecto en OpenProject}{173}{chapter.D}%
+\contentsline {chapter}{\numberline {E}Manuales e inventarios de mantenimiento}{174}{chapter.E}%
+\contentsline {chapter}{\numberline {F}Script de instalación del servidor de archivos Samba}{175}{chapter.F}%

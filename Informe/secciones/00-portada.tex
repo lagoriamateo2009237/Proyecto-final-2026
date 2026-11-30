@@ -7,13 +7,9 @@
   \fill[azulf] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
   \fill[azulf!70] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.5cm]current page.north east);
   \fill[azulf] (current page.south west) rectangle ([yshift=1.2cm]current page.south east);
-  % Logo FIRULAIS: tres nodos de red unidos
-  \begin{scope}[shift={([xshift=-3.4cm,yshift=-2.6cm]current page.north east)},scale=0.9]
-    \draw[white,line width=2.2pt] (0,0.9) -- (-0.85,-0.55) -- (0.85,-0.55) -- cycle;
-    \draw[white,line width=2.2pt] (0,0.9) -- (0,-0.05) (-0.85,-0.55) -- (0,-0.05) -- (0.85,-0.55);
-    \foreach \p in {(0,0.9),(-0.85,-0.55),(0.85,-0.55)} \fill[white] \p circle (0.24);
-    \fill[azulf!30] (0,-0.05) circle (0.2);
-  \end{scope}
+  % Logo de la Escuela Industrial Nº 4 (imagen real del colegio)
+  \node at ([xshift=-3.4cm,yshift=-2.6cm]current page.north east)
+    {\includegraphics[height=2.9cm]{escuela-logo.png}};
   \node[anchor=west,text=white,font=\sffamily\bfseries\Huge] at ([xshift=2.2cm,yshift=-2.1cm]current page.north west) {FIRULAIS SRL};
   \node[anchor=west,text=white!85!azulf,font=\sffamily\large] at ([xshift=2.2cm,yshift=-3.1cm]current page.north west) {Implementación de la infraestructura informática del nuevo edificio};
   \node[text=white,font=\sffamily\small] at ([yshift=0.6cm]current page.south) {\escuela\ · Técnico en Informática Profesional y Personal};

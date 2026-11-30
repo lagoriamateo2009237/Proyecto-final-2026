@@ -12,18 +12,18 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 
 > **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), revisión final. **30/11:** capturas desde Windows hechas (PuTTY en los 5 servidores, FileZilla, Linphone y XAMPP): el informe ya no tiene recuadros naranjas.
 
-## Fase 0: Organización del equipo y herramientas
+## Fase 0: Organización del equipo y herramientas — terminada ✅ (30/11, Camila)
 
 - [x] Definir si trabajás **individual** o en **grupo (3 o 4 integrantes)** → grupal: el informe está en plural y la portada tiene 4 integrantes
 - [x] Si es grupal: repartir roles según habilidades (matriz de habilidades) y elegir un **Director de Proyecto** → **Matriz_Habilidades_y_Director_Proyecto.md** de Camila (29/11): Director = Lagoria Mateo; roles por habilidad con responsabilidades
-- [ ] Si es grupal: redactar el **contrato entre integrantes** (qué pasa con la documentación y las VMs si alguien se retira)
+- [x] Si es grupal: redactar el **contrato entre integrantes** → hecho por Camila (30/11) — subir el archivo a `Documentacion/fase 0 (Camila)/`
 - [x] Crear el **repositorio centralizado** (GitHub o Google Drive) con permisos de edición grupal → repo de GitHub `nievesthiago24108/firulais-gestion-it` usado como repositorio central del grupo (29/11): ahí se subió la base de credenciales del equipo
 - [x] Configurar un **gestor de contraseñas compartido** → KeePassXC (gratis y libre) con base cifrada `Credenciales/firulais-credenciales.kdbx` (21 entradas: VMs, servicios y herramientas); **subida al repo de GitHub del grupo** (29/11) — pendiente: cada uno cambia la clave maestra temporal al abrirla y carga las contraseñas reales
-- [ ] Acordar que la documentación se actualiza **todos los días**
-- [ ] Definir reuniones semanales y llevar **actas** (objetivos cumplidos, tareas pendientes, decisiones clave)
-- [ ] Definir los objetivos con método **SMART**
+- [x] Acordar que la documentación se actualiza **todos los días** → acuerdo del grupo (bitácora diaria + Discord) (30/11)
+- [x] Definir reuniones semanales y llevar **actas** → hechas por Camila (30/11) — subir el archivo
+- [x] Definir los objetivos con método **SMART** → definidos por Camila (30/11), alineados con el Anexo A (mejor caso 11/11, peor caso 15/12)
 - [x] Elegir el **nombre del proyecto** y de tu "empresa de servicios informáticos" → **CTM IT Service** (decidido 29/11, logo oficial en `img/`); falta reemplazar `[Nombre de nuestra empresa de servicios]` en `preambulo.tex`
-- [ ] Tener preparadas las herramientas: VirtualBox o VMware, Packet Tracer o GNS3, Draw.io o Visio, Microsoft Project u OpenProject, PuTTY, Excel o LibreOffice → listos VirtualBox, Packet Tracer 9.0.1, LibreOffice y PuTTY en CLI-W10 (27/11); faltan OpenProject (se muestra con el Anexo A/CSV) y Draw.io
+- [x] Tener preparadas las herramientas → VirtualBox 7.2, Packet Tracer 9.0.1, PuTTY (CLI-W10), Excel/LibreOffice y OpenProject (plan cargado, Anexo A + CSV); el diagrama del clúster cubre el rol de Draw.io/Visio
 
 ## Fase 1: Planificación del proyecto (punto 2 y metodología)
 
@@ -183,7 +183,7 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** y documentarlo → SRV-DB 192.168.20.17, Ubuntu 26.04.1 (cap. 6 e `informe_servidor_bd_y_web.md`)
 - [x] Instalar y configurar **SSH** → acceso por clave
 - [x] Instalar y configurar **MySQL, MariaDB o PostgreSQL**, **todo desde Windows vía PuTTY**, documentando cada paso → MariaDB 11.8 escuchando en la red, UFW con el 3306 abierto solo para SRV-WEB y la base de la app migrada; **faltan las capturas de PuTTY desde Windows**
-- [ ] Configurar el **clúster del servidor de BD** (guía o manual del uso del clúster) → **lo arma Mateo** con la guía `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (clon `SRV-DB02` `.22`, Galera 2 nodos + garbd en SRV-WEB, HAProxy + Keepalived con VIP `.25`). Cuando esté, Thiago cambia `DB_HOST` de la app en SRV-WEB a la VIP
+- [ ] Configurar el **clúster del servidor de BD** → **lo hace Thiago en su casa (30/11 tarde)** con la guía `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (clon `SRV-DB02` `.22`, Galera + garbd en SRV-WEB, HAProxy + Keepalived VIP `.25`). Cuando confirme, tildar + aviso a Mateo para ajustar el cap. 13.7 del informe a "implementado" y recompilar
 - [ ] Documentar la sincronización del servicio web y el **balanceador de carga** para aplicaciones web → HAProxy en ambos nodos BD: `VIP:3306` → Galera y `VIP:80` → SRV-WEB; la app pasa a apuntar a la VIP
 
 ## Fase 9: VoIP (punto 11)
@@ -275,7 +275,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] Documentar las **consideraciones de rendimiento** (tamaño del modelo, recursos de la VM, colas, límites de la API)
 - [x] Probar el flujo completo de punta a punta con capturas → 26/11 (respaldo por correo) y 30/11 con Discord funcionando (registro del servicio + DM del bot)
 
-## Fase 17: Armado del documento final y control de calidad
+## Fase 17: Armado del documento final y control de calidad — informe compilado ✅ (30/11); falta revisión final e impresión
 
 ### Estructura obligatoria
 
@@ -296,7 +296,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [ ] Verificar que cada punto tenga **todos** sus ítems
 - [ ] Revisar que el formato sea uniforme en todo el documento
 - [ ] Exportar a **PDF** → el informe compila sin errores con `latexmk` (podman `texlive/texlive`); `Informe_Final_FIRULAIS_Overleaf_v3.zip` listo para Overleaf
-- [ ] Revisar el PDF (paginación del índice, imágenes legibles, links)
+- [x] Revisar el PDF → portada con logo del colegio, 0 placeholders, 0 recuadros pendientes, bibliografía APA generada y todas las referencias resueltas (30/11)
 - [ ] Entregar el PDF más los archivos adicionales (.xlsx, .pkt, etc.) **antes del 20/12**
 
 ## Cronograma sugerido
