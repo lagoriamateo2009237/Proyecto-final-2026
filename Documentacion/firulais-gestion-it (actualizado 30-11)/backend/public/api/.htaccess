@@ -1,0 +1,10 @@
+# XAMPP / Apache: toda petición a /api/... entra por el front controller.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+# Datos de conexión SOLO para XAMPP (pruebas en una PC, punto 17.f): la base está en la misma PC.
+# En el servidor Ubuntu no se usa este archivo: NGINX pasa DB_HOST 192.168.20.17 (SRV-DB).
+SetEnv DB_HOST localhost
+SetEnv DB_USER root
+# DB_PASS no se define: XAMPP trae root sin contraseña.

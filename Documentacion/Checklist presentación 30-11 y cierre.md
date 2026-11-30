@@ -46,6 +46,12 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 - [ ] Revisión final de los 3: ortografía, formato uniforme, PDF compilado sin errores
 - [ ] Guardar el PDF final compilado en el directorio (`Informe/` y Drive)
 
+### Kit para el colegio (en el pendrive `TP FIRULAIS - presentacion 30-11`)
+
+- [x] Informe compilado (193 págs.) · Anexo A · Plan Actividades · 3 presupuestos firmados · cotizaciones (4) · 4 manuales CTM · ZIP Overleaf v3
+- [ ] Verificar en la PC del aula: que el PDF abre bien, proyector, y mostrar el repo de GitHub (`Proyecto-final-2026` + app de Thiago)
+- [ ] Demo si hay tiempo: Packet Tracer (el .pkt está en `PacketTracer/` del proyecto)
+
 ### 🎤 18:00 — PRESENTACIÓN
 
 ## 📦 Para la entrega formal (13/12 - 20/12) — lo que queda para después
