@@ -2,7 +2,7 @@
 tipo: proyecto
 tags: [redes/trabajo-final]
 creado: 2026-11-29
-actualizado: 2026-11-29
+actualizado: 2026-11-29 (noche)
 relacionado: ["Trabajo Final FIRULAIS — Checklist", "Trabajo Final FIRULAIS — MOC", "Trabajo Final FIRULAIS — Bitácora"]
 ---
 
@@ -13,9 +13,9 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 ## 🔴 Hoy domingo (antes de las 22:00) — reunir todo
 
 ### Thiago
-- [ ] Mandar por Discord los `informe_*.md` que falten (ya subió la carpeta del 29/11: verificar que estén correo, firewall, BD/web, FTP, VoIP, cableado)
-- [ ] Mandar sus capturas pendientes (FileZilla, Linphone, XAMPP, root de SRV-WEB/FTP, Packet Tracer) — o subirlas al informe LaTeX directo
-- [ ] Confirmar si puede ejecutar hoy/temprano la guía del clúster BD en su PC (`Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md`)
+- [x] Mandar por Discord los `informe_*.md` que falten → están en la carpeta `Thiago-20261129…` y todo ya está integrado al LaTeX (29/11)
+- [ ] Mandar sus capturas pendientes → **subidas al LaTeX en la rama `thiago/cierre`**: root de SRV-WEB, panel de pfSense y troncal VoIP. Root de FTP ya estaba. Packet Tracer: se hace con PT abierto. FileZilla, Linphone, XAMPP y PuTTY: **en espera** (hace falta una PC con Windows)
+- [x] Confirmar el clúster BD → **lo arma Mateo**; Thiago conecta la app (SRV-WEB → VIP) cuando esté
 
 ### Camila
 - [ ] Mandar los manuales e inventarios que falten (los .docx/.xlsx ya llegaron y están formateados en `Manuales/` ✅)
@@ -51,12 +51,12 @@ CTM IT Service · Integrantes: Calbucura Camila, Lagoria Mateo, Nieves Thiago ·
 ## 📦 Para la entrega formal (13/12 - 20/12) — lo que queda para después
 
 - [x] Firmar los PDF de presupuesto → ✅ 29/11: firmados digitalmente (garabato) y con los datos completos; las cotizaciones ya estaban. En `Presupuestos/` con los nombres originales
-- [ ] Correo (punto 13): si no se llegó a implementar, documentarlo como trabajo futuro o implementarlo
-- [ ] Troncal VoIP + capturas de Linphone
+- [x] Correo (punto 13) → implementado (SRV-MAIL, CentOS Stream 10, Postfix + Dovecot, cap. 08b); tildado en el checklist general
+- [x] Troncal VoIP → hecha el 29/11 (proveedor simulado, salida 0 + número y entrada por DID, 3 capturas). Capturas de Linphone: en espera
 - [ ] Captura `02-traceroute` de SRV-SMB con `traceroute -I 192.168.10.10`
-- [ ] Contraseña del admin de pfSense
-- [ ] Root por consola de SRV-WEB y SRV-FTP (con captura)
-- [ ] Cliente FileZilla en CLI-W10 (con captura)
+- [x] Contraseña del admin de pfSense → cambiada (29/11, en KeePassXC)
+- [x] Root por consola de SRV-WEB y SRV-FTP (con captura)
+- [ ] Cliente FileZilla en CLI-W10 (con captura) → en espera
 - [ ] Diagrama de arquitectura del clúster Windows (Draw.io)
 - [ ] Importar el CSV a OpenProject si se quiere mostrar la herramienta real
 - [x] Repositorio central creado (GitHub: `nievesthiago24108/firulais-gestion-it`) — queda subir ahí el resto de los archivos finales (PDF del informe, presupuestos, manuales)
