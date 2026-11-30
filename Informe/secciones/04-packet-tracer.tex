@@ -9,7 +9,7 @@ La consigna permite simular un piso del edificio. Simulamos la \textbf{Planta Ba
 equipos y bocas del plano de cableado (\cref{sec:cable-pb}): \textbf{22 bocas, 18 computadoras y 4
 impresoras/fotocopiadoras}, más un \textbf{punto de acceso Wi-Fi} en uno de los puertos de reserva del switch. Las bocas llegan al switch de la escalera, que se une por una troncal con el router de
 núcleo ubicado en la sala de servidores de la 2.ª Planta. Herramienta: Cisco Packet Tracer 9.0.1
-\parencite{packet-tracer}. Archivo: \archivo{Planta baja conexiones .pkt}.
+\parencite{packet-tracer}. Archivo: \archivo{PacketTracer/Planta baja FIRULAIS.pkt}.
 
 \begin{table}[H]
 \centering
@@ -51,7 +51,8 @@ TAB-PB-01 & TabletPC-PT & Cliente inalámbrico de prueba, IP por DHCP \\
 \caption{Topología simulada de la Planta Baja}\label{fig:pt-topologia}
 \end{figure}
 
-\pendiente{vista completa de la topología en Packet Tracer (\archivo{Planta baja conexiones .pkt}).}
+\figura[0.95]{pt-01-topologia}{La red armada en Packet Tracer (\archivo{PacketTracer/Planta baja FIRULAIS.pkt}): router, switch, las
+22 bocas, el servidor y, a la derecha, el AP-PB-01 con la tablet asociada por Wi-Fi (línea punteada)}
 
 \section{VLANs y direccionamiento}
 
@@ -196,11 +197,18 @@ exactamente con el plano y se puede rehacer en cualquier momento:
   \item Borrar el código de \texttt{main.js} (para que el \archivo{.pkt} no pida permisos al abrirse) y guardar.
 \end{enumerate}
 
-El punto de acceso se agregó después con un segundo script, \archivo{agregar_ap.js}, que se corre igual sobre el
-\archivo{.pkt} ya armado: crea la VLAN 28 en el router (subinterfaz y DHCP) y en el switch, habilita Fa0/23 y agrega
-el AP y la tablet. El SSID y la clave se cargan en \textbf{AP-PB-01 $\rightarrow$ Config $\rightarrow$ Port 1}
-(SSID \texttt{FIRULAIS-PB}, \emph{WPA2-PSK}) y en \textbf{TAB-PB-01 $\rightarrow$ Config $\rightarrow$ Wireless0}
-(mismos datos y \emph{DHCP}).
+El punto de acceso se agregó después, sobre el \archivo{.pkt} ya armado, con \archivo{completar_pt.js} (en la
+carpeta \archivo{PacketTracer/}). Ese script se puede correr varias veces sin duplicar nada: crea la VLAN 28 en el
+router (subinterfaz y DHCP) y en el switch, habilita Fa0/23, nombra y cablea el AP, le carga el SSID
+\texttt{FIRULAIS-PB} con \emph{WPA2-PSK} y ordena las notas. Un primer intento (\archivo{agregar_ap.js}) quedó a medias
+porque en Packet Tracer 9 el equipo recién creado todavía no aparece cuando se lo busca por nombre; la versión nueva lo
+busca recorriendo la lista de equipos. La tablet se agregó desde la paleta (\emph{End Devices}), porque la API no la
+creaba, y su Wi-Fi se configuró en \textbf{TAB-PB-01 $\rightarrow$ Config $\rightarrow$ Wireless0} (SSID, WPA2-PSK, la
+clave y \emph{DHCP}).
+
+\nota{\textbf{DHCP en Packet Tracer 9.} Aunque el router entrega las direcciones, las PCs quedan en 0.0.0.0 hasta que
+en cada una se elige \textbf{Desktop $\rightarrow$ IP Configuration $\rightarrow$ DHCP}; ni el script ni la función
+\texttt{dhcpRun} de la API lo destraban. Al abrir el \archivo{.pkt}, cada PC toma su IP en cuanto se hace eso.}
 
 \section{Pruebas}
 
@@ -212,22 +220,33 @@ el AP y la tablet. El SSID y la clave se cargan en \textbf{AP-PB-01 $\rightarrow
 \toprule
 \textbf{\#} & \textbf{Prueba} & \textbf{Dónde} & \textbf{Resultado} \\ \midrule
 \endhead
-1 & \texttt{ipconfig} & PC-PB-ADM-01 & \ok{} IP 192.168.21.10, gateway .21.1, DNS 192.168.10.10 \\
+1 & \texttt{ipconfig} & PC-PB-ADM-01 & \ok{} IP 192.168.21.12 por DHCP, gateway .21.1 \\
 2 & \texttt{ping 192.168.21.1} & PC-PB-ADM-01 & \ok{} Responde su puerta de enlace \\
 3 & \texttt{ping 192.168.21.250} & PC-PB-ADM-01 & \ok{} Responde la impresora de su VLAN \\
-4 & \texttt{ping} a una PC de la VLAN 27 & PC-PB-ADM-01 & \ok{} Responde a través del router \\
+4 & \texttt{ping 192.168.27.10} (PC-PB-ASU-01, VLAN 27) & PC-PB-ADM-01 & \ok{} Responde a través del router (TTL 127) \\
 5 & \texttt{ping 192.168.10.10} & Cualquier PC & \ok{} Llega a la sala de servidores \\
 6 & \texttt{http://firulais.local} & Navegador de una PC & \ok{} Se ve la página (DNS + HTTP) \\
-7 & \texttt{show vlan brief} & SW-PB & VLANs 21--28 y 99 con sus puertos \\
+7 & \texttt{show vlan brief} & SW-PB & \ok{} VLANs 21--28 y 99 con sus puertos (WIFI en Fa0/23) \\
 8 & \texttt{show interfaces trunk} & SW-PB & \ok{} Gi0/1 en modo troncal \\
 9 & \texttt{show ip dhcp binding} & R-NUCLEO & \ok{} Las PCs con su IP asignada \\
 10 & \texttt{show ip interface brief} & R-NUCLEO & \ok{} Subinterfaces .21 a .28 y .99 \emph{up/up} \\
-11 & \texttt{ipconfig} en la tablet & TAB-PB-01 & IP 192.168.28.x por Wi-Fi, gateway .28.1 \\
-12 & \texttt{ping 192.168.10.10} y \texttt{http://firulais.local} & TAB-PB-01 & Llega al servidor por Wi-Fi \\
+11 & \texttt{ipconfig} en la tablet & TAB-PB-01 & \ok{} IP 192.168.28.10 por Wi-Fi, gateway .28.1 \\
+12 & \texttt{ping 192.168.10.10} & TAB-PB-01 & \ok{} Llega al servidor por Wi-Fi (4 de 4) \\
 \bottomrule
 \end{longtable}
 
-\pendiente{capturas de las pruebas 1, 4, 6, 7, 8, 11 y 12 desde Packet Tracer.}
+\figura[0.7]{pt-02-prueba-ipconfig-ping}{Prueba 1: PC-PB-ADM-01 recibió por DHCP la IP 192.168.21.12 con su puerta de
+enlace, y llega a la puerta de enlace de la VLAN 27}
+\figura[0.7]{pt-03-prueba-ping-vlan27}{Prueba 4: ping de Administración (VLAN 21) a una PC de Asuntos Laborales
+(VLAN 27); el TTL 127 muestra que pasó por el router}
+\figura[0.85]{pt-04-prueba-navegador}{Prueba 6: \texttt{http://firulais.local} desde el navegador de la PC (DNS + HTTP
+del servidor SRV-WEB)}
+\figura[0.7]{pt-05-show-vlan-brief}{Prueba 7: \texttt{show vlan brief} en SW-PB, con una VLAN por departamento y la
+VLAN 28 (WIFI) en Fa0/23}
+\figura[0.7]{pt-06-show-interfaces-trunk}{Prueba 8: \texttt{show interfaces trunk}: Gi0/1 en modo troncal 802.1Q con
+las VLANs 21--28 y 99}
+\figura[0.7]{pt-07-tablet-ipconfig}{Prueba 11: la tablet TAB-PB-01 recibió por Wi-Fi la IP 192.168.28.10}
+\figura[0.7]{pt-08-tablet-ping}{Prueba 12: la tablet llega al servidor 192.168.10.10 por Wi-Fi}
 
 \nota{En la simulación aplicamos la segmentación \textbf{por departamento} que pide la consigna. En el inventario
 del sistema web se usa una subred por planta, por eso esas direcciones no coinciden con las de esta simulación.}

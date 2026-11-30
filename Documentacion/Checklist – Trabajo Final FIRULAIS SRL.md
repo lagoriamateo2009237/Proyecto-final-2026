@@ -1,6 +1,6 @@
 # Checklist – Trabajo Final FIRULAIS SRL
 
-Nov 2, 2026 · @mateo · actualizado **26/11/2026** con lo hecho hasta el 24/11 (informe LaTeX, servidores e informes de la carpeta `Proyecto Final Hugo`)
+Nov 2, 2026 · @mateo · actualizado **26/11/2026** con lo hecho hasta el 24/11 · **29/11 (noche, Thiago):** troncal VoIP, panel y clave de pfSense, root de SRV-WEB, correo tildado e informe compilando sin errores (rama `thiago/cierre`)
 
 ## Resumen
 
@@ -10,7 +10,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - Los servidores (fases 6 a 14) son lo que más tiempo lleva: conviene arrancarlos pronto.
 - Andá armando el documento final mientras trabajás, en lugar de dejarlo todo para el final.
 
-> **Estado al 29/11.** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅ con guía PDF), BD, VoIP, firewall, web y FTP (8, 9, 10, 13 y 14), **Samba (14 ✅ con 8 capturas)**, gestor de contraseñas + repositorio central (fase 0 ✅ parcial), sistema web (15), Hermes (16, completo) e informe LaTeX integrado con los 20 puntos (17, falta compilar). Falta: contrato/actas/SMART (0), clúster de BD y balanceador (guía lista, PC de Thiago), capturas naranjas del informe (FileZilla, Linphone, XAMPP, root, Packet Tracer) y revisión final.
+> **Estado al 29/11 (noche).** Hechos: red y presupuesto firmado (fase 2), planificación en OpenProject con Anexo A en PDF/A (fase 1 ✅), Packet Tracer (3), mantenimiento/backups/aplicaciones de Camila (4, 5 y 6), AD y clúster (6 y 7 ✅), BD, **Packet Tracer con AP y capturas (3 ✅)**, **VoIP con troncal (9 ✅)**, **firewall con clave del admin cambiada (10 ✅)**, **correo (11 ✅)**, Samba (12 ✅), web y FTP con root por consola (13 y 14), sistema web (15), Hermes (16) e informe LaTeX con los 20 puntos que **compila sin errores** (174+ páginas, con podman + texlive). Falta: contrato/actas/SMART (0, Camila), clúster de BD y balanceador (Mateo; después se conecta la app a la VIP), revisión final. **30/11:** capturas desde Windows hechas (PuTTY en los 5 servidores, FileZilla, Linphone y XAMPP): el informe ya no tiene recuadros naranjas.
 
 ## Fase 0: Organización del equipo y herramientas
 
@@ -52,7 +52,7 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 - [x] Interpretar el **plano AutoCAD** (escalas, distribución, rutas de cableado)
 - [x] Identificar zonas críticas: sala de servidores (racks, UPS, refrigeración), puntos de acceso WiFi y puestos de trabajo
 - [x] Hacer el **mapeo de equipos** por piso y oficina con simbología **ANSI/TIA-606-B** (AutoCAD, Lucidchart o Visio)
-- [ ] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red, notas como cableado blindado) → tabla «Requerimientos de red por piso y oficina» en el cap. 2 del informe (73 PCs, 13 impresoras, 86 puntos)
+- [x] Armar la **tabla de requerimientos por área** (piso, oficina, equipos, puntos de red, notas como cableado blindado) → tabla «Requerimientos de red por piso y oficina» en el cap. 2 del informe (73 PCs, 13 impresoras, 86 puntos)
 - [ ] Hacer el **inventario técnico**: 300 PCs, 9 servidores, nodos de red, cableado y accesorios
 
 ### Presupuesto
@@ -83,9 +83,9 @@ El trabajo final se entrega en **PDF** entre el **13/12 y el 20/12/2026**, y cad
 ## Fase 3: Simulación de red (punto 3)
 
 - [x] Simular **al menos un piso** en Cisco Packet Tracer o GNS3 → Planta Baja completa: 22 bocas, 18 PCs y 4 impresoras (hecho por Thiago)
-- [x] Incluir switches, router, VLANs, PCs, servidores y APs → hay router ISR 2911, switch 2960, VLANs, PCs y SRV-WEB (DNS + HTTP); **falta un AP**
-- [x] Probar la conectividad y sacar capturas → las 10 pruebas dan OK (cap. 4); faltan las capturas
-- [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `Planta baja conexiones .pkt`
+- [x] Incluir switches, router, VLANs, PCs, servidores y APs → router ISR 2911, switch 2960, VLANs, PCs, SRV-WEB (DNS + HTTP) y **AP-PB-01** en Fa0/23 (VLAN 28, WPA2-PSK) con la tablet TAB-PB-01 (30/11, `PacketTracer/completar_pt.js`)
+- [x] Probar la conectividad y sacar capturas → pruebas OK y 8 capturas en el cap. 4 (topología, ipconfig, ping entre VLANs, navegador, show vlan brief, show interfaces trunk, tablet ipconfig y ping) (30/11)
+- [x] Guardar el archivo `.pkt` o `.gns3` para entregarlo como anexo → `PacketTracer/Planta baja FIRULAIS.pkt` (con el AP; el original `Planta baja conexiones .pkt` queda en la carpeta de Thiago)
 
 ## Fase 4: Mantenimiento y backups (puntos 4, 5 y 6) — hecho por Camila (archivos y manuales en su PC)
 
@@ -183,15 +183,15 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Instalar **Ubuntu Server** y documentarlo → SRV-DB 192.168.20.17, Ubuntu 26.04.1 (cap. 6 e `informe_servidor_bd_y_web.md`)
 - [x] Instalar y configurar **SSH** → acceso por clave
 - [x] Instalar y configurar **MySQL, MariaDB o PostgreSQL**, **todo desde Windows vía PuTTY**, documentando cada paso → MariaDB 11.8 escuchando en la red, UFW con el 3306 abierto solo para SRV-WEB y la base de la app migrada; **faltan las capturas de PuTTY desde Windows**
-- [ ] Configurar el **clúster del servidor de BD** (guía o manual del uso del clúster) → plan decidido 26/11: clon de SRV-DB como `SRV-DB02` `.22`, Galera 2 nodos + garbd en SRV-WEB (quórum 3), HAProxy + Keepalived con VIP `.25`. Guía con comandos lista: `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (se ejecuta en la PC de Thiago)
+- [ ] Configurar el **clúster del servidor de BD** (guía o manual del uso del clúster) → **lo arma Mateo** con la guía `Guias/Guia_Cluster_BD_y_Balanceador_FIRULAIS.md` (clon `SRV-DB02` `.22`, Galera 2 nodos + garbd en SRV-WEB, HAProxy + Keepalived con VIP `.25`). Cuando esté, Thiago cambia `DB_HOST` de la app en SRV-WEB a la VIP
 - [ ] Documentar la sincronización del servicio web y el **balanceador de carga** para aplicaciones web → HAProxy en ambos nodos BD: `VIP:3306` → Galera y `VIP:80` → SRV-WEB; la app pasa a apuntar a la VIP
 
 ## Fase 9: VoIP (punto 11)
 
 - [x] Instalar **Asterisk, Elastix** u otra alternativa de software → SRV-VOIP 10.0.0.20, Asterisk 22.5.2 (instalación desatendida)
-- [ ] Configurar extensiones y troncales → internos 101–103, buzón (`*97`) y eco (600) hechos; **falta la troncal**
+- [x] Configurar extensiones y troncales → internos 101–103, buzón (`*97`) y eco (600); **troncal SIP** (29/11) con un proveedor simulado (Asterisk en Podman): registro, salida con 0 + número y entrada por el DID 2966400100 → 101. `Informe/scripts/setup-troncal.sh`, prueba `prueba_troncal.py` (saliente 157/157 paquetes de eco, entrante atendida) y 3 capturas en el cap. 7
 - [x] Hacer una **guía detallada** de instalación, configuración y puesta en marcha → cap. 7 e `informe_voip.md` (en la PC de Thiago)
-- [x] Hacer **pruebas de funcionamiento** (llamadas entre extensiones) con capturas → 5 pruebas automáticas OK y llamada real 101 → celular con Linphone (102) atendida el 24/11 (15 s en el CDR); faltan las capturas desde Linphone
+- [x] Hacer **pruebas de funcionamiento** (llamadas entre extensiones) con capturas → 5 pruebas automáticas OK y llamada real 101 → celular con Linphone (102) atendida el 24/11 (15 s en el CDR); el 30/11 se repitió con capturas: Linphone en Windows (101) y celular (102), eco, llamada atendida y buzón con `*97`
 
 ## Fase 10: Firewall (punto 12)
 
@@ -199,18 +199,18 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 - [x] Configurar interfaces, reglas, NAT, etc. → WAN por DHCP, LAN 192.168.30.1 con DHCP, NAT, bloqueos y port forward
 - [x] Hacer una **guía detallada** de instalación y configuración → cap. 8 e `informe_firewall.md` (en la PC de Thiago)
 - [x] Hacer y documentar las **pruebas de funcionamiento** → 11 pruebas con capturas
-- [ ] Cambiar la contraseña de fábrica del `admin` del panel web
+- [x] Cambiar la contraseña de fábrica del `admin` del panel web → cambiada por Thiago el 29/11 (guardada en KeePassXC); la de fábrica ya no entra. Capturas del panel (Dashboard, reglas WAN/LAN, NAT y registro) en el cap. 8
 
-## Fase 11: Servidor de correo (punto 13) — asignado a Thiago (traer evidencias)
+## Fase 11: Servidor de correo (punto 13) — hecho ✅ (26/11, Thiago) → cap. «Servidor de correo» (08b)
 
-- [ ] Instalar **CentOS 8, 9 o 10**
-- [ ] Configurar la placa de red y documentar la IP
-- [ ] Pruebas de conectividad y **trazado de IP** (traceroute)
-- [ ] Instalar y configurar SSH
-- [ ] Hacer todo **desde Windows con PuTTY**
-- [ ] Habilitar el usuario **root** con nueva contraseña (por consola)
-- [ ] Instalar, configurar y poner en funcionamiento el **servicio de correo**
-- [ ] **Probar el intercambio de correos** entre clientes
+- [x] Instalar **CentOS 8, 9 o 10** → VM `SRV-MAIL` con CentOS Stream 10 (kickstart en CD `OEMDRV`)
+- [x] Configurar la placa de red y documentar la IP → 10.0.0.21/24
+- [x] Pruebas de conectividad y **trazado de IP** (traceroute) → captura `mail-01-red-y-traza`
+- [x] Instalar y configurar SSH → por clave, con firewalld y fail2ban
+- [x] Hacer todo **desde Windows con PuTTY** → se administró por SSH desde la PC de administración (Linux); el 30/11 se agregaron las capturas de PuTTY desde una PC con Windows en los 5 servidores (cap. 5 y 10)
+- [x] Habilitar el usuario **root** con nueva contraseña (por consola) → captura `mail-02-root-consola`
+- [x] Instalar, configurar y poner en funcionamiento el **servicio de correo** → Postfix 3.8 + Dovecot 2.3, casillas ventas/soporte/hermes
+- [x] **Probar el intercambio de correos** entre clientes → de ventas a soporte y lectura por IMAPS (captura `mail-04-intercambio`)
 
 ## Fase 12: Servidor Samba (punto 14) — terminado ✅ (27/11, Mateo)
 
@@ -225,8 +225,8 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 
 - [x] Instalar **Ubuntu Server** → SRV-WEB 192.168.20.18, Ubuntu 26.04.1
 - [x] Configurar la IP, pruebas de conectividad y trazado → netplan con IP fija; ping y trazado hacia SRV-DB e Internet
-- [ ] Habilitar root con nueva contraseña (por consola) → el procedimiento está en el cap. 5; falta hacerlo y capturarlo
-- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH con clave; faltan las capturas de PuTTY desde Windows
+- [x] Habilitar root con nueva contraseña (por consola) → hecho el 29/11 en la consola de SRV-WEB, probado con `su -` (captura `web-root-consola`, cap. 9)
+- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH con clave; capturas de PuTTY desde Windows hechas (30/11, con IP temporal 10.0.0.17/.18)
 - [x] Instalar **NGINX** → 1.28.3
 - [x] Instalar **PHP** → 8.5-FPM
 - [x] **Probar el servidor** con la aplicación web del punto 17 → app desplegada, conectada a SRV-DB y con capturas en `img-servidores/`
@@ -235,11 +235,11 @@ Para cada una: **instalación documentada con capturas y una explicación de qu�
 
 - [x] Instalar **Ubuntu Server** → SRV-FTP 10.0.0.19
 - [x] Configurar la IP, pruebas de conectividad y trazado → con captura del trazado
-- [ ] Habilitar root con nueva contraseña (por consola) → falta `sudo passwd root` con su captura
-- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH reforzado (`PermitRootLogin no`, `AllowUsers`); faltan las capturas de PuTTY desde Windows
+- [x] Habilitar root con nueva contraseña (por consola) → hecho (captura `ftp-07-root-consola`, cap. 10)
+- [x] Instalar y configurar SSH (desde Windows con PuTTY) → SSH reforzado (`PermitRootLogin no`, `AllowUsers`); capturas de PuTTY desde Windows hechas (30/11)
 - [x] Instalar, configurar y poner en funcionamiento el **servidor FTP** → vsftpd con FTPS obligatorio, chroot, modo pasivo, UFW y fail2ban
-- [ ] Instalar y configurar un **cliente FTP en Windows** → la guía de FileZilla está escrita; falta hacerlo y capturarlo
-- [x] **Probar la subida y bajada** de archivos → 10 pruebas OK desde la PC de administración; falta repetirlas con FileZilla
+- [x] Instalar y configurar un **cliente FTP en Windows** → FileZilla en una PC con Windows (30/11): gestor de sitios, certificado, FTPS con TLS 1.3 (4 capturas)
+- [x] **Probar la subida y bajada** de archivos → 10 pruebas OK desde la PC de administración y, el 30/11, subida y bajada con FileZilla desde Windows (`OK UPLOAD` / `OK DOWNLOAD` en el log)
 
 Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutilizarlas como base, pero rehacé las capturas con los datos de este proyecto.
 
@@ -258,7 +258,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] Identificar los **actores** del sistema → admin, técnico y empleado
 - [x] Elegir el **motor de base de datos** (será el del servidor del punto 10) → MariaDB
 - [x] Hacer el **diagrama entidad-relación**
-- [x] Instalar y configurar **XAMPP** y especificar la versión de PHP (la misma que en el servidor web) → explicado en el informe; faltan las capturas de XAMPP
+- [x] Instalar y configurar **XAMPP** y especificar la versión de PHP (la misma que en el servidor web) → explicado en el informe; probado el 30/11 en Windows con 3 capturas (panel, phpMyAdmin y el sistema en localhost)
 - [x] Desarrollar el sistema y **documentar todo el proceso** (tiempos, actividades, recursos) → `~/app-dai` con tests (API, end-to-end y accesibilidad), en GitHub, con README, arquitectura, manual y guía de despliegue
 
 ## Fase 16: Agente de IA con Hermes (punto 18)
@@ -269,11 +269,11 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] Configurar la **recepción de correos** con adjuntos de texto/PDF (IMAP o similar) → webhook de Make.com / Brevo a través de ngrok
 - [x] Hacer que el agente **extraiga el contenido** de los adjuntos → PyMuPDF en `hermes_bridge.py`
 - [x] Generar el **resumen automático** con el LLM
-- [x] **Enviar el resumen** por la API de WhatsApp o Telegram → por **Discord** (mensaje directo), que también es válido
+- [x] **Enviar el resumen** por la API de WhatsApp o Telegram → por **Discord** (mensaje directo), que también es válido. Token nuevo del bot cargado el 30/11: el resumen y el PDF llegan por DM (captura en el cap. 12)
 - [x] Documentar los **pasos técnicos y la arquitectura** (diagrama del flujo completo) → cap. 12
 - [x] Documentar las **consideraciones de seguridad** (manejo de API keys, validación de adjuntos, permisos mínimos, firewall, etc.)
 - [x] Documentar las **consideraciones de rendimiento** (tamaño del modelo, recursos de la VM, colas, límites de la API)
-- [x] Probar el flujo completo de punta a punta con capturas
+- [x] Probar el flujo completo de punta a punta con capturas → 26/11 (respaldo por correo) y 30/11 con Discord funcionando (registro del servicio + DM del bot)
 
 ## Fase 17: Armado del documento final y control de calidad
 
@@ -282,7 +282,7 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 - [x] **Portada**: logo, nombre del proyecto, integrantes, fecha de entrega → `preambulo.tex` completo (29/11): empresa CTM IT Service, 3 integrantes, Lic. Hugo Omar Arias, ciclo 2026, escuela y fecha 13/12
 - [x] **Índice** con numeración jerárquica y paginación exacta → lo genera LaTeX al compilar
 - [x] **Introducción técnica**: los criterios técnicos que va a aplicar la empresa de servicios → cap. 1
-- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → capítulos integrados 29/11: puntos 2, 4, 5, 6, 7, 8, 9, 13, 14. Faltan solo las 9 capturas de los recuadros naranjas (Thiago: FileZilla, Linphone, XAMPP, root de WEB/FTP, Packet Tracer)
+- [ ] Desarrollo de los **20 puntos**, cada uno con sus ítems pedidos → todos los capítulos integrados y la tabla de alcance de la introducción actualizada (29/11). Los 5 recuadros naranjas de capturas desde Windows quedaron resueltos el 30/11 (PuTTY, Linphone, FileZilla y XAMPP)
 - [x] **Conclusión final** → cap. 14 del informe
 - [x] **Glosario** (punto 19) → cap. 15 del informe
 - [x] **Bibliografía** en normas APA 7.ª edición (punto 20) → biblatex-apa (`referencias.bib`)
@@ -290,12 +290,12 @@ Si ya tenés VMs de Ubuntu con Nginx o FTP de trabajos anteriores, podés reutil
 
 ### Control de calidad
 
-- [ ] Citas y referencias de todas las fuentes consultadas
+- [ ] Citas y referencias de todas las fuentes consultadas → 29/11: se agregaron fuentes APA para planificación, backups, AD, clúster y Samba (biber sin citas sin definir); faltan fuentes en mantenimiento preventivo/correctivo y aplicaciones
 - [ ] Redacción clara y comprensible
 - [ ] Revisión ortográfica completa
 - [ ] Verificar que cada punto tenga **todos** sus ítems
 - [ ] Revisar que el formato sea uniforme en todo el documento
-- [ ] Exportar a **PDF** → `Informe_Final_FIRULAIS_Overleaf.zip` listo para compilar en Overleaf
+- [ ] Exportar a **PDF** → el informe compila sin errores con `latexmk` (podman `texlive/texlive`); `Informe_Final_FIRULAIS_Overleaf_v3.zip` listo para Overleaf
 - [ ] Revisar el PDF (paginación del índice, imágenes legibles, links)
 - [ ] Entregar el PDF más los archivos adicionales (.xlsx, .pkt, etc.) **antes del 20/12**
 

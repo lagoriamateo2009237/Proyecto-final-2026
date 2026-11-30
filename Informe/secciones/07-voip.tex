@@ -183,6 +183,7 @@ exten => *97,1,VoiceMailMain(${CALLERID(num)}@firulais)
 600 & Prueba de eco \\
 700 & Mensaje grabado de prueba \\
 *97 & Escuchar los mensajes del propio buzón \\
+0 + número & Llamada externa por la troncal (\cref{sec:troncal}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -278,8 +279,132 @@ buzón del interno 103}
         \texttt{*97} para escucharlo.
 \end{enumerate}
 
-\pendiente{desde los softphones: cuenta registrada en Linphone, llamada en curso entre el 101 y el 102 y el buzón de
-voz.}
+La prueba se hizo con la PC con Windows como interno 101 y un celular Android como interno 102, los dos en la
+Wi-Fi 10.0.0.0/24: eco al 600, llamada 101 $\rightarrow$ 102 atendida (59~s), llamada sin atender que pasó al buzón
+(mensaje de 5~s) y consulta del buzón con \texttt{*97} desde el celular.
+
+\figura[0.9]{voip-10-linphone-cuenta}{Linphone en la PC con Windows: cuenta \texttt{sip:101@10.0.0.20} conectada
+(punto verde)}
+
+\figura[0.7]{voip-11-linphone-llamada}{Llamada en curso del 101 (Windows) al 102 (celular)}
+
+\figura[0.7]{voip-13-celular-102}{El celular como interno 102: llamada de «Gerencia» (101) en curso y consulta del
+buzón con \texttt{*97}}
+
+\figura[0.75]{voip-12-servidor-prueba-linphone}{En el servidor: los dos softphones registrados (101 en la PC
+10.0.0.58 y 102 en el celular 10.0.0.66), el registro de llamadas de la prueba y el mensaje que dejó el 101 en el
+buzón del 102}
+
+\section{Troncal SIP hacia el proveedor (punto 11.a)}\label{sec:troncal}
+
+Los internos solo se llaman entre sí. Para que FIRULAIS pueda llamar hacia afuera y recibir llamadas de clientes,
+la central necesita una \textbf{troncal}: un enlace SIP con una compañía telefónica (proveedor de VoIP) que le asigna
+un número público (\emph{DID}) y le cursa las llamadas a la red pública \parencite{asterisk-docs}.
+
+\subsection{Proveedor simulado}
+
+Como no contratamos un proveedor real, armamos uno de prueba: otro \textbf{Asterisk}, en un contenedor de Podman en la
+PC de administración (10.0.0.87, puerto 5070), que hace de «compañía telefónica». Tiene una cuenta para la central de
+FIRULAIS y dos funciones:
+
+\begin{itemize}
+  \item el número \texttt{5551000}, que atiende y devuelve el audio (eco), para probar las llamadas salientes;
+  \item el número público de FIRULAIS, \texttt{2966400100}, que manda la llamada a la central como si llegara desde
+        la red pública.
+\end{itemize}
+
+Su configuración está en \archivo{scripts/proveedor-sim/} (sin la clave, que se carga aparte). Con un proveedor real
+solo cambian la dirección del servidor, el usuario y la clave que entrega la compañía.
+
+\subsection{Configuración en SRV-VOIP}
+
+La troncal la agrega el script \archivo{setup-troncal.sh} (\cref{anx:scripts}), que escribe un bloque entre marcas
+en \archivo{pjsip.conf} y \archivo{extensions.conf} y se puede volver a correr sin duplicar nada. En
+\archivo{pjsip.conf} define cinco objetos con el mismo nombre:
+
+\begin{lstlisting}[style=conf]
+[troncal-proveedor]            ; la central se registra en el proveedor con su numero
+type=registration
+server_uri=sip:10.0.0.87:5070
+client_uri=sip:firulais@10.0.0.87:5070
+contact_user=2966400100
+outbound_auth=troncal-proveedor
+
+[troncal-proveedor]            ; usuario y clave que da el proveedor
+type=auth
+username=firulais
+password=(se carga desde un archivo aparte)
+
+[troncal-proveedor]            ; adonde se mandan las llamadas
+type=aor
+contact=sip:10.0.0.87:5070
+
+[troncal-proveedor]            ; como se tratan las llamadas de la troncal
+type=endpoint
+context=desde-troncal
+allow=ulaw,alaw
+outbound_auth=troncal-proveedor
+aors=troncal-proveedor
+
+[troncal-proveedor]            ; lo que llega desde el proveedor es de la troncal
+type=identify
+match=10.0.0.87:5070
+\end{lstlisting}
+
+En el plan de marcado se agregan la \textbf{ruta de salida} (los internos marcan 0 y el número; la central saca el 0
+y manda la llamada por la troncal con el número público de FIRULAIS) y la \textbf{ruta de entrada} (lo que llega al
+número público suena en Gerencia, el 101, y si nadie atiende va a su buzón):
+
+\begin{lstlisting}[style=conf]
+[internos]
+include => salida-troncal
+
+[salida-troncal]
+exten => _0X.,1,Set(CALLERID(num)=2966400100)
+ same => n,Dial(PJSIP/${EXTEN:1}@troncal-proveedor,40)
+
+[desde-troncal]
+exten => 2966400100,1,Dial(PJSIP/101,20)
+ same => n,VoiceMail(101@firulais,u)
+exten => _X.,1,Hangup(1)      ; cualquier otro numero se rechaza
+\end{lstlisting}
+
+\nota{\textbf{Por qué se identifica por IP y puerto.} En las pruebas, los softphones simulados y el proveedor corren
+en la misma PC. Si la identificación fuera solo por IP, la central habría tomado a los internos como si fueran la
+troncal (nos pasó: el 101 no se podía registrar y sus llamadas daban \emph{404 Not Found}). Con el puerto 5070 en
+\texttt{match}, solo lo que manda el proveedor entra por la troncal.}
+
+\textbf{Seguridad.} La clave de la troncal no está en el script ni en el repositorio: se pasa en un archivo que se
+borra al terminar. El contexto \texttt{desde-troncal} solo deja llegar al número público, así que nadie de afuera
+puede usar la central para hacer llamadas. En la PC del proveedor, el firewall solo deja entrar el SIP y el audio
+que vienen de SRV-VOIP (\cmd{ufw allow proto udp from 10.0.0.20 to any port 5070,10100:10199}).
+
+\subsection{Pruebas de la troncal}
+
+El programa \archivo{prueba_troncal.py} (\cref{anx:scripts}) usa el mismo softphone simulado de las pruebas
+anteriores y verifica los dos sentidos:
+
+\begin{enumerate}
+  \item El 101 se registra y marca \texttt{0} + \texttt{5551000}: la llamada sale por la troncal, el proveedor
+        atiende y devuelve el audio. Resultado: \textbf{157 de 157 paquetes de audio volvieron con nuestra marca}.
+  \item El proveedor llama al número público \texttt{2966400100}: la central lo identifica como troncal, suena el
+        101 con el número del «Cliente externo» (2966123456) y atiende. Resultado: \textbf{117 de 117 paquetes}.
+\end{enumerate}
+
+\figura[0.95]{voip-07-troncal-registrada}{La troncal registrada en el proveedor (\emph{Registered}), la identificación
+por IP y puerto y las rutas de salida y de entrada cargadas}
+\figura[0.95]{voip-08-llamada-por-troncal}{Llamada en curso del 101 al 5551000 por la troncal: los dos canales en el
+mismo puente, códec G.711 \emph{ulaw} y ningún paquete perdido}
+\figura[0.85]{voip-09-cdr-troncal}{Registro de llamadas (CDR): salientes del 2966400100 al 05551000 y la entrante del
+2966123456 al número público, todas atendidas}
+
+Del lado del proveedor, la central de FIRULAIS figura como cliente conectado:
+
+\begin{lstlisting}[style=salida]
+$ podman exec proveedor-sim asterisk -rx "pjsip show contacts"
+  Contact:  firulais/sip:2966400100@10.0.0.20:5060         45793f1336 Avail         0.816
+Objects found: 1
+\end{lstlisting}
 
 \section{Comandos útiles}
 
@@ -288,6 +413,7 @@ sudo asterisk -rvvv                              # consola de Asterisk en vivo
 sudo asterisk -rx "pjsip show endpoints"         # internos y su estado
 sudo asterisk -rx "pjsip show contacts"          # telefonos registrados
 sudo asterisk -rx "core show channels"           # llamadas en curso
+sudo asterisk -rx "pjsip show registrations"    # estado de la troncal
 sudo asterisk -rx "dialplan reload"              # aplicar cambios de extensions.conf
 sudo asterisk -rx "module reload res_pjsip.so"   # aplicar cambios de pjsip.conf
 sudo tail -f /var/log/asterisk/cdr-csv/Master.csv   # registro de llamadas

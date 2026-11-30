@@ -139,7 +139,8 @@ La conexión desde Windows con PuTTY (16.f) se describe en la \cref{sec:putty}.
 
 \figura[0.8]{ftp-07-root-consola}{Contraseña nueva de root desde la consola de SRV-FTP y prueba con \cmd{su -}}
 
-\pendiente{sesión de PuTTY en SRV-FTP desde Windows.}
+\figura[0.8]{putty-03-srv-ftp}{Sesión de PuTTY desde la PC con Windows en SRV-FTP: nombre del equipo, IP 10.0.0.19 y
+\texttt{vsftpd} activo}
 
 \section{Instalación y configuración del servidor FTP (punto 16.g)}
 
@@ -317,8 +318,26 @@ Status for the jail: vsftpd
         exitosa}.
 \end{enumerate}
 
-\pendiente{desde la PC con Windows: gestor de sitios de FileZilla, aviso del certificado, conexión con
-\emph{Conexión TLS establecida}, y subida y bajada exitosas.}
+\figura[0.75]{ftp-08-filezilla-sitio}{Gestor de sitios de FileZilla: \emph{SRV-FTP FIRULAIS} con FTP explícito sobre
+TLS y el usuario \texttt{ftpfirulais}}
+
+\figura[0.6]{ftp-09-filezilla-certificado}{Certificado autofirmado del servidor (FIRULAIS SRL, srv-ftp) en la primera
+conexión: la sesión usa TLS~1.3 con AES-256-GCM}
+
+\figura[0.95]{ftp-10-filezilla-subida}{Subida desde Windows: \emph{Apuntes DAI.md} queda en \texttt{/archivos} y el
+registro muestra \emph{Transferencia correcta}}
+
+\figura[0.95]{ftp-11-filezilla-bajada}{Bajada de \texttt{inventario.txt} a la PC, con \emph{Conexión TLS establecida}
+en el registro de mensajes}
+
+En el servidor, el registro de vsftpd muestra las mismas operaciones desde la PC con Windows (10.0.0.58):
+
+\begin{lstlisting}[style=consola]
+$ sudo grep 10.0.0.58 /var/log/vsftpd.log
+... [ftpfirulais] OK LOGIN: Client "10.0.0.58"
+... [ftpfirulais] OK UPLOAD: Client "10.0.0.58", "/archivos/Apuntes DAI.md", 421 bytes
+... [ftpfirulais] OK DOWNLOAD: Client "10.0.0.58", "/archivos/inventario.txt", 50 bytes
+\end{lstlisting}
 
 \section{Comandos útiles}
 

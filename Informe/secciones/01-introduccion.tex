@@ -55,11 +55,20 @@ funcionamiento. Se organiza siguiendo la numeración de la consigna:
 \textbf{Punto} & \textbf{Tema} & \textbf{Qué se hizo} \\ \midrule
 \endhead
 1   & Red corporativa (física y lógica) & Cableado de las 4 plantas sobre el plano, medición cable por cable, planilla de cableado, VLAN por departamento (\cref{cap:cableado}) \\
-1.b & Presupuesto & Presupuesto de infraestructura, computadoras por nivel de uso y servidores (\cref{cap:presupuesto}) \\
-3   & Simulación & Planta Baja en Cisco Packet Tracer con router, switch, VLANs, DHCP y DNS (\cref{cap:pt}) \\
+1.b & Presupuesto & Presupuesto de infraestructura, computadoras por nivel de uso, servidores y cotización con tres proveedores (\cref{cap:presupuesto}) \\
+2   & Planificación & Actividades, Gantt y ruta crítica en OpenProject, mejor y peor caso (\cref{cap:planificacion}) \\
+3   & Simulación & Planta Baja en Cisco Packet Tracer con router, switch, VLANs, DHCP, DNS y punto de acceso Wi-Fi (\cref{cap:pt}) \\
+4   & Mantenimiento preventivo & Objetivo, metodología e inventario de equipos con fechas de mantenimiento (\cref{cap:preventivo}) \\
+5   & Copias de seguridad & Plan de backups por equipo y herramientas automáticas para clientes y servidores (\cref{cap:backups}) \\
+6   & Mantenimiento correctivo & Repuestos y procedimientos de reparación y diagnóstico de fallas (\cref{cap:correctivo}) \\
+7   & Aplicaciones & Instalación de las aplicaciones de los puestos de trabajo (\cref{cap:aplicaciones}) \\
+8   & Windows Server y Active Directory & SRV-DC01: dominio \texttt{firulais.local}, OUs, grupos, carpetas públicas y privadas con permisos NTFS (\cref{cap:ad}) \\
+9   & Clúster de Windows Server & CLUS-FIRULAIS: dos nodos, almacenamiento iSCSI, CSV, DFS Replication y prueba de failover (\cref{cap:cluster}) \\
 10  & Servidor de base de datos & SRV-DB: Ubuntu Server + MariaDB, acceso restringido al servidor web (\cref{cap:srvdb}) \\
-11  & VoIP & SRV-VOIP: Asterisk con internos, buzón de voz y pruebas con softphones (\cref{cap:voip}) \\
+11  & VoIP & SRV-VOIP: Asterisk con internos, buzón de voz, troncal SIP hacia un proveedor y pruebas con softphones (\cref{cap:voip}) \\
 12  & Firewall & SRV-FW: pfSense con WAN/LAN, NAT, reglas y pruebas (\cref{cap:firewall}) \\
+13  & Servidor de correo & SRV-MAIL: CentOS Stream 10 con Postfix y Dovecot, intercambio de correos entre casillas (\cref{cap:correo}) \\
+14  & Servidor de archivos & SRV-SMB: CentOS Stream 10 con Samba, recursos públicos y privados probados desde Windows y Linux (\cref{cap:samba}) \\
 15  & Servidor web & SRV-WEB: Ubuntu Server + NGINX + PHP-FPM con nuestro sistema publicado (\cref{cap:srvweb}) \\
 16  & Servidor FTP & SRV-FTP: vsftpd con FTPS obligatorio, usuario enjaulado, UFW y fail2ban (\cref{cap:srvftp}) \\
 17  & Sistema informático web & FIRULAIS · Gestión IT: PHP con MVC + React + MariaDB (\cref{cap:sistema}) \\

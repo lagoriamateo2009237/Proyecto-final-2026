@@ -199,8 +199,19 @@ para desarrollar y probar antes de pasar al servidor \parencite{xampp}.
   \item Entrar a \url{http://localhost/firulais/public/} e iniciar sesión.
 \end{enumerate}
 
-\pendiente{panel de control de XAMPP con Apache y MySQL en verde, importación en phpMyAdmin y el sistema abierto en
-\texttt{localhost}.}
+La prueba se hizo en una PC con Windows~11 con XAMPP recién instalado. El sistema se bajó del repositorio
+\url{https://github.com/nievesthiago24108/firulais-gestion-it} (\emph{Code} $\rightarrow$ \emph{Download ZIP}) y se
+entró con el usuario de ejemplo \texttt{admin@firulais.com.ar}. La conexión a la base local la indica el archivo
+\archivo{backend/public/api/.htaccess} (\texttt{SetEnv DB\_HOST localhost} y \texttt{DB\_USER root}, sin
+contraseña), que NGINX ignora en el servidor.
+
+\figura[0.65]{xampp-01-panel}{XAMPP Control Panel con Apache (puertos 80 y 443) y MySQL (puerto 3306) en marcha}
+
+\figura[0.95]{xampp-02-phpmyadmin}{phpMyAdmin: importación de \archivo{seed.sql} sobre la base \texttt{firulais}
+(creada antes con \archivo{schema.sql}), con las diez tablas a la izquierda}
+
+\figura[0.95]{xampp-03-sistema}{El sistema FIRULAIS funcionando en XAMPP (\texttt{localhost/firulais/public}), con
+la sesión del administrador}
 
 \textbf{Versión de PHP.} El sistema se desarrolló y probó con PHP~8.5. En el servidor web (SRV-WEB) quedó
 \textbf{PHP~8.5}, la versión que trae Ubuntu Server 26.04 LTS. Para respetar la versión entre el desarrollo y el
